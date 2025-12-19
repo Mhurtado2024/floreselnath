@@ -2,17 +2,17 @@
 // Configuración de conexión a la base de datos
 // IMPORTANTE: Ajusta estos valores según tu configuración de hosting
 
-// Configuración para desarrollo local (XAMPP) - ACTIVA
-define('DB_HOST', 'localhost');
-define('DB_USER', 'root');
-define('DB_PASS', '');
-define('DB_NAME', 'floreselnath');
+// Configuración para desarrollo local (XAMPP) - COMENTADA
+// define('DB_HOST', 'localhost');
+// define('DB_USER', 'root');
+// define('DB_PASS', '');
+// define('DB_NAME', 'floreselnath');
 
-// Configuración para producción (descomentar cuando se suba al hosting)
-// define('DB_HOST', 's470.v2nets.com');
-// define('DB_USER', 'admin');
-// define('DB_PASS', 'admin.2025');
-// define('DB_NAME', 'skycloud_floreselnath');
+// Configuración para producción - ACTIVA
+define('DB_HOST', 's470.v2nets.com');
+define('DB_USER', 'admin');
+define('DB_PASS', 'admin.2025');
+define('DB_NAME', 'skycloud_floreselnath');
 define('DB_CHARSET', 'utf8mb4');
 
 // Crear conexión

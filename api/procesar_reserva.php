@@ -210,7 +210,7 @@ function enviarEmailReservaAdmin($numeroReserva, $nombreCliente, $terapiaNombre,
         <div style='background: #fff3cd; padding: 15px; border-radius: 8px; border-left: 4px solid #ffc107; margin: 20px 0;'>
             <p style='margin: 0; color: #856404;'><strong>Acción requerida:</strong> Contactar al cliente en las próximas 24 horas para coordinar la fecha y hora de la sesión.</p>
         </div>
-        <p><a href='http://localhost/floreselnath2/admin/' style='display: inline-block; padding: 10px 20px; background-color: #4a5d23; color: white; text-decoration: none; border-radius: 5px; margin-top: 10px;'>Ver Panel de Administración</a></p>
+        <p><a href='https://floreselnath.cl/admin/' style='display: inline-block; padding: 10px 20px; background-color: #4a5d23; color: white; text-decoration: none; border-radius: 5px; margin-top: 10px;'>Ver Panel de Administración</a></p>
     </body>
     </html>
     ";

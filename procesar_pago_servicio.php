@@ -44,14 +44,14 @@ try {
     $preferenceData = [
         "items" => $items,
         "back_urls" => [
-            "success" => "http://" . $_SERVER['HTTP_HOST'] . "/confirmacion_servicio.php",
-            "failure" => "http://" . $_SERVER['HTTP_HOST'] . "/detalle_servicio.php?id=" . $terapia['id'] . "&error=pago_fallido",
-            "pending" => "http://" . $_SERVER['HTTP_HOST'] . "/confirmacion_servicio.php?status=pending"
+            "success" => "https://floreselnath.cl/confirmacion_servicio.php",
+            "failure" => "https://floreselnath.cl/detalle_servicio.php?id=" . $terapia['id'] . "&error=pago_fallido",
+            "pending" => "https://floreselnath.cl/confirmacion_servicio.php?status=pending"
         ],
         "auto_return" => "approved",
         "statement_descriptor" => "FLORES ELNATH",
         "external_reference" => "TERAPIA_" . $terapia['id'] . "_" . time(),
-        "notification_url" => "http://" . $_SERVER['HTTP_HOST'] . "/webhook_servicio.php"
+        "notification_url" => "https://floreselnath.cl/webhook_servicio.php"
     ];
 
     $preference = $client->create($preferenceData);

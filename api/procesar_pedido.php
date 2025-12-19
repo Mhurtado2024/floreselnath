@@ -158,7 +158,7 @@ function enviarEmailPedidoAdmin($numeroPedido, $nombreCliente, $total) {
         <p><strong>Cliente:</strong> $nombreCliente</p>
         <p><strong>Total:</strong> $" . number_format($total, 0, ',', '.') . "</p>
         <p>Ingresa al panel de administración para ver los detalles completos.</p>
-        <p><a href='http://localhost/floreselnath2/admin/' style='display: inline-block; padding: 10px 20px; background-color: #667eea; color: white; text-decoration: none; border-radius: 5px; margin-top: 10px;'>Ver Panel de Administración</a></p>
+        <p><a href='https://floreselnath.cl/admin/' style='display: inline-block; padding: 10px 20px; background-color: #667eea; color: white; text-decoration: none; border-radius: 5px; margin-top: 10px;'>Ver Panel de Administración</a></p>
     </body>
     </html>
     ";
