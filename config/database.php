@@ -10,7 +10,7 @@
 
 // Configuración para producción - ACTIVA
 define('DB_HOST', 's470.v2nets.com');
-define('DB_USER', 'admin');
+define('DB_USER', 'skycloud_admin');
 define('DB_PASS', 'admin.2025');
 define('DB_NAME', 'skycloud_floreselnath');
 define('DB_CHARSET', 'utf8mb4');
@@ -29,7 +29,8 @@ function getDBConnection() {
         return $pdo;
     } catch (PDOException $e) {
         error_log("Error de conexión a base de datos: " . $e->getMessage());
-        die("Error al conectar con la base de datos. Por favor, intenta más tarde.");
+        // Lanzar la excepción para que sea manejada por el código que llama
+        throw $e;
     }
 }
 

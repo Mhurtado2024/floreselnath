@@ -109,9 +109,9 @@ CREATE TABLE IF NOT EXISTS configuracion (
 -- Productos de Flores de Bach y Cremas
 INSERT INTO productos (nombre, descripcion, imagen, categoria, precio_1, precio_2, precio_3, cantidad_1, cantidad_2, cantidad_3) VALUES
 ('Flores de Bach Uso General', 'Flores de Bach para uso general. Formulación personalizada según tus necesidades emocionales.', 'img/productos/flores-bach-general.jpg', 'Flores de Bach', 10000, 15000, 20000, 1, 2, 3),
-('Flores de Bach Según Sello Astrológico', 'Flores de Bach específicamente seleccionadas según tu sello astrológico para trabajar aspectos personales profundos.', 'img/productos/flores-bach-astrologico.jpg', 'Flores de Bach', 10000, 15000, 20000, 1, 2, 3),
-('Crema Corporal 100ml Base de Flores', 'Crema corporal de 100ml elaborada con base de flores de Bach. Hidratación profunda con beneficios emocionales.', 'img/productos/crema-corporal.jpg', 'Cremas', 10000, 15000, 20000, 1, 2, 3),
-('Crema Facial 50ml Base de Flores', 'Crema facial de 50ml con base de flores de Bach. Cuidado facial natural con propiedades energéticas.', 'img/productos/crema-facial.jpg', 'Cremas', 10000, 15000, 20000, 1, 2, 3)
+('Flores de Bach Según Sello Astrológico', 'Flores de Bach específicamente seleccionadas según tu sello astrológico para trabajar aspectos personales profundos.', 'img/productos/flores-bach-astrologico.png', 'Flores de Bach', 10000, 15000, 20000, 1, 2, 3),
+('Crema Corporal 100ml Base de Flores', 'Crema corporal de 100ml elaborada con base de flores de Bach. Hidratación profunda con beneficios emocionales.', 'img/productos/crema-corporal.png', 'Cremas', 10000, 15000, 20000, 1, 2, 3),
+('Crema Facial 50ml Base de Flores', 'Crema facial de 50ml con base de flores de Bach. Cuidado facial natural con propiedades energéticas.', 'img/productos/crema-facial.png', 'Cremas', 10000, 15000, 20000, 1, 2, 3)
 ON DUPLICATE KEY UPDATE nombre=nombre;
 
 -- Terapias/Servicios

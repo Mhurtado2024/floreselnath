@@ -104,11 +104,17 @@ try {
         }
 
         .page-title {
-            color: #4a5d23;
+            color: #000000 !important;
             font-weight: 800;
             font-size: 3rem;
-            text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.9);
+            text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.8), 0 0 10px rgba(255, 255, 255, 0.6);
             margin-bottom: 20px;
+            text-align: center;
+            background: none !important;
+            background-color: transparent !important;
+            padding: 0 !important;
+            border: none !important;
+            box-shadow: none !important;
         }
 
         .page-subtitle {
@@ -116,6 +122,7 @@ try {
             font-size: 1.5rem;
             text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
             margin-bottom: 50px;
+            text-align: center;
         }
     </style>
 </head>
