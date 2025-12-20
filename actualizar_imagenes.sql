@@ -1,5 +1,5 @@
 -- Actualizar rutas de imágenes de productos
-USE floreselnath;
+--USE floreselnath;
 
 UPDATE productos SET imagen = 'img/productos/flores-bach-general.png' WHERE id = 1;
 UPDATE productos SET imagen = 'img/productos/flores-bach-astrologico.jpg' WHERE id = 2;

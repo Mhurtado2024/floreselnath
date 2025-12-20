@@ -1,5 +1,5 @@
 <?php
-session_start();
+require_once '../config/session.php';
 
 // Sistema de autenticación simple (mejorar en producción)
 $admin_password = 'admin123'; // CAMBIAR en producción
