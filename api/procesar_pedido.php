@@ -40,13 +40,16 @@ try {
     $costoEnvio = $input['tipo_entrega'] === 'domicilio' ? floatval($input['costo_envio']) : 0;
     $total = $subtotal + $costoEnvio;
 
+    // Determinar método de pago
+    $metodoPago = $input['metodo_pago'] ?? 'mercadopago';
+
     // Insertar pedido
     $stmt = $pdo->prepare("
         INSERT INTO pedidos (
             numero_pedido, nombre_cliente, email_cliente, telefono_cliente,
             tipo_entrega, direccion_entrega, ciudad, codigo_postal,
-            costo_envio, subtotal, total, estado, estado_pago, notas
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pendiente', 'pendiente', ?)
+            costo_envio, subtotal, total, estado, estado_pago, notas, metodo_pago
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pendiente', 'pendiente', ?, ?)
     ");
 
     $stmt->execute([
@@ -61,7 +64,8 @@ try {
         $costoEnvio,
         $subtotal,
         $total,
-        $input['notas'] ?? ''
+        $input['notas'] ?? '',
+        $metodoPago
     ]);
 
     $pedidoId = $pdo->lastInsertId();
@@ -98,22 +102,67 @@ try {
         $subtotal,
         $costoEnvio,
         $total,
-        $input['tipo_entrega']
+        $input['tipo_entrega'],
+        $metodoPago
     );
 
     // Enviar notificación al administrador
-    enviarEmailPedidoAdmin($numeroPedido, $input['nombre'], $total);
+    enviarEmailPedidoAdmin($numeroPedido, $input['nombre'], $total, $metodoPago);
 
-    // Limpiar carrito
-    $_SESSION['carrito'] = [];
-
-    echo json_encode([
+    // Preparar respuesta según método de pago
+    $response = [
         'success' => true,
         'message' => 'Pedido creado exitosamente',
         'numero_pedido' => $numeroPedido,
         'pedido_id' => $pedidoId,
         'total' => $total
-    ]);
+    ];
+
+    // Si es Mercado Pago, crear preferencia de pago
+    if ($metodoPago === 'mercadopago') {
+        require_once '../config/mercadopago.php';
+
+        try {
+            $mp = getMercadoPago();
+
+            if ($mp->isActive()) {
+                // Preparar datos del pedido para Mercado Pago
+                $items = [];
+                foreach ($_SESSION['carrito'] as $item) {
+                    $items[] = [
+                        'nombre' => $item['nombre'],
+                        'cantidad' => $item['cantidad_items'],
+                        'precio_unitario' => $item['precio_unitario']
+                    ];
+                }
+
+                $datosPedido = [
+                    'numero_pedido' => $numeroPedido,
+                    'nombre_cliente' => $input['nombre'],
+                    'email_cliente' => $input['email'],
+                    'telefono_cliente' => $input['telefono'],
+                    'items' => $items,
+                    'costo_envio' => $costoEnvio
+                ];
+
+                $preferencia = $mp->crearPreferencia($datosPedido);
+                $response['payment_url'] = $preferencia['init_point'];
+            } else {
+                // Mercado Pago no configurado, usar método alternativo
+                $response['payment_url'] = null;
+                $response['message'] = 'Mercado Pago no está configurado. Contacta al vendedor.';
+            }
+        } catch (Exception $e) {
+            error_log('Error al crear preferencia de Mercado Pago: ' . $e->getMessage());
+            $response['payment_url'] = null;
+            $response['message'] = 'Error al generar el pago. Contacta al vendedor.';
+        }
+    }
+
+    // Limpiar carrito solo si todo salió bien
+    $_SESSION['carrito'] = [];
+
+    echo json_encode($response);
 
 } catch (Exception $e) {
     if (isset($pdo) && $pdo->inTransaction()) {
@@ -130,9 +179,9 @@ try {
 /**
  * Envía correo de confirmación al cliente
  */
-function enviarEmailPedidoCliente($email, $nombreCliente, $numeroPedido, $items, $subtotal, $costoEnvio, $total, $tipoEntrega) {
+function enviarEmailPedidoCliente($email, $nombreCliente, $numeroPedido, $items, $subtotal, $costoEnvio, $total, $tipoEntrega, $metodoPago) {
     $asunto = "Pedido Confirmado - $numeroPedido - Flores Elnath";
-    $mensaje = generarEmailPedido($nombreCliente, $numeroPedido, $items, $subtotal, $costoEnvio, $total, $tipoEntrega);
+    $mensaje = generarEmailPedido($nombreCliente, $numeroPedido, $items, $subtotal, $costoEnvio, $total, $tipoEntrega, $metodoPago);
 
     $resultado = enviarCorreo($email, $asunto, $mensaje, true);
 
@@ -148,7 +197,9 @@ function enviarEmailPedidoCliente($email, $nombreCliente, $numeroPedido, $items,
 /**
  * Envía notificación de nuevo pedido al administrador
  */
-function enviarEmailPedidoAdmin($numeroPedido, $nombreCliente, $total) {
+function enviarEmailPedidoAdmin($numeroPedido, $nombreCliente, $total, $metodoPago) {
+    $metodoPagoTexto = $metodoPago === 'transferencia' ? 'Transferencia Bancaria' : 'Mercado Pago (Tarjeta)';
+
     $asunto = "Nuevo Pedido - $numeroPedido - Flores Elnath";
     $mensaje = "
     <html>
@@ -157,6 +208,8 @@ function enviarEmailPedidoAdmin($numeroPedido, $nombreCliente, $total) {
         <p><strong>Número de Pedido:</strong> $numeroPedido</p>
         <p><strong>Cliente:</strong> $nombreCliente</p>
         <p><strong>Total:</strong> $" . number_format($total, 0, ',', '.') . "</p>
+        <p><strong>Método de Pago:</strong> $metodoPagoTexto</p>
+        " . ($metodoPago === 'transferencia' ? "<p style='background: #fff3cd; padding: 10px; border-left: 4px solid #ffc107;'><strong>⚠️ Atención:</strong> Este pedido requiere confirmación de transferencia bancaria.</p>" : "") . "
         <p>Ingresa al panel de administración para ver los detalles completos.</p>
         <p><a href='https://floreselnath.cl/admin/' style='display: inline-block; padding: 10px 20px; background-color: #667eea; color: white; text-decoration: none; border-radius: 5px; margin-top: 10px;'>Ver Panel de Administración</a></p>
     </body>

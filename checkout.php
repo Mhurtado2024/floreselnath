@@ -247,6 +247,56 @@
                     </div>
                 </div>
 
+                <!-- Método de pago -->
+                <div class="seccion-checkout">
+                    <h2 class="titulo-seccion">
+                        <i class="bi bi-credit-card"></i>
+                        Método de Pago
+                    </h2>
+
+                    <div class="opcion-entrega" onclick="seleccionarMetodoPago('mercadopago')">
+                        <label style="cursor: pointer; width: 100%;">
+                            <input type="radio" name="metodo_pago" value="mercadopago" checked>
+                            <strong>Pago con Tarjeta (Mercado Pago)</strong>
+                            <div class="text-muted mt-2">
+                                <small><i class="bi bi-credit-card-2-front"></i> Débito, Crédito o Transferencia Online</small>
+                            </div>
+                            <div class="mt-2">
+                                <img src="https://http2.mlstatic.com/storage/logos-api-admin/51b446b0-571c-11e8-9a2d-4b2bd7b1bf77-m.svg"
+                                     alt="Mercado Pago" style="height: 24px; opacity: 0.8;">
+                            </div>
+                        </label>
+                    </div>
+
+                    <div class="opcion-entrega" onclick="seleccionarMetodoPago('transferencia')">
+                        <label style="cursor: pointer; width: 100%;">
+                            <input type="radio" name="metodo_pago" value="transferencia">
+                            <strong>Transferencia Bancaria</strong>
+                            <div class="text-muted mt-2">
+                                <small><i class="bi bi-bank"></i> Transferencia manual a cuenta bancaria</small>
+                            </div>
+                        </label>
+                    </div>
+
+                    <!-- Información de transferencia bancaria -->
+                    <div id="info-transferencia" class="info-entrega" style="display: none; background: #fff3cd; border-left-color: #ffc107;">
+                        <strong><i class="bi bi-bank"></i> Datos para Transferencia:</strong>
+                        <div class="mt-3" style="background: white; padding: 15px; border-radius: 8px;">
+                            <p class="mb-2"><strong>Titular:</strong> Carla Mabel Westermayer Rojas</p>
+                            <p class="mb-2"><strong>RUT:</strong> 16.710.890-3</p>
+                            <p class="mb-2"><strong>Banco:</strong> Banco Santander</p>
+                            <p class="mb-2"><strong>Tipo:</strong> Cuenta Corriente</p>
+                            <p class="mb-2"><strong>Número:</strong> 0-000-83-37231-1</p>
+                            <p class="mb-0"><strong>Email:</strong> carlawestermayer87@hotmail.com</p>
+                        </div>
+                        <div class="alert alert-warning mt-3 mb-0">
+                            <small><i class="bi bi-exclamation-triangle"></i> <strong>Importante:</strong>
+                            Después de realizar la transferencia, envía el comprobante por WhatsApp al +56 9 4689 4771
+                            indicando tu nombre y número de pedido.</small>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Notas adicionales -->
                 <div class="seccion-checkout">
                     <h2 class="titulo-seccion">
@@ -305,6 +355,7 @@
         let subtotal = 0;
         let costoEnvio = 0;
         let tipoEntrega = 'retiro';
+        let metodoPago = 'mercadopago';
 
         async function cargarResumen() {
             try {
@@ -384,6 +435,27 @@
             }
         }
 
+        function seleccionarMetodoPago(metodo) {
+            // Actualizar radio buttons
+            const radios = document.querySelectorAll('input[name="metodo_pago"]');
+            radios.forEach(radio => {
+                radio.checked = (radio.value === metodo);
+                radio.closest('.opcion-entrega').classList.toggle('selected', radio.checked);
+            });
+
+            metodoPago = metodo;
+
+            // Mostrar/ocultar información de transferencia
+            const infoTransferencia = document.getElementById('info-transferencia');
+            infoTransferencia.style.display = (metodo === 'transferencia') ? 'block' : 'none';
+
+            // Actualizar texto del botón
+            const btnTexto = metodo === 'transferencia'
+                ? '<i class="bi bi-check-circle"></i> Confirmar Pedido'
+                : '<i class="bi bi-credit-card"></i> Proceder al Pago';
+            document.getElementById('btn-realizar-pedido').innerHTML = btnTexto;
+        }
+
         async function calcularCostoEnvio() {
             try {
                 const response = await fetch('api/calcular_envio.php?subtotal=' + subtotal);
@@ -452,7 +524,8 @@
                     codigo_postal: tipoEntrega === 'domicilio' ? document.getElementById('codigo_postal').value : '',
                     notas: document.getElementById('notas').value,
                     costo_envio: costoEnvio,
-                    subtotal: subtotal
+                    subtotal: subtotal,
+                    metodo_pago: metodoPago
                 };
 
                 const response = await fetch('api/procesar_pedido.php', {
@@ -466,19 +539,30 @@
                 const data = await response.json();
 
                 if (data.success) {
-                    // Redirigir a página de confirmación
-                    window.location.href = 'confirmacion.php?pedido=' + data.numero_pedido;
+                    // Si es Mercado Pago, redirigir a la página de pago
+                    if (metodoPago === 'mercadopago' && data.payment_url) {
+                        window.location.href = data.payment_url;
+                    } else {
+                        // Si es transferencia, ir a confirmación
+                        window.location.href = 'confirmacion.php?pedido=' + data.numero_pedido;
+                    }
                 } else {
                     alert('Error al procesar el pedido: ' + (data.message || 'Error desconocido'));
                     btnRealizarPedido.disabled = false;
-                    btnRealizarPedido.innerHTML = '<i class="bi bi-check-circle"></i> Realizar Pedido';
+                    const btnTexto = metodoPago === 'transferencia'
+                        ? '<i class="bi bi-check-circle"></i> Confirmar Pedido'
+                        : '<i class="bi bi-credit-card"></i> Proceder al Pago';
+                    btnRealizarPedido.innerHTML = btnTexto;
                 }
 
             } catch (error) {
                 console.error('Error al realizar pedido:', error);
                 alert('Error al procesar el pedido. Por favor, intenta nuevamente.');
                 btnRealizarPedido.disabled = false;
-                btnRealizarPedido.innerHTML = '<i class="bi bi-check-circle"></i> Realizar Pedido';
+                const btnTexto = metodoPago === 'transferencia'
+                    ? '<i class="bi bi-check-circle"></i> Confirmar Pedido'
+                    : '<i class="bi bi-credit-card"></i> Proceder al Pago';
+                btnRealizarPedido.innerHTML = btnTexto;
             }
         }
 
@@ -491,8 +575,17 @@
             cargarResumen();
             cargarConfiguracion();
 
-            // Marcar primera opción como seleccionada
-            document.querySelector('.opcion-entrega').classList.add('selected');
+            // Marcar primera opción de entrega como seleccionada
+            const primeraOpcionEntrega = document.querySelector('input[name="tipo_entrega"]:checked');
+            if (primeraOpcionEntrega) {
+                primeraOpcionEntrega.closest('.opcion-entrega').classList.add('selected');
+            }
+
+            // Marcar primera opción de pago como seleccionada
+            const primeraOpcionPago = document.querySelector('input[name="metodo_pago"]:checked');
+            if (primeraOpcionPago) {
+                primeraOpcionPago.closest('.opcion-entrega').classList.add('selected');
+            }
         });
     </script>
 </body>

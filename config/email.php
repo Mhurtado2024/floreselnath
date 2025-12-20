@@ -151,7 +151,7 @@ function enviarCorreoSMTP($destinatario, $asunto, $mensaje, $esHTML = true) {
 /**
  * Plantilla HTML para correos de pedido
  */
-function generarEmailPedido($nombreCliente, $numeroPedido, $items, $subtotal, $costoEnvio, $total, $tipoEntrega) {
+function generarEmailPedido($nombreCliente, $numeroPedido, $items, $subtotal, $costoEnvio, $total, $tipoEntrega, $metodoPago = 'mercadopago') {
     $itemsHTML = '';
     foreach ($items as $item) {
         // Calcular cantidad y subtotal según estructura del carrito
@@ -168,6 +168,36 @@ function generarEmailPedido($nombreCliente, $numeroPedido, $items, $subtotal, $c
     }
 
     $entregaTexto = $tipoEntrega === 'domicilio' ? 'Envío a domicilio' : 'Retiro en punto';
+    $metodoPagoTexto = $metodoPago === 'transferencia' ? 'Transferencia Bancaria' : 'Mercado Pago (Tarjeta)';
+
+    // Mensaje específico según método de pago
+    if ($metodoPago === 'transferencia') {
+        $mensajeMetodoPago = "
+        <div style='background: #fff3cd; padding: 20px; border-radius: 8px; margin: 20px 0; border-left: 4px solid #ffc107;'>
+            <h3 style='margin-top: 0; color: #856404;'>📋 Instrucciones de Pago por Transferencia</h3>
+            <p><strong>Por favor, realiza la transferencia a la siguiente cuenta:</strong></p>
+            <div style='background: white; padding: 15px; border-radius: 5px; margin: 15px 0;'>
+                <p style='margin: 5px 0;'><strong>Titular:</strong> Carla Mabel Westermayer Rojas</p>
+                <p style='margin: 5px 0;'><strong>RUT:</strong> 16.710.890-3</p>
+                <p style='margin: 5px 0;'><strong>Banco:</strong> Banco Santander</p>
+                <p style='margin: 5px 0;'><strong>Tipo:</strong> Cuenta Corriente</p>
+                <p style='margin: 5px 0;'><strong>Número:</strong> 0-000-83-37231-1</p>
+                <p style='margin: 5px 0;'><strong>Monto:</strong> \$" . number_format($total, 0, ',', '.') . "</p>
+            </div>
+            <p><strong>⚠️ Importante:</strong></p>
+            <ul style='margin: 10px 0; padding-left: 20px;'>
+                <li>Después de realizar la transferencia, envía el comprobante por WhatsApp al <strong>+56 9 4689 4771</strong></li>
+                <li>Indica tu nombre y número de pedido: <strong>{$numeroPedido}</strong></li>
+                <li>Tu pedido será procesado una vez confirmado el pago</li>
+            </ul>
+        </div>";
+    } else {
+        $mensajeMetodoPago = "
+        <div style='background: #e8f5e9; padding: 15px; border-radius: 8px; margin: 20px 0; border-left: 4px solid #4caf50;'>
+            <strong>✅ Pago procesado con Mercado Pago</strong><br>
+            Tu pago ha sido procesado de forma segura a través de Mercado Pago.
+        </div>";
+    }
 
     return "
     <!DOCTYPE html>
@@ -198,8 +228,11 @@ function generarEmailPedido($nombreCliente, $numeroPedido, $items, $subtotal, $c
 
                 <div style='background: #f8f9fa; padding: 15px; border-radius: 8px; margin: 20px 0;'>
                     <strong>Número de Pedido:</strong> {$numeroPedido}<br>
-                    <strong>Tipo de entrega:</strong> {$entregaTexto}
+                    <strong>Tipo de entrega:</strong> {$entregaTexto}<br>
+                    <strong>Método de pago:</strong> {$metodoPagoTexto}
                 </div>
+
+                {$mensajeMetodoPago}
 
                 <h3>Detalle del Pedido:</h3>
                 <table>
@@ -228,10 +261,6 @@ function generarEmailPedido($nombreCliente, $numeroPedido, $items, $subtotal, $c
                     </tbody>
                 </table>
 
-                <div style='background: #fff3cd; padding: 15px; border-radius: 8px; margin: 20px 0; border-left: 4px solid #ffc107;'>
-                    <strong>Próximos pasos:</strong><br>
-                    Nos pondremos en contacto contigo pronto para coordinar el pago y la entrega de tu pedido.
-                </div>
 
                 <p>Si tienes alguna pregunta, no dudes en contactarnos:</p>
                 <ul>
