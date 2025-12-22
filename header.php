@@ -1,16 +1,207 @@
-<header class="footer mt-auto py-4 text-white" style="background: transparent;">
-  <div class="container-fluid">
-    <div class="d-flex flex-wrap align-items-center justify-content-between">
-      <a href="index.php" class="d-flex align-items-center mb-2 mb-lg-0 text-white text-decoration-none fw-bold" style="font-size: 1.95rem; text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.9), 0 0 15px rgba(0, 0, 0, 0.7);">
-        FLORES ELNATH
+<?php
+// Iniciar sesión si no está iniciada
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+// Calcular cantidad de items en el carrito
+$cantidadCarrito = 0;
+if (isset($_SESSION['carrito']) && is_array($_SESSION['carrito'])) {
+    foreach ($_SESSION['carrito'] as $item) {
+        $cantidadCarrito += $item['cantidad'];
+    }
+}
+?>
+
+<header class="header-custom">
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container-fluid">
+      <!-- Logo y nombre -->
+      <a class="navbar-brand d-flex align-items-center" href="index.php">
+        <img src="img/logo3.png" alt="Flores Elnath Logo" class="header-logo me-2">
+        <span class="brand-text">FLORES ELNATH</span>
       </a>
-      <ul class="nav">
-        <li class="nav-item"><a href="index.php" class="nav-link px-2 text-white" style="font-size: 1.95rem; text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.9), 0 0 10px rgba(0, 0, 0, 0.7);">Inicio</a></li>
-        <li class="nav-item"><a href="tienda.php" class="nav-link px-2 text-white" style="font-size: 1.95rem; text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.9), 0 0 10px rgba(0, 0, 0, 0.7);">Tienda</a></li>
-        <li class="nav-item"><a href="servicios.php" class="nav-link px-2 text-white" style="font-size: 1.95rem; text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.9), 0 0 10px rgba(0, 0, 0, 0.7);">Servicios</a></li>
-        <li class="nav-item"><a href="contacto.php" class="nav-link px-2 text-white" style="font-size: 1.95rem; text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.9), 0 0 10px rgba(0, 0, 0, 0.7);">Contacto</a></li>
-       <!-- <li class="nav-item"><a href="#" class="nav-link px-2 text-white">Nosotros</a></li>-->
-      </ul>
+
+      <!-- Botón hamburguesa para móviles -->
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Menú de navegación -->
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-center">
+          <li class="nav-item">
+            <a class="nav-link" href="index.php">
+              <i class="bi bi-house-door"></i> Inicio
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="tienda.php">
+              <i class="bi bi-shop"></i> Tienda
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="servicios.php">
+              <i class="bi bi-calendar-check"></i> Servicios
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="contacto.php">
+              <i class="bi bi-envelope"></i> Contacto
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link cart-link" href="carrito.php">
+              <i class="bi bi-cart3"></i> Carrito
+              <?php if ($cantidadCarrito > 0): ?>
+                <span class="cart-badge"><?php echo $cantidadCarrito; ?></span>
+              <?php endif; ?>
+            </a>
+          </li>
+        </ul>
+      </div>
     </div>
-  </div>
+  </nav>
 </header>
+
+<style>
+.header-custom {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.95) 0%, rgba(118, 75, 162, 0.95) 100%);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  backdrop-filter: blur(10px);
+}
+
+.header-logo {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+  transition: transform 0.3s ease;
+}
+
+.navbar-brand:hover .header-logo {
+  transform: rotate(360deg) scale(1.1);
+}
+
+.brand-text {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  letter-spacing: 1px;
+}
+
+.navbar-nav .nav-link {
+  color: white !important;
+  font-size: 1.1rem;
+  font-weight: 500;
+  padding: 0.5rem 1rem !important;
+  margin: 0 0.25rem;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  position: relative;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.navbar-nav .nav-link i {
+  margin-right: 0.3rem;
+}
+
+.navbar-nav .nav-link:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+.navbar-nav .nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background: white;
+  transition: width 0.3s ease;
+}
+
+.navbar-nav .nav-link:hover::after {
+  width: 80%;
+}
+
+.cart-link {
+  position: relative;
+}
+
+.cart-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: #ff4757;
+  color: white;
+  font-size: 0.7rem;
+  font-weight: bold;
+  padding: 0.2rem 0.4rem;
+  border-radius: 10px;
+  min-width: 18px;
+  text-align: center;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+.navbar-toggler {
+  padding: 0.5rem;
+  font-size: 1.5rem;
+}
+
+.navbar-toggler:focus {
+  box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.3);
+}
+
+/* Responsive */
+@media (max-width: 991px) {
+  .brand-text {
+    font-size: 1.2rem;
+  }
+
+  .header-logo {
+    width: 40px;
+    height: 40px;
+  }
+
+  .navbar-nav {
+    padding-top: 1rem;
+  }
+
+  .navbar-nav .nav-link {
+    margin: 0.25rem 0;
+    text-align: center;
+  }
+}
+
+@media (max-width: 576px) {
+  .brand-text {
+    font-size: 1rem;
+  }
+
+  .header-logo {
+    width: 35px;
+    height: 35px;
+  }
+
+  .navbar-nav .nav-link {
+    font-size: 1rem;
+  }
+}
+</style>
