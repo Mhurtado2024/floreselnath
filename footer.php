@@ -2,10 +2,7 @@
 <br/>
 <br/>
 <footer class="footer mt-5 py-5 text-white" style="
-  background: linear-gradient(to top,
-              rgba(0, 0, 0, 0.85) 0%,
-              rgba(0, 0, 0, 0.75) 50%,
-              rgba(0, 0, 0, 0.65) 100%);
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.95) 0%, rgba(118, 75, 162, 0.95) 100%);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-top: 2px solid rgba(255, 255, 255, 0.2);
@@ -39,9 +36,15 @@
 
       <div class="col-lg-3 col-md-6">
         <h5 class="fw-bold mb-3 border-bottom border-white pb-2">Contacto</h5>
-        <ul class="list-unstyled">
-          <li class="mb-2"><i class="bi bi-phone me-2"></i>+56946894771</li>
-          <li class="mb-2"><i class="bi bi-envelope me-2"></i>contacto@floreselnath.cl</li>
+        <ul class="list-unstyled footer-list">
+          <li class="mb-2">
+            <i class="bi bi-phone me-2"></i>
+            <a href="https://wa.me/56946894771" target="_blank" class="text-white text-decoration-none hover-link">+56946894771</a>
+          </li>
+          <li class="mb-2">
+            <i class="bi bi-envelope me-2"></i>
+            <a href="contacto.php" class="text-white text-decoration-none hover-link">Envíanos un mensaje</a>
+          </li>
         </ul>
       </div>
 
