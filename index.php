@@ -131,9 +131,69 @@
                 <textarea class="form-control" id="texto-testimonio" rows="4" required
                           placeholder="Cuéntanos tu experiencia con nuestras terapias..."
                           maxlength="1000" minlength="10"></textarea>
-                <small class="text-muted">
+                <small class="text-muted d-block">
                   <span id="contador-caracteres">0</span>/1000 caracteres
                 </small>
+
+                <!-- BARRA DE EMOJIS CON "VER MÁS" -->
+                <div class="mt-2 text-start emoji-picker">
+                  <span class="me-2 text-muted">Agrega emojis:</span>
+
+                  <!-- Fila principal (los más usados) -->
+                  <div class="emoji-row">
+                    <!-- Caritas / emociones -->
+                    <button type="button" class="btn btn-sm btn-outline-secondary emoji-button" data-emoji="😊">😊</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary emoji-button" data-emoji="😁">😁</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary emoji-button" data-emoji="🥰">🥰</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary emoji-button" data-emoji="😍">😍</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary emoji-button" data-emoji="🤗">🤗</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary emoji-button" data-emoji="😇">😇</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary emoji-button" data-emoji="😌">😌</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary emoji-button" data-emoji="🙏">🙏</button>
+
+                    <!-- Corazones -->
+                    <button type="button" class="btn btn-sm btn-outline-secondary emoji-button" data-emoji="💖">💖</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary emoji-button" data-emoji="💜">💜</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary emoji-button" data-emoji="💙">💙</button>
+                  </div>
+
+                  <!-- Botón ver más / ver menos -->
+                  <button type="button" class="btn btn-sm btn-link ps-0 mt-1" id="btn-ver-mas-emojis">
+                    Ver más emojis
+                  </button>
+
+                  <!-- Fila extra (se muestra/oculta) -->
+                  <div class="emoji-row mt-2 d-none" id="emoji-extra">
+                    <!-- Más corazones -->
+                    <button type="button" class="btn btn-sm btn-outline-secondary emoji-button" data-emoji="💗">💗</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary emoji-button" data-emoji="💚">💚</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary emoji-button" data-emoji="🤍">🤍</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary emoji-button" data-emoji="💓">💓</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary emoji-button" data-emoji="💞">💞</button>
+
+                    <!-- Luz / espiritual / naturaleza -->
+                    <button type="button" class="btn btn-sm btn-outline-secondary emoji-button" data-emoji="✨">✨</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary emoji-button" data-emoji="🌟">🌟</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary emoji-button" data-emoji="💫">💫</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary emoji-button" data-emoji="☀️">☀️</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary emoji-button" data-emoji="🌙">🌙</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary emoji-button" data-emoji="🌈">🌈</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary emoji-button" data-emoji="🪽">🪽</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary emoji-button" data-emoji="🕊️">🕊️</button>
+
+                    <!-- Flores / naturaleza -->
+                    <button type="button" class="btn btn-sm btn-outline-secondary emoji-button" data-emoji="🌸">🌸</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary emoji-button" data-emoji="🌺">🌺</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary emoji-button" data-emoji="🌼">🌼</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary emoji-button" data-emoji="🌻">🌻</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary emoji-button" data-emoji="🌹">🌹</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary emoji-button" data-emoji="🌿">🌿</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary emoji-button" data-emoji="🍃">🍃</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary emoji-button" data-emoji="🌊">🌊</button>
+                  </div>
+                </div>
+                <!-- FIN BARRA DE EMOJIS CON "VER MÁS" -->
+
               </div>
               <button type="submit" class="btn btn-primary w-100 btn-enviar-testimonio">
                 <i class="bi bi-send"></i> Enviar Testimonio
@@ -162,6 +222,62 @@
 <!-- Bootstrap JS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 <script src="js/testimonios.js"></script>
+
+<!-- Script para insertar emojis en el textarea -->
+<script>
+(function () {
+  const textarea = document.getElementById('texto-testimonio');
+  const buttons = document.querySelectorAll('.emoji-button');
+  const toggleBtn = document.getElementById('btn-ver-mas-emojis');
+  const extraRow = document.getElementById('emoji-extra');
+
+  if (!textarea) return;
+
+  function actualizarContador() {
+    const contador = document.getElementById('contador-caracteres');
+    if (contador) {
+      contador.textContent = textarea.value.length;
+    }
+  }
+
+  function insertEmoji(emoji) {
+    const start = textarea.selectionStart || 0;
+    const end = textarea.selectionEnd || 0;
+    const text = textarea.value;
+
+    textarea.value = text.slice(0, start) + emoji + text.slice(end);
+    const newPos = start + emoji.length;
+    textarea.selectionStart = textarea.selectionEnd = newPos;
+    textarea.focus();
+    actualizarContador();
+  }
+
+  // Click en cualquier emoji
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const emoji = btn.getAttribute('data-emoji') || btn.textContent.trim();
+      insertEmoji(emoji);
+    });
+  });
+
+  // Actualizar contador al escribir (por si el usuario teclea normal)
+  textarea.addEventListener('input', actualizarContador);
+
+  // Botón "Ver más / Ver menos emojis"
+  if (toggleBtn && extraRow) {
+    toggleBtn.addEventListener('click', function () {
+      const isHidden = extraRow.classList.contains('d-none');
+      if (isHidden) {
+        extraRow.classList.remove('d-none');
+        toggleBtn.textContent = 'Ver menos emojis';
+      } else {
+        extraRow.classList.add('d-none');
+        toggleBtn.textContent = 'Ver más emojis';
+      }
+    });
+  }
+})();
+</script>
 
 <?php include "footer.php"; ?>
 
