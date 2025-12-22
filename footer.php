@@ -63,6 +63,7 @@
         <ul class="list-unstyled">
           <li class="mb-2"><i class="bi bi-phone me-2"></i><a href="https://wa.me/56946894771" target="_blank" class="text-white text-decoration-none">+56946894771</a></li>
           <li class="mb-2"><i class="bi bi-envelope me-2"></i><a href="contacto.php" class="text-white text-decoration-none">Envíanos un mensaje</a></li>
+          <li class="mb-2"><i class="bi bi-geo-alt-fill me-2"></i>Quilpué, Región de Valparaíso</li>
         </ul>
       </div>
 

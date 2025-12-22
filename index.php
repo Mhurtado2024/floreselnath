@@ -26,8 +26,8 @@
 
   <!-- Título Principal -->
   <h1 class="titulo-principal">
-    FLORES DE BACH<br/>
-    Y TERAPIAS COMPLEMENTARIAS ELNATH
+    TERAPIAS COMPLEMENTARIAS<br/>
+    ELNATH
   </h1>
 
   <!-- Subtítulo -->
@@ -40,6 +40,9 @@
 
   <!-- Sección Terapias -->
   <h2 class="section-title">TERAPIAS</h2>
+  <p class="location-text text-center">
+    <i class="bi bi-geo-alt-fill"></i> Quilpué, Región de Valparaíso
+  </p>
 
   <div id="terapiasCarousel" class="carousel slide mt-5" data-bs-interval="4000" data-bs-ride="carousel">
     <div class="carousel-inner">

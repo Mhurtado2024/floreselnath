@@ -77,6 +77,22 @@ main h1 {
   width: 100px;
   height: 4px;
   background: #4a5d23;
+}
+
+.location-text {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #4a5d23 !important;
+  text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.9),
+               0 0 6px rgba(255, 255, 255, 0.7);
+  margin-top: -25px;
+  margin-bottom: 10px;
+}
+
+.location-text i {
+  font-size: 1.4rem;
+  margin-right: 8px;
+  color: #6b8e23;
   border-radius: 2px;
   box-shadow: 2px 2px 4px rgba(255, 255, 255, 0.9);
 }

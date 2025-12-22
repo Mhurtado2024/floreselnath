@@ -169,8 +169,8 @@ try {
                     </div>
 
                     <div class="text-center">
-                        <a href="detalle_servicio.php?id=<?= $terapia['id'] ?>" class="btn btn-reservar">
-                            <i class="bi bi-calendar-check"></i> Reservar Sesión
+                        <a href="detalle_terapia.php?id=<?= $terapia['id'] ?>" class="btn btn-reservar">
+                            <i class="bi bi-credit-card"></i> Pagar y Reservar
                         </a>
                     </div>
                 </div>

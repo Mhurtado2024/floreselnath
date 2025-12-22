@@ -216,7 +216,7 @@ if (session_status() === PHP_SESSION_NONE) {
                                 <a href="tel:+56946894771">+56 9 4689 4771</a>
                             </div>
                         </div>
-
+                        <!--
                         <div class="contact-item">
                             <i class="bi bi-envelope-fill"></i>
                             <div>
@@ -224,7 +224,7 @@ if (session_status() === PHP_SESSION_NONE) {
                                 <a href="mailto:contacto@floreselnath.cl">contacto@floreselnath.cl</a>
                             </div>
                         </div>
-
+                        -->
                         <div class="contact-item">
                             <i class="bi bi-clock-fill"></i>
                             <div>
@@ -243,9 +243,11 @@ if (session_status() === PHP_SESSION_NONE) {
                         <a href="https://www.instagram.com/floreselnath?igsh=OTVlZjQ3dG1uMW1q" target="_blank" class="social-link" title="Instagram">
                             <i class="bi bi-instagram"></i>
                         </a>
+                        <!--
                         <a href="https://www.facebook.com/floreselnath" target="_blank" class="social-link" title="Facebook">
                             <i class="bi bi-facebook"></i>
                         </a>
+                        -->
                         <a href="https://wa.me/56946894771" target="_blank" class="social-link" title="WhatsApp">
                             <i class="bi bi-whatsapp"></i>
                         </a>
