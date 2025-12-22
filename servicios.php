@@ -1,4 +1,9 @@
 <?php
+// Iniciar sesión al principio del archivo para evitar warnings
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
 require_once 'config/database.php';
 
 try {

@@ -215,7 +215,8 @@ function enviarEmailReservaAdmin($numeroReserva, $nombreCliente, $terapiaNombre,
     </html>
     ";
 
-    $resultado = enviarCorreo(EMAIL_ADMIN, $asunto, $mensaje, true);
+    // Enviar a ambos correos de administración
+    $resultado = enviarCorreo([EMAIL_ADMIN, EMAIL_ADMIN_ADICIONAL], $asunto, $mensaje, true);
 
     if ($resultado) {
         error_log("Email de notificación enviado a admin - Reserva: $numeroReserva");

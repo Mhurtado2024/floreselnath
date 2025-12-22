@@ -101,7 +101,8 @@ function enviarEmailContactoAdmin($nombre, $email, $telefono, $asunto, $mensaje)
     </html>
     ";
 
-    $resultado = enviarCorreo(EMAIL_ADMIN, $asuntoEmail, $mensajeHTML, true);
+    // Enviar a ambos correos de administración
+    $resultado = enviarCorreo([EMAIL_ADMIN, EMAIL_ADMIN_ADICIONAL], $asuntoEmail, $mensajeHTML, true);
 
     if ($resultado) {
         error_log("Email de contacto enviado a admin desde: $email");

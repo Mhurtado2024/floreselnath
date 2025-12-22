@@ -224,7 +224,8 @@ function enviarEmailPedidoAdmin($numeroPedido, $nombreCliente, $total, $metodoPa
     </html>
     ";
 
-    $resultado = enviarCorreo(EMAIL_ADMIN, $asunto, $mensaje, true);
+    // Enviar a ambos correos de administración
+    $resultado = enviarCorreo([EMAIL_ADMIN, EMAIL_ADMIN_ADICIONAL], $asunto, $mensaje, true);
 
     if ($resultado) {
         error_log("Email de notificación enviado a admin - Pedido: $numeroPedido");

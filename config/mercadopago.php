@@ -295,7 +295,8 @@ class MercadoPagoIntegration {
             </html>
             ";
 
-            enviarCorreo(EMAIL_ADMIN, $asuntoAdmin, $mensajeAdmin, true);
+            // Enviar a ambos correos de administración
+            enviarCorreo([EMAIL_ADMIN, EMAIL_ADMIN_ADICIONAL], $asuntoAdmin, $mensajeAdmin, true);
             error_log("Email de notificación enviado a admin - Pedido: $numeroPedido");
 
         } catch (Exception $e) {

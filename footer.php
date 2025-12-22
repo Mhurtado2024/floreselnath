@@ -1,4 +1,28 @@
 
+<style>
+.footer ul li {
+  font-size: 1rem;
+  font-weight: 400;
+  font-style: normal;
+  font-family: inherit;
+}
+
+.footer ul li a {
+  font-size: 1rem;
+  font-weight: 400;
+  font-style: normal;
+  font-family: inherit;
+}
+
+.footer .text-white:hover {
+  opacity: 0.8;
+}
+
+.social-icons a:hover {
+  transform: scale(1.2);
+}
+</style>
+
 <br/>
 <br/>
 <footer class="footer mt-5 py-5 text-white" style="
@@ -36,15 +60,9 @@
 
       <div class="col-lg-3 col-md-6">
         <h5 class="fw-bold mb-3 border-bottom border-white pb-2">Contacto</h5>
-        <ul class="list-unstyled footer-list">
-          <li class="mb-2">
-            <i class="bi bi-phone me-2"></i>
-            <a href="https://wa.me/56946894771" target="_blank" class="text-white text-decoration-none hover-link">+56946894771</a>
-          </li>
-          <li class="mb-2">
-            <i class="bi bi-envelope me-2"></i>
-            <a href="contacto.php" class="text-white text-decoration-none hover-link">Envíanos un mensaje</a>
-          </li>
+        <ul class="list-unstyled">
+          <li class="mb-2"><i class="bi bi-phone me-2"></i><a href="https://wa.me/56946894771" target="_blank" class="text-white text-decoration-none">+56946894771</a></li>
+          <li class="mb-2"><i class="bi bi-envelope me-2"></i><a href="contacto.php" class="text-white text-decoration-none">Envíanos un mensaje</a></li>
         </ul>
       </div>
 
