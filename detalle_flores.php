@@ -8,6 +8,85 @@
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"/>
 <link href="css/styles.css" rel="stylesheet"/>
+<style>
+  /* Estilos del carrusel (mismo estilo que index.php) */
+  .carousel-control-prev,
+  .carousel-control-next {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 50%;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.8;
+    transition: all 0.3s ease;
+  }
+
+  .carousel-control-prev:hover,
+  .carousel-control-next:hover {
+    opacity: 1;
+    transform: translateY(-50%) scale(1.1);
+  }
+
+  .carousel-control-prev {
+    left: -70px;
+  }
+
+  .carousel-control-next {
+    right: -70px;
+  }
+
+  .carousel-inner {
+    padding: 20px 0;
+  }
+
+  @media (max-width: 768px) {
+    .carousel-control-prev {
+      left: -30px;
+    }
+
+    .carousel-control-next {
+      right: -30px;
+    }
+  }
+
+  /* Estilos del marco de imagen (mismo estilo que index.php) */
+  .imagen-marco {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4/3;
+    border-radius: 15px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e8eaf6 100%);
+    padding: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+  }
+
+  .imagen-marco::before {
+    content: '';
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    right: 5px;
+    bottom: 5px;
+    border: 2px solid rgba(102, 126, 234, 0.2);
+    border-radius: 10px;
+    pointer-events: none;
+  }
+
+  .imagen-marco img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+    transition: transform 0.4s ease;
+  }
+
+  .imagen-marco:hover img {
+    transform: scale(1.05);
+  }
+</style>
 </head>
 
 <body class="p-4" style="background: url('img/flores/fondo.jpg') no-repeat center center fixed; background-size: cover;">
@@ -29,27 +108,19 @@
         <div class="carousel-item active">
           <div class="row">
             <div class="col-4">
-              <img src="img/flores/flores1.jpg" alt="Flores de Bach" class="d-block mx-auto rounded" style="max-height:200px;">
+              <div class="imagen-marco">
+                <img src="img/flores/flores1.jpg" alt="Flores de Bach">
+              </div>
             </div>
             <div class="col-4">
-              <img src="img/flores/flores2.jpg" alt="Flores de Bach" class="d-block mx-auto rounded" style="max-height:200px;">
+              <div class="imagen-marco">
+                <img src="img/flores/flores2.jpg" alt="Flores de Bach">
+              </div>
             </div>
             <div class="col-4">
-              <img src="img/flores/flores3.jpg" alt="Flores de Bach" class="d-block mx-auto rounded" style="max-height:200px;">
-            </div>
-          </div>
-        </div>
-
-        <div class="carousel-item">
-          <div class="row">
-            <div class="col-4">
-              <img src="img/flores/flores4.jpg" alt="Flores de Bach" class="d-block mx-auto rounded" style="max-height:200px;">
-            </div>
-            <div class="col-4">
-              <img src="img/flores/flores5.jpg" alt="Flores de Bach" class="d-block mx-auto rounded" style="max-height:200px;">
-            </div>
-            <div class="col-4">
-              <img src="img/flores/flores6.jpg" alt="Flores de Bach" class="d-block mx-auto rounded" style="max-height:200px;">
+              <div class="imagen-marco">
+                <img src="img/flores/flores3.jpg" alt="Flores de Bach">
+              </div>
             </div>
           </div>
         </div>
@@ -57,13 +128,39 @@
         <div class="carousel-item">
           <div class="row">
             <div class="col-4">
-              <img src="img/flores/flores7.jpg" alt="Flores de Bach" class="d-block mx-auto rounded" style="max-height:200px;">
+              <div class="imagen-marco">
+                <img src="img/flores/flores4.jpg" alt="Flores de Bach">
+              </div>
             </div>
             <div class="col-4">
-              <img src="img/flores/flores8.jpg" alt="Flores de Bach" class="d-block mx-auto rounded" style="max-height:200px;">
+              <div class="imagen-marco">
+                <img src="img/flores/flores5.jpg" alt="Flores de Bach">
+              </div>
             </div>
             <div class="col-4">
-              <img src="img/flores/flores9.jpg" alt="Flores de Bach" class="d-block mx-auto rounded" style="max-height:200px;">
+              <div class="imagen-marco">
+                <img src="img/flores/flores6.1.jpg" alt="Flores de Bach">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-item">
+          <div class="row">
+            <div class="col-4">
+              <div class="imagen-marco">
+                <img src="img/flores/flores7.jpg" alt="Flores de Bach">
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="imagen-marco">
+                <img src="img/flores/flores8.jpg" alt="Flores de Bach">
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="imagen-marco">
+                <img src="img/flores/flores9.jpg" alt="Flores de Bach">
+              </div>
             </div>
           </div>
         </div>
@@ -112,7 +209,7 @@
         <div class="card text-center bg-dark bg-opacity-50 text-white h-100">
           <img src="img/producto1.png" class="card-img-top" alt="Flores de bach para uso general"/>
           <div class="card-body">
-            <h5 class="card-title">Flores de bach para uso general</h5>
+            <h5 class="card-title"><a href="tienda.php" class="text-white text-decoration-none">Flores de bach para uso general</a></h5>
             <p class="card-text">Valor x unidad: $10.000<br>Valor x 2 unidades: $15.000<br>Valor x 3 unidades: $20.000</p>
           </div>
         </div>
@@ -121,7 +218,7 @@
         <div class="card text-center bg-dark bg-opacity-50 text-white h-100">
           <img src="img/producto2.png" class="card-img-top" alt="Flores de bach según sello astrológico"/>
           <div class="card-body">
-            <h5 class="card-title">Flores de bach según sello astrológico</h5>
+            <h5 class="card-title"><a href="tienda.php" class="text-white text-decoration-none">Flores de bach según sello astrológico</a></h5>
             <p class="card-text">Valor x unidad: $10.000<br>Valor x 2 unidades: $15.000<br>Valor x 3 unidades: $20.000</p>
           </div>
         </div>
@@ -130,7 +227,7 @@
         <div class="card text-center bg-dark bg-opacity-50 text-white h-100">
           <img src="img/producto3.png" class="card-img-top" alt="Crema corporal 100ml a base de flores"/>
           <div class="card-body">
-            <h5 class="card-title">Crema corporal 100ml a base de flores</h5>
+            <h5 class="card-title"><a href="tienda.php" class="text-white text-decoration-none">Crema corporal 100ml a base de flores</a></h5>
             <p class="card-text">Valor x unidad: $10.000<br>Valor x 2 unidades: $15.000<br>Valor x 3 unidades: $20.000</p>
           </div>
         </div>
@@ -139,7 +236,7 @@
         <div class="card text-center bg-dark bg-opacity-50 text-white h-100">
           <img src="img/producto4.png" class="card-img-top" alt="Crema facial 50ml a base de flores"/>
           <div class="card-body">
-            <h5 class="card-title">Crema facial 50ml a base de flores</h5>
+            <h5 class="card-title"><a href="tienda.php" class="text-white text-decoration-none">Crema facial 50ml a base de flores</a></h5>
             <p class="card-text">Valor x unidad: $10.000<br>Valor x 2 unidades: $15.000<br>Valor x 3 unidades: $20.000</p>
           </div>
         </div>
