@@ -93,21 +93,29 @@ try {
 
     $pdo->commit();
 
-    // Enviar email de notificación al cliente
-    enviarEmailPedidoCliente(
-        $input['email'],
-        $input['nombre'],
-        $numeroPedido,
-        $_SESSION['carrito'],
-        $subtotal,
-        $costoEnvio,
-        $total,
-        $input['tipo_entrega'],
-        $metodoPago
-    );
+    // IMPORTANTE: Solo enviar email si es transferencia bancaria
+    // Si es Mercado Pago, el email se enviará cuando el pago sea confirmado (vía webhook)
+    if ($metodoPago === 'transferencia') {
+        // Enviar email de notificación al cliente
+        enviarEmailPedidoCliente(
+            $input['email'],
+            $input['nombre'],
+            $numeroPedido,
+            $_SESSION['carrito'],
+            $subtotal,
+            $costoEnvio,
+            $total,
+            $input['tipo_entrega'],
+            $metodoPago
+        );
 
-    // Enviar notificación al administrador
-    enviarEmailPedidoAdmin($numeroPedido, $input['nombre'], $total, $metodoPago);
+        // Enviar notificación al administrador
+        enviarEmailPedidoAdmin($numeroPedido, $input['nombre'], $total, $metodoPago);
+
+        error_log("Emails enviados para pedido con transferencia: $numeroPedido");
+    } else {
+        error_log("Pedido Mercado Pago creado, emails se enviarán después del pago: $numeroPedido");
+    }
 
     // Preparar respuesta según método de pago
     $response = [
