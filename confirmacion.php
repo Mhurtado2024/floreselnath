@@ -171,14 +171,8 @@
             <!-- Los detalles se cargarán aquí -->
         </div>
 
-        <div class="info-siguiente">
-            <h4><i class="bi bi-info-circle-fill"></i> ¿Qué sigue?</h4>
-            <ul>
-                <li><strong>Confirmación por Email:</strong> Recibirás un correo con los detalles de tu pedido</li>
-                <li><strong>Contacto:</strong> Nos pondremos en contacto contigo pronto para coordinar el pago</li>
-                <li><strong>Pago:</strong> Una vez confirmado el pago, prepararemos tu pedido</li>
-                <li><strong>Entrega:</strong> Te notificaremos cuando esté listo para retiro o envío</li>
-            </ul>
+        <div id="info-siguiente-container">
+            <!-- Instrucciones se cargarán aquí según método de pago -->
         </div>
 
         <div class="text-muted">
@@ -211,6 +205,9 @@
 
                 if (data.success && data.pedido) {
                     const pedido = data.pedido;
+
+                    // Mostrar instrucciones según método de pago
+                    mostrarInstruccionesPago(pedido.metodo_pago, pedido.total);
 
                     let detalleHTML = `
                         <div class="detalle-pedido">
@@ -263,6 +260,57 @@
             } catch (error) {
                 console.error('Error al cargar detalle:', error);
             }
+        }
+
+        function mostrarInstruccionesPago(metodoPago, total) {
+            const urlParams = new URLSearchParams(window.location.search);
+            const numeroPedido = urlParams.get('pedido');
+            let html = '';
+
+            if (metodoPago === 'transferencia') {
+                html = `
+                    <div style="background: #fff3cd; border-left: 4px solid #ffc107; border-radius: 10px; padding: 25px; margin: 30px 0; text-align: left;">
+                        <h4 style="color: #856404; margin-bottom: 20px;">
+                            <i class="bi bi-bank"></i> Instrucciones de Pago por Transferencia
+                        </h4>
+                        <p><strong>Por favor, realiza la transferencia a la siguiente cuenta:</strong></p>
+                        <div style="background: white; padding: 20px; border-radius: 8px; margin: 15px 0;">
+                            <div style="margin-bottom: 10px;"><strong>Titular:</strong> Carla Mabel Westermayer Rojas</div>
+                            <div style="margin-bottom: 10px;"><strong>RUT:</strong> 16.710.890-3</div>
+                            <div style="margin-bottom: 10px;"><strong>Banco:</strong> Banco Santander</div>
+                            <div style="margin-bottom: 10px;"><strong>Tipo:</strong> Cuenta Corriente</div>
+                            <div style="margin-bottom: 10px;"><strong>Número:</strong> 0-000-83-37231-1</div>
+                            <div style="margin-bottom: 10px;"><strong>Email:</strong> carlawestermayer87@hotmail.com</div>
+                            <div style="margin-top: 15px; padding-top: 15px; border-top: 2px solid #ffc107;">
+                                <strong style="font-size: 1.2rem;">Monto a transferir:</strong>
+                                <span style="font-size: 1.5rem; color: #4a148c; font-weight: bold;">$${formatearPrecio(total)}</span>
+                            </div>
+                        </div>
+                        <div style="background: #fff; border: 2px solid #ffc107; padding: 15px; border-radius: 8px; margin-top: 20px;">
+                            <strong style="color: #856404;"><i class="bi bi-exclamation-triangle"></i> Importante:</strong>
+                            <ul style="margin-bottom: 0; margin-top: 10px;">
+                                <li>Después de realizar la transferencia, envía el comprobante por WhatsApp al <strong>+56 9 4689 4771</strong></li>
+                                <li>Indica tu nombre y número de pedido: <strong>${numeroPedido}</strong></li>
+                                <li>Tu pedido será procesado una vez confirmado el pago</li>
+                            </ul>
+                        </div>
+                    </div>
+                `;
+            } else {
+                html = `
+                    <div class="info-siguiente">
+                        <h4><i class="bi bi-check-circle-fill"></i> Pago Procesado</h4>
+                        <ul>
+                            <li><strong>Confirmación por Email:</strong> Recibirás un correo con los detalles de tu pedido</li>
+                            <li><strong>Pago:</strong> Tu pago fue procesado exitosamente con Mercado Pago</li>
+                            <li><strong>Preparación:</strong> Prepararemos tu pedido a la brevedad</li>
+                            <li><strong>Entrega:</strong> Te notificaremos cuando esté listo para retiro o envío</li>
+                        </ul>
+                    </div>
+                `;
+            }
+
+            document.getElementById('info-siguiente-container').innerHTML = html;
         }
 
         function formatearPrecio(precio) {

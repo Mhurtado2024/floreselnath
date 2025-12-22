@@ -21,6 +21,11 @@
             text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.8), 0 0 10px rgba(255, 255, 255, 0.6);
             margin-bottom: 20px;
             text-align: center;
+            background: none !important;
+            background-color: transparent !important;
+            padding: 0 !important;
+            border: none !important;
+            box-shadow: none !important;
         }
 
         .page-subtitle {

@@ -204,8 +204,102 @@ class MercadoPagoIntegration {
 
             $stmt->execute([$estadoPedido, $estadoPagoDb, $paymentId, $numeroPedido]);
 
+            // Si el pago fue aprobado, enviar emails de confirmación
+            if ($estadoPago === 'approved') {
+                $this->enviarEmailsConfirmacion($numeroPedido);
+            }
+
         } catch (Exception $e) {
             error_log('Error al actualizar estado de pago: ' . $e->getMessage());
+        }
+    }
+
+    /**
+     * Enviar emails de confirmación cuando el pago es aprobado
+     */
+    private function enviarEmailsConfirmacion($numeroPedido) {
+        try {
+            require_once __DIR__ . '/email.php';
+            $pdo = getDBConnection();
+
+            // Obtener datos del pedido
+            $stmt = $pdo->prepare("
+                SELECT p.*, GROUP_CONCAT(
+                    CONCAT(dp.nombre_producto, '|', dp.cantidad, '|', dp.precio_unitario, '|', dp.subtotal)
+                    SEPARATOR ';;'
+                ) as items_data
+                FROM pedidos p
+                LEFT JOIN detalle_pedidos dp ON p.id = dp.pedido_id
+                WHERE p.numero_pedido = ?
+                GROUP BY p.id
+            ");
+
+            $stmt->execute([$numeroPedido]);
+            $pedido = $stmt->fetch(PDO::FETCH_ASSOC);
+
+            if (!$pedido) {
+                error_log("Pedido no encontrado para enviar emails: $numeroPedido");
+                return;
+            }
+
+            // Parsear items del pedido
+            $items = [];
+            if (!empty($pedido['items_data'])) {
+                $itemsArray = explode(';;', $pedido['items_data']);
+                foreach ($itemsArray as $itemData) {
+                    $parts = explode('|', $itemData);
+                    if (count($parts) === 4) {
+                        $items[] = [
+                            'nombre' => $parts[0],
+                            'cantidad_items' => intval($parts[1]),
+                            'precio_unitario' => floatval($parts[2]),
+                            'subtotal' => floatval($parts[3])
+                        ];
+                    }
+                }
+            }
+
+            // Enviar email al cliente
+            $asuntoCliente = "Pago Confirmado - {$pedido['numero_pedido']} - Flores Elnath";
+            $mensajeCliente = generarEmailPedido(
+                $pedido['nombre_cliente'],
+                $pedido['numero_pedido'],
+                $items,
+                $pedido['subtotal'],
+                $pedido['costo_envio'],
+                $pedido['total'],
+                $pedido['tipo_entrega'],
+                'mercadopago'
+            );
+
+            enviarCorreo($pedido['email_cliente'], $asuntoCliente, $mensajeCliente, true);
+            error_log("Email de confirmación enviado a cliente: {$pedido['email_cliente']} - Pedido: $numeroPedido");
+
+            // Enviar email al admin
+            $asuntoAdmin = "Pago Confirmado - {$pedido['numero_pedido']} - Flores Elnath";
+            $mensajeAdmin = "
+            <html>
+            <body style='font-family: Arial, sans-serif;'>
+                <h2>✅ Pago Confirmado por Mercado Pago</h2>
+                <p><strong>Número de Pedido:</strong> {$pedido['numero_pedido']}</p>
+                <p><strong>Cliente:</strong> {$pedido['nombre_cliente']}</p>
+                <p><strong>Email:</strong> {$pedido['email_cliente']}</p>
+                <p><strong>Teléfono:</strong> {$pedido['telefono_cliente']}</p>
+                <p><strong>Total:</strong> $" . number_format($pedido['total'], 0, ',', '.') . "</p>
+                <div style='background: #e8f5e9; padding: 15px; border-left: 4px solid #4caf50; margin: 20px 0;'>
+                    <strong>✅ El pago fue procesado exitosamente con Mercado Pago</strong><br>
+                    Puedes procesar este pedido inmediatamente.
+                </div>
+                <p><a href='https://floreselnath.cl/admin/' style='display: inline-block; padding: 10px 20px; background-color: #667eea; color: white; text-decoration: none; border-radius: 5px; margin-top: 10px;'>Ver Panel de Administración</a></p>
+            </body>
+            </html>
+            ";
+
+            enviarCorreo(EMAIL_ADMIN, $asuntoAdmin, $mensajeAdmin, true);
+            error_log("Email de notificación enviado a admin - Pedido: $numeroPedido");
+
+        } catch (Exception $e) {
+            error_log("Error al enviar emails de confirmación: " . $e->getMessage());
         }
     }
 
