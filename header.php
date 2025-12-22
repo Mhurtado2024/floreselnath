@@ -41,8 +41,8 @@ if (isset($_SESSION['carrito']) && is_array($_SESSION['carrito'])) {
             </a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="servicios.php">
-              <i class="bi bi-calendar-check"></i> Servicios
+            <a class="nav-link" href="terapias.php">
+              <i class="bi bi-calendar-check"></i> Terapias
             </a>
           </li>
           <li class="nav-item">

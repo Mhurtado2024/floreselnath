@@ -47,7 +47,7 @@
       </div>
 
       <div class="col-lg-3 col-md-6">
-        <h5 class="fw-bold mb-3 border-bottom border-white pb-2">Servicios</h5>
+        <h5 class="fw-bold mb-3 border-bottom border-white pb-2">Terapias</h5>
         <ul class="list-unstyled">
           <li class="mb-2">✅ FLORES DE BACH</li>
           <li class="mb-2">✅ GEOMETRÍA SAGRADA</li>
