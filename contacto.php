@@ -233,6 +233,13 @@ if (session_status() === PHP_SESSION_NONE) {
                                 Sábado: 10:00 - 14:00
                             </div>
                         </div>
+                        <div class="contact-item">
+                            <i class="bi bi-geo-alt-fill"></i>
+                            <div>
+                                <strong>Ubicación</strong><br>
+                                Quilpué, Región de Valparaíso
+                            </div>
+                        </div>
                     </div>
 
                     <h3 class="section-title mt-4">

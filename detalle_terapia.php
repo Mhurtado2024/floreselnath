@@ -242,7 +242,7 @@ try {
                     </div>
                     <div class="info-item">
                         <i class="bi bi-calendar-check-fill"></i>
-                        <span><strong>Coordinación:</strong> Previa por WhatsApp</span>
+                        <span><strong>Coordinación:</strong> <?= htmlspecialchars($terapia['coordinacion']) ?></span>
                     </div>
                 </div>
             </div>
@@ -293,11 +293,17 @@ try {
 
                             <div class="mb-3">
                                 <label class="form-label">Modalidad Preferida *</label>
-                                <select class="form-select" id="modalidad" required>
-                                    <option value="">Selecciona una opción</option>
-                                    <option value="presencial">Presencial</option>
-                                    <option value="distancia">A distancia</option>
-                                </select>
+                                <?php if (strtolower($terapia['nombre']) === 'biomagnetismo'): ?>
+                                    <input type="text" class="form-control" value="Presencial" readonly style="background-color: #e9ecef;">
+                                    <input type="hidden" id="modalidad" name="modalidad" value="presencial">
+                                    <small class="text-muted">Esta terapia solo está disponible de forma presencial</small>
+                                <?php else: ?>
+                                    <select class="form-select" id="modalidad" required>
+                                        <option value="">Selecciona una opción</option>
+                                        <option value="presencial" selected>Presencial</option>
+                                        <option value="distancia">A distancia</option>
+                                    </select>
+                                <?php endif; ?>
                             </div>
 
                             <div class="mb-4">
