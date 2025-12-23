@@ -140,6 +140,134 @@ if (session_status() === PHP_SESSION_NONE) {
                 grid-template-columns: 1fr;
             }
         }
+
+        /* Carousel controls */
+        .carousel-control-prev,
+        .carousel-control-next {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            top: 50%;
+            transform: translateY(-50%);
+            opacity: 0.8;
+            transition: all 0.3s ease;
+        }
+
+        .carousel-control-prev:hover,
+        .carousel-control-next:hover {
+            opacity: 1;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .carousel-control-prev {
+            left: -70px;
+        }
+
+        .carousel-control-next {
+            right: -70px;
+        }
+
+        .carousel-inner {
+            padding: 20px 0;
+        }
+
+        @media (max-width: 768px) {
+            .carousel-control-prev {
+                left: -30px;
+            }
+
+            .carousel-control-next {
+                right: -30px;
+            }
+        }
+
+        /* Terapia cards */
+        .terapia-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .terapia-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .terapia-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 50px rgba(102, 126, 234, 0.25);
+            border-color: rgba(102, 126, 234, 0.3);
+        }
+
+        .terapia-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .terapia-card h5 {
+            font-weight: 800;
+            color: #000000 !important;
+            margin-top: 15px;
+            font-size: 1.3rem;
+            letter-spacing: 0.5px;
+            text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.9),
+                         0 0 8px rgba(255, 255, 255, 0.7),
+                         0 0 12px rgba(255, 255, 255, 0.5) !important;
+            background: none !important;
+            -webkit-background-clip: unset !important;
+            -webkit-text-fill-color: #000000 !important;
+            background-clip: unset !important;
+            filter: none !important;
+        }
+
+        .imagen-marco {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4/3;
+            border-radius: 15px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8eaf6 100%);
+            padding: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .imagen-marco::before {
+            content: '';
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            right: 5px;
+            bottom: 5px;
+            border: 2px solid rgba(102, 126, 234, 0.2);
+            border-radius: 10px;
+            pointer-events: none;
+        }
+
+        .imagen-marco img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 10px;
+            transition: transform 0.4s ease;
+        }
+
+        .imagen-marco:hover img {
+            transform: scale(1.05);
+        }
     </style>
 </head>
 <body>
@@ -242,6 +370,85 @@ if (session_status() === PHP_SESSION_NONE) {
             <div class="benefit-icon">🌌</div>
             <div class="benefit-text">Conecta con energías cósmicas</div>
         </div>
+    </div>
+
+    <!-- Otras Terapias -->
+    <h2 class="section-title">OTRAS TERAPIAS</h2>
+
+    <div id="terapiasCarousel" class="carousel slide mt-5 mb-5" data-bs-interval="4000" data-bs-ride="carousel">
+        <div class="carousel-inner">
+            <!-- Slide 1 -->
+            <div class="carousel-item active">
+                <div class="row justify-content-center">
+                    <div class="col-lg-4 col-md-6">
+                        <div class="terapia-card">
+                            <a href="detalle_flores.php" class="text-decoration-none">
+                                <div class="imagen-marco">
+                                    <img src="img/carrusel/flores de bach.png" alt="Flores de Bach" />
+                                </div>
+                                <h5>FLORES DE BACH</h5>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="terapia-card">
+                            <a href="detalle_geometria.php" class="text-decoration-none">
+                                <div class="imagen-marco">
+                                    <img src="img/carrusel/geometria sagrada.png" alt="Geometría Sagrada" />
+                                </div>
+                                <h5>GEOMETRÍA SAGRADA</h5>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="terapia-card">
+                            <a href="detalle_reiki.php" class="text-decoration-none">
+                                <div class="imagen-marco">
+                                    <img src="img/carrusel/reiki.png" alt="Reiki" />
+                                </div>
+                                <h5>REIKI</h5>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="carousel-item">
+                <div class="row justify-content-center">
+                    <div class="col-lg-4 col-md-6">
+                        <div class="terapia-card">
+                            <a href="detalle_cruzankh.php" class="text-decoration-none">
+                                <div class="imagen-marco">
+                                    <img src="img/carrusel/cruz de ankh.png" alt="Cruz de Ankh" />
+                                </div>
+                                <h5>CRUZ DE ANKH</h5>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="terapia-card">
+                            <a href="detalle_bio.php" class="text-decoration-none">
+                                <div class="imagen-marco">
+                                    <img src="img/carrusel/biomagnetismo.png" alt="Biomagnetismo" />
+                                </div>
+                                <h5>BIOMAGNETISMO</h5>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#terapiasCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Anterior</span>
+        </button>
+
+        <button class="carousel-control-next" type="button" data-bs-target="#terapiasCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Siguiente</span>
+        </button>
     </div>
 
     <div class="text-center mb-5">

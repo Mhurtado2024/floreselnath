@@ -1,3 +1,9 @@
+<?php
+// Iniciar sesión al principio del archivo para evitar warnings
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -279,20 +285,25 @@
                     </div>
 
                     <!-- Información de transferencia bancaria -->
-                    <div id="info-transferencia" class="info-entrega" style="display: none; background: #fff3cd; border-left-color: #ffc107;">
-                        <strong><i class="bi bi-bank"></i> Datos para Transferencia:</strong>
+                    <div id="info-transferencia" class="info-entrega" style="display: none; background: #e7f3ff; border-left-color: #0d6efd;">
+                        <strong><i class="bi bi-envelope-check"></i> Instrucciones de Pago:</strong>
                         <div class="mt-3" style="background: white; padding: 15px; border-radius: 8px;">
-                            <p class="mb-2"><strong>Titular:</strong> Carla Mabel Westermayer Rojas</p>
-                            <p class="mb-2"><strong>RUT:</strong> 16.710.890-3</p>
-                            <p class="mb-2"><strong>Banco:</strong> Banco Santander</p>
-                            <p class="mb-2"><strong>Tipo:</strong> Cuenta Corriente</p>
-                            <p class="mb-2"><strong>Número:</strong> 0-000-83-37231-1</p>
-                            <p class="mb-0"><strong>Email:</strong> carlawestermayer87@hotmail.com</p>
+                            <p class="mb-2">
+                                <i class="bi bi-1-circle-fill text-primary"></i>
+                                <strong>Confirma tu pedido</strong> completando el formulario
+                            </p>
+                            <p class="mb-2">
+                                <i class="bi bi-2-circle-fill text-primary"></i>
+                                <strong>Recibirás un correo electrónico</strong> con los datos bancarios para realizar la transferencia
+                            </p>
+                            <p class="mb-0">
+                                <i class="bi bi-3-circle-fill text-primary"></i>
+                                <strong>Envía el comprobante</strong> por WhatsApp al +56 9 4689 4771 indicando tu número de pedido
+                            </p>
                         </div>
-                        <div class="alert alert-warning mt-3 mb-0">
-                            <small><i class="bi bi-exclamation-triangle"></i> <strong>Importante:</strong>
-                            Después de realizar la transferencia, envía el comprobante por WhatsApp al +56 9 4689 4771
-                            indicando tu nombre y número de pedido.</small>
+                        <div class="alert alert-info mt-3 mb-0">
+                            <small><i class="bi bi-shield-check"></i> <strong>Seguridad:</strong>
+                            Los datos bancarios se enviarán únicamente a tu correo electrónico registrado para mayor seguridad.</small>
                         </div>
                     </div>
                 </div>

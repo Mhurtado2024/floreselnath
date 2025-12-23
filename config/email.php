@@ -277,7 +277,7 @@ function generarEmailPedido($nombreCliente, $numeroPedido, $items, $subtotal, $c
                 <p>Si tienes alguna pregunta, no dudes en contactarnos:</p>
                 <ul>
                     <li>📞 WhatsApp: +56946894771</li>
-                    <li>📧 Email: contacto@floreselnath.cl</li>
+                    <li>📧 Email: ventas@floreselnath.cl</li>
                     <li>📷 Instagram: @floreselnath</li>
                 </ul>
             </div>

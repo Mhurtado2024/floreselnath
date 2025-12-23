@@ -64,6 +64,8 @@ if (isset($_SESSION['carrito']) && is_array($_SESSION['carrito'])) {
   </nav>
 </header>
 
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
 <style>
 .header-custom {
   background: linear-gradient(135deg, rgba(102, 126, 234, 0.95) 0%, rgba(118, 75, 162, 0.95) 100%);
@@ -87,6 +89,7 @@ if (isset($_SESSION['carrito']) && is_array($_SESSION['carrito'])) {
 }
 
 .brand-text {
+  font-family: 'Dancing Script', cursive;
   font-size: 1.5rem;
   font-weight: bold;
   color: white;
