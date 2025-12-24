@@ -1,7 +1,10 @@
 <?php
+ob_start(); // Capturar cualquier output accidental
 require_once '../config/session.php';
-header('Content-Type: application/json');
 require_once '../config/database.php';
+ob_end_clean(); // Limpiar el buffer
+
+header('Content-Type: application/json');
 
 // Verificar autenticación
 if (!isset($_SESSION['admin_logged_in'])) {
