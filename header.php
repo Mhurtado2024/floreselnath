@@ -97,8 +97,8 @@ if (isset($_SESSION['carrito']) && is_array($_SESSION['carrito'])) {
 /* Banner de envíos animado */
 .shipping-banner {
   position: absolute;
-  left: 230px;
-  right: 550px;
+  left: 250px;
+  right: 570px;
   top: 50%;
   transform: translateY(-50%);
   overflow: hidden;
