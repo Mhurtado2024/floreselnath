@@ -110,6 +110,28 @@
     </button>
   </div>
 
+  <!-- Banner de Envíos -->
+  <div class="row justify-content-center mt-5 mb-4">
+    <div class="col-lg-10">
+      <div class="alert" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none; border-radius: 20px; color: white; padding: 30px; box-shadow: 0 8px 30px rgba(102, 126, 234, 0.3);">
+        <div class="row align-items-center">
+          <div class="col-md-2 text-center">
+            <i class="bi bi-truck" style="font-size: 4rem;"></i>
+          </div>
+          <div class="col-md-7">
+            <h4 class="mb-2"><strong>Productos con Envío a Todo Chile</strong></h4>
+            <p class="mb-0" style="font-size: 1.1rem;">Lleva nuestras Flores de Bach y productos a cualquier región del país. Entregas en 2-7 días hábiles.</p>
+          </div>
+          <div class="col-md-3 text-center">
+            <a href="tienda.php" class="btn btn-light btn-lg" style="border-radius: 15px; font-weight: bold; padding: 12px 30px;">
+              <i class="bi bi-cart-check"></i> Ir a Tienda
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Sección de Testimonios -->
   <section class="testimonios-section mt-5">
     <h2 class="section-title">TESTIMONIOS</h2>

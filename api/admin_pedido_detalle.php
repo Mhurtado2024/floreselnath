@@ -22,8 +22,17 @@ try {
 
     $pdo = getDBConnection();
 
-    // Obtener información del pedido
-    $stmt = $pdo->prepare("SELECT * FROM pedidos WHERE id = ?");
+    // Obtener información del pedido con región y comuna
+    $stmt = $pdo->prepare("
+        SELECT
+            p.*,
+            r.nombre as region_nombre,
+            c.nombre as comuna_nombre
+        FROM pedidos p
+        LEFT JOIN regiones r ON p.region_id = r.id
+        LEFT JOIN comunas c ON p.comuna_id = c.id
+        WHERE p.id = ?
+    ");
     $stmt->execute([$pedidoId]);
     $pedido = $stmt->fetch();
 

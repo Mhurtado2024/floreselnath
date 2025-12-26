@@ -3,6 +3,10 @@
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
+
+// Cargar configuración de Google Maps
+require_once 'config/maps_config.php';
+$googleMapsApiKey = getGoogleMapsApiKey();
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -160,6 +164,47 @@ if (session_status() === PHP_SESSION_NONE) {
             display: block;
         }
 
+        /* Estilos para autocompletado de Google Maps */
+        .pac-container {
+            z-index: 10000 !important;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            margin-top: 5px;
+            font-family: inherit;
+        }
+
+        .pac-item {
+            padding: 10px 15px;
+            cursor: pointer;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .pac-item:hover {
+            background-color: #f0e6ff;
+        }
+
+        .pac-icon {
+            margin-right: 10px;
+        }
+
+        .direccion-validada {
+            border-color: #4caf50 !important;
+            background-color: #f1f8f4;
+        }
+
+        .direccion-input-container {
+            position: relative;
+        }
+
+        .direccion-validada-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #4caf50;
+            font-size: 1.2rem;
+        }
+
         @media (max-width: 768px) {
             .resumen-pedido {
                 position: relative;
@@ -221,28 +266,59 @@ if (session_status() === PHP_SESSION_NONE) {
                     <div class="opcion-entrega" onclick="seleccionarEntrega('domicilio')">
                         <label style="cursor: pointer; width: 100%;">
                             <input type="radio" name="tipo_entrega" value="domicilio">
-                            <strong>Envío a Domicilio</strong>
+                            <strong>Envío a Domicilio - Todo Chile</strong>
                             <div class="text-muted mt-2">
-                                <small>Recibe tu pedido en la dirección que indiques</small>
+                                <small><i class="bi bi-geo-alt"></i> Realizamos envíos a todas las regiones de Chile</small>
                             </div>
                         </label>
                     </div>
 
                     <!-- Campos de envío a domicilio -->
                     <div id="campos-envio" class="campos-envio">
-                        <div class="mb-3">
-                            <label class="form-label">Dirección *</label>
-                            <input type="text" class="form-control" id="direccion">
+                        <!-- Información de Envíos -->
+                        <div class="alert alert-info mb-3" style="border-left: 4px solid #0d6efd;">
+                            <h6 class="alert-heading"><i class="bi bi-truck"></i> Información de Envíos</h6>
+                            <p class="mb-2"><strong>Cobertura:</strong> Realizamos envíos a todo Chile</p>
+                            <p class="mb-2"><strong>Tiempo de entrega:</strong></p>
+                            <ul class="mb-2" style="padding-left: 20px;">
+                                <li>Región Metropolitana: 2-3 días hábiles</li>
+                                <li>Regiones cercanas (V, VI, VIII): 3-5 días hábiles</li>
+                                <li>Regiones extremas (I, II, XI, XII): 5-7 días hábiles</li>
+                            </ul>
+                            <p class="mb-0"><strong>Costo de envío:</strong> Se calcula según destino y se mostrará antes de finalizar tu compra</p>
                         </div>
-                        <div class="row">
-                            <div class="col-md-8 mb-3">
-                                <label class="form-label">Ciudad *</label>
-                                <input type="text" class="form-control" id="ciudad">
+
+                        <div class="mb-3">
+                            <label class="form-label">Región *</label>
+                            <select class="form-select" id="region" onchange="cargarComunas()">
+                                <option value="">Selecciona tu región</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Comuna *</label>
+                            <select class="form-select" id="comuna" disabled>
+                                <option value="">Primero selecciona una región</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">
+                                Dirección Completa *
+                                <i class="bi bi-info-circle text-muted" title="Comienza a escribir y selecciona de las sugerencias"></i>
+                            </label>
+                            <div class="direccion-input-container">
+                                <input type="text" class="form-control" id="direccion" placeholder="Comienza a escribir tu dirección...">
+                                <i class="bi bi-check-circle-fill direccion-validada-icon" id="direccion-validada-icon" style="display: none;"></i>
                             </div>
-                            <div class="col-md-4 mb-3">
-                                <label class="form-label">Código Postal</label>
-                                <input type="text" class="form-control" id="codigo_postal">
-                            </div>
+                            <small class="text-muted">
+                                <i class="bi bi-lightbulb"></i> Escribe tu dirección y selecciona de las sugerencias automáticas. Puedo agregar depto, casa, etc. después.
+                            </small>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Código Postal</label>
+                            <input type="text" class="form-control" id="codigo_postal" placeholder="Opcional">
                         </div>
                     </div>
 
@@ -510,11 +586,12 @@ if (session_status() === PHP_SESSION_NONE) {
 
             // Validar dirección si es envío a domicilio
             if (tipoEntrega === 'domicilio') {
+                const region = document.getElementById('region').value;
+                const comuna = document.getElementById('comuna').value;
                 const direccion = document.getElementById('direccion').value.trim();
-                const ciudad = document.getElementById('ciudad').value.trim();
 
-                if (!direccion || !ciudad) {
-                    alert('Por favor, completa los datos de envío');
+                if (!region || !comuna || !direccion) {
+                    alert('Por favor, completa todos los datos de envío (región, comuna y dirección)');
                     return;
                 }
             }
@@ -530,8 +607,9 @@ if (session_status() === PHP_SESSION_NONE) {
                     email: email,
                     telefono: telefono,
                     tipo_entrega: tipoEntrega,
+                    region_id: tipoEntrega === 'domicilio' ? document.getElementById('region').value : '',
+                    comuna_id: tipoEntrega === 'domicilio' ? document.getElementById('comuna').value : '',
                     direccion: tipoEntrega === 'domicilio' ? document.getElementById('direccion').value : '',
-                    ciudad: tipoEntrega === 'domicilio' ? document.getElementById('ciudad').value : '',
                     codigo_postal: tipoEntrega === 'domicilio' ? document.getElementById('codigo_postal').value : '',
                     notas: document.getElementById('notas').value,
                     costo_envio: costoEnvio,
@@ -581,10 +659,133 @@ if (session_status() === PHP_SESSION_NONE) {
             return new Intl.NumberFormat('es-CL').format(precio);
         }
 
+        // Cargar regiones desde la base de datos
+        async function cargarRegiones() {
+            try {
+                const response = await fetch('api/regiones.php');
+                const data = await response.json();
+
+                if (data.success) {
+                    const selectRegion = document.getElementById('region');
+                    selectRegion.innerHTML = '<option value="">Selecciona tu región</option>';
+
+                    data.regiones.forEach(region => {
+                        const option = document.createElement('option');
+                        option.value = region.id;
+                        option.textContent = region.nombre;
+                        selectRegion.appendChild(option);
+                    });
+                }
+            } catch (error) {
+                console.error('Error al cargar regiones:', error);
+            }
+        }
+
+        // Cargar comunas según región seleccionada
+        async function cargarComunas() {
+            const regionId = document.getElementById('region').value;
+            const selectComuna = document.getElementById('comuna');
+
+            if (!regionId) {
+                selectComuna.innerHTML = '<option value="">Primero selecciona una región</option>';
+                selectComuna.disabled = true;
+                return;
+            }
+
+            try {
+                const response = await fetch(`api/comunas.php?region_id=${regionId}`);
+                const data = await response.json();
+
+                if (data.success) {
+                    selectComuna.innerHTML = '<option value="">Selecciona tu comuna</option>';
+
+                    data.comunas.forEach(comuna => {
+                        const option = document.createElement('option');
+                        option.value = comuna.id;
+                        option.textContent = comuna.nombre;
+                        selectComuna.appendChild(option);
+                    });
+
+                    selectComuna.disabled = false;
+                }
+            } catch (error) {
+                console.error('Error al cargar comunas:', error);
+                selectComuna.innerHTML = '<option value="">Error al cargar comunas</option>';
+            }
+        }
+
+        // Variables globales para Google Maps
+        let autocomplete;
+        let direccionValidada = false;
+
+        // Inicializar autocompletado de Google Maps
+        function inicializarAutocompletado() {
+            const input = document.getElementById('direccion');
+            const selectRegion = document.getElementById('region');
+            const selectComuna = document.getElementById('comuna');
+
+            // Crear el autocompletado de Google Maps
+            autocomplete = new google.maps.places.Autocomplete(input, {
+                componentRestrictions: { country: 'cl' }, // Restringir a Chile
+                fields: ['address_components', 'formatted_address', 'geometry', 'name'],
+                types: ['address'] // Solo direcciones, no negocios
+            });
+
+            // Cuando el usuario selecciona una dirección
+            autocomplete.addListener('place_changed', function() {
+                const place = autocomplete.getPlace();
+
+                if (!place.geometry) {
+                    console.log('No se encontró geometría para esta dirección');
+                    direccionValidada = false;
+                    document.getElementById('direccion-validada-icon').style.display = 'none';
+                    input.classList.remove('direccion-validada');
+                    return;
+                }
+
+                // Marcar como validada
+                direccionValidada = true;
+                document.getElementById('direccion-validada-icon').style.display = 'block';
+                input.classList.add('direccion-validada');
+
+                // Extraer información de la dirección
+                let comuna = '';
+                let region = '';
+
+                place.address_components.forEach(component => {
+                    if (component.types.includes('locality') || component.types.includes('administrative_area_level_3')) {
+                        comuna = component.long_name;
+                    }
+                    if (component.types.includes('administrative_area_level_1')) {
+                        region = component.long_name;
+                    }
+                });
+
+                console.log('Dirección seleccionada:', {
+                    direccion: place.formatted_address,
+                    comuna: comuna,
+                    region: region
+                });
+
+                // Opcional: Auto-seleccionar región y comuna si coinciden
+                // Esto requeriría comparar los nombres con los de la base de datos
+            });
+
+            // Limpiar validación si el usuario modifica manualmente
+            input.addEventListener('input', function() {
+                if (direccionValidada) {
+                    direccionValidada = false;
+                    document.getElementById('direccion-validada-icon').style.display = 'none';
+                    input.classList.remove('direccion-validada');
+                }
+            });
+        }
+
         // Inicializar al cargar
         document.addEventListener('DOMContentLoaded', () => {
             cargarResumen();
             cargarConfiguracion();
+            cargarRegiones(); // Cargar regiones al inicio
 
             // Marcar primera opción de entrega como seleccionada
             const primeraOpcionEntrega = document.querySelector('input[name="tipo_entrega"]:checked');
@@ -599,5 +800,8 @@ if (session_status() === PHP_SESSION_NONE) {
             }
         });
     </script>
+
+    <!-- Google Maps Places API -->
+    <script src="https://maps.googleapis.com/maps/api/js?key=<?php echo htmlspecialchars($googleMapsApiKey); ?>&libraries=places&callback=inicializarAutocompletado" async defer></script>
 </body>
 </html>

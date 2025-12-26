@@ -20,8 +20,8 @@ try {
 
     // Validar dirección si es envío a domicilio
     if ($input['tipo_entrega'] === 'domicilio') {
-        if (empty($input['direccion']) || empty($input['ciudad'])) {
-            throw new Exception('Faltan datos de envío');
+        if (empty($input['region_id']) || empty($input['comuna_id']) || empty($input['direccion'])) {
+            throw new Exception('Faltan datos de envío (región, comuna o dirección)');
         }
     }
 
@@ -47,9 +47,9 @@ try {
     $stmt = $pdo->prepare("
         INSERT INTO pedidos (
             numero_pedido, nombre_cliente, email_cliente, telefono_cliente,
-            tipo_entrega, direccion_entrega, ciudad, codigo_postal,
+            tipo_entrega, region_id, comuna_id, direccion_entrega, ciudad, codigo_postal,
             costo_envio, subtotal, total, estado, estado_pago, notas, metodo_pago
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pendiente', 'pendiente', ?, ?)
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pendiente', 'pendiente', ?, ?)
     ");
 
     $stmt->execute([
@@ -58,8 +58,10 @@ try {
         $input['email'],
         $input['telefono'],
         $input['tipo_entrega'],
+        $input['region_id'] ?? null,
+        $input['comuna_id'] ?? null,
         $input['direccion'] ?? '',
-        $input['ciudad'] ?? '',
+        $input['ciudad'] ?? '', // Mantener para compatibilidad
         $input['codigo_postal'] ?? '',
         $costoEnvio,
         $subtotal,

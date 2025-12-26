@@ -240,6 +240,19 @@ if (session_status() === PHP_SESSION_NONE) {
         <h1 class="page-title" style="text-align: center !important;">TIENDA</h1>
         <p class="page-subtitle">Descubre nuestros productos de Flores de Bach</p>
 
+        <!-- Banner de Envíos -->
+        <div class="alert alert-info mb-4" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none; border-radius: 15px; color: white;">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h5 class="mb-2"><i class="bi bi-truck"></i> Envíos a Todo Chile</h5>
+                    <p class="mb-0">Realizamos envíos a todas las regiones del país. Tiempo de entrega: 2-7 días hábiles según destino.</p>
+                </div>
+                <div class="col-md-4 text-end">
+                    <i class="bi bi-geo-alt-fill" style="font-size: 3rem; opacity: 0.3;"></i>
+                </div>
+            </div>
+        </div>
+
         <div class="row" id="productos-container">
             <!-- Los productos se cargarán aquí dinámicamente -->
         </div>

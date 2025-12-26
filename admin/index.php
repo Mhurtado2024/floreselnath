@@ -690,8 +690,9 @@ if (!isset($_SESSION['admin_logged_in'])) {
             `;
 
             if (pedido.tipo_entrega === 'domicilio') {
-                html += `<strong>Dirección:</strong> ${pedido.direccion_entrega}<br>
-                         <strong>Ciudad:</strong> ${pedido.ciudad}`;
+                html += `${pedido.region_nombre ? `<strong>Región:</strong> ${pedido.region_nombre}<br>` : ''}
+                         ${pedido.comuna_nombre ? `<strong>Comuna:</strong> ${pedido.comuna_nombre}<br>` : (pedido.ciudad ? `<strong>Comuna:</strong> ${pedido.ciudad}<br>` : '')}
+                         <strong>Dirección:</strong> ${pedido.direccion_entrega}`;
             }
 
             html += `</p></div></div>`;
