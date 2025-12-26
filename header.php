@@ -22,6 +22,20 @@ if (isset($_SESSION['carrito']) && is_array($_SESSION['carrito'])) {
         <span class="brand-text">FLORES ELNATH</span>
       </a>
 
+      <!-- Banner de envíos animado -->
+      <div class="shipping-banner d-none d-lg-block">
+        <div class="shipping-content">
+          <span class="shipping-text">Productos con envío a todo Chile</span>
+          <i class="bi bi-truck"></i>
+          <span class="shipping-text">Productos con envío a todo Chile</span>
+          <i class="bi bi-box-seam"></i>
+          <span class="shipping-text">Productos con envío a todo Chile</span>
+          <i class="bi bi-truck"></i>
+          <span class="shipping-text">Productos con envío a todo Chile</span>
+          <i class="bi bi-box-seam"></i>
+        </div>
+      </div>
+
       <!-- Botón hamburguesa para móviles -->
       <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
@@ -76,6 +90,70 @@ if (isset($_SESSION['carrito']) && is_array($_SESSION['carrito'])) {
   backdrop-filter: blur(10px);
 }
 
+.header-custom .navbar {
+  position: relative;
+}
+
+/* Banner de envíos animado */
+.shipping-banner {
+  position: absolute;
+  left: 230px;
+  right: 550px;
+  top: 50%;
+  transform: translateY(-50%);
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.shipping-content {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  gap: 25px;
+  animation: scrollShipping 20s linear infinite;
+  padding-left: 100%;
+}
+
+.shipping-text {
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  padding: 0 15px;
+}
+
+.shipping-banner i {
+  font-size: 1.3rem;
+  color: #FFD700;
+  animation: bounceIcon 2s infinite;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.5));
+}
+
+@keyframes scrollShipping {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes bounceIcon {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.shipping-banner:hover .shipping-content {
+  animation-play-state: paused;
+}
+
 .header-logo {
   width: 50px;
   height: 50px;
@@ -97,6 +175,11 @@ if (isset($_SESSION['carrito']) && is_array($_SESSION['carrito'])) {
   letter-spacing: 1px;
 }
 
+.navbar-brand {
+  position: relative;
+  z-index: 10;
+}
+
 .navbar-nav .nav-link {
   color: white !important;
   font-size: 1.1rem;
@@ -106,6 +189,7 @@ if (isset($_SESSION['carrito']) && is_array($_SESSION['carrito'])) {
   border-radius: 8px;
   transition: all 0.3s ease;
   position: relative;
+  z-index: 10;
   text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
 }
 
