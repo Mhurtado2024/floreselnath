@@ -1,32 +1,14 @@
 <?php
-require_once '../config/database.php';
+require_once '../config/stored_procedures.php';
 
 try {
-    $pdo = getDBConnection();
+    $sp = new StoredProcedures();
 
     $fechaDesde = $_GET['fecha_desde'] ?? date('Y-m-d', strtotime('-30 days'));
     $fechaHasta = $_GET['fecha_hasta'] ?? date('Y-m-d');
 
-    // Consultar pedidos
-    $stmt = $pdo->prepare("
-        SELECT
-            numero_pedido,
-            fecha_pedido,
-            nombre_cliente,
-            email_cliente,
-            telefono_cliente,
-            metodo_pago,
-            tipo_entrega,
-            subtotal,
-            costo_envio,
-            total,
-            estado
-        FROM pedidos
-        WHERE DATE(fecha_pedido) BETWEEN ? AND ?
-        ORDER BY fecha_pedido DESC
-    ");
-    $stmt->execute([$fechaDesde, $fechaHasta]);
-    $pedidos = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    // Consultar pedidos usando procedimiento almacenado
+    $pedidos = $sp->reporteDetalleVentas($fechaDesde, $fechaHasta);
 
     // Configurar headers para descarga CSV
     header('Content-Type: text/csv; charset=utf-8');

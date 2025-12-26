@@ -1,17 +1,10 @@
 <?php
 header('Content-Type: application/json');
-require_once '../config/database.php';
+require_once '../config/stored_procedures.php';
 
 try {
-    $pdo = getDBConnection();
-
-    $stmt = $pdo->query("
-        SELECT id, nombre, numero_romano, codigo
-        FROM regiones
-        ORDER BY nombre
-    ");
-
-    $regiones = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    $sp = new StoredProcedures();
+    $regiones = $sp->obtenerRegiones();
 
     echo json_encode([
         'success' => true,

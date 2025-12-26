@@ -1,6 +1,6 @@
 <?php
 header('Content-Type: application/json');
-require_once '../config/database.php';
+require_once '../config/stored_procedures.php';
 
 try {
     $regionId = $_GET['region_id'] ?? null;
@@ -9,17 +9,8 @@ try {
         throw new Exception('ID de región no proporcionado');
     }
 
-    $pdo = getDBConnection();
-
-    $stmt = $pdo->prepare("
-        SELECT id, nombre
-        FROM comunas
-        WHERE region_id = ?
-        ORDER BY nombre
-    ");
-
-    $stmt->execute([$regionId]);
-    $comunas = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    $sp = new StoredProcedures();
+    $comunas = $sp->obtenerComunasPorRegion($regionId);
 
     echo json_encode([
         'success' => true,

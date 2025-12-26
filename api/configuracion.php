@@ -1,13 +1,12 @@
 <?php
 header('Content-Type: application/json');
-require_once '../config/database.php';
+require_once '../config/stored_procedures.php';
 
 try {
-    $pdo = getDBConnection();
+    $sp = new StoredProcedures();
 
-    // Obtener todas las configuraciones relevantes
-    $stmt = $pdo->query("SELECT clave, valor FROM configuracion");
-    $configuraciones = $stmt->fetchAll(PDO::FETCH_KEY_PAIR);
+    // Obtener todas las configuraciones usando procedimiento almacenado
+    $configuraciones = $sp->obtenerConfiguracion();
 
     echo json_encode($configuraciones);
 

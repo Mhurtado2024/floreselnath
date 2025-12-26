@@ -1,24 +1,11 @@
 <?php
-require_once '../config/database.php';
+require_once '../config/stored_procedures.php';
 
 try {
-    $pdo = getDBConnection();
+    $sp = new StoredProcedures();
 
-    // Consultar clientes
-    $stmt = $pdo->query("
-        SELECT
-            nombre_cliente as nombre,
-            email_cliente as email,
-            telefono_cliente as telefono,
-            COUNT(*) as total_pedidos,
-            SUM(total) as total_gastado,
-            MAX(fecha_pedido) as ultima_compra,
-            MIN(fecha_pedido) as primera_compra
-        FROM pedidos
-        GROUP BY email_cliente
-        ORDER BY ultima_compra DESC
-    ");
-    $clientes = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    // Consultar clientes usando procedimiento almacenado
+    $clientes = $sp->obtenerClientes('');
 
     // Configurar headers para descarga CSV
     header('Content-Type: text/csv; charset=utf-8');

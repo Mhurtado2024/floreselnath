@@ -1,7 +1,7 @@
 <?php
 ob_start(); // Capturar cualquier output accidental
 require_once '../config/session.php';
-require_once '../config/database.php';
+require_once '../config/stored_procedures.php';
 ob_end_clean(); // Limpiar el buffer
 
 header('Content-Type: application/json');
@@ -14,75 +14,26 @@ if (!isset($_SESSION['admin_logged_in'])) {
 }
 
 try {
-    $pdo = getDBConnection();
+    $sp = new StoredProcedures();
 
-    // Estadísticas generales
-    $stats = [];
+    // Estadísticas generales usando procedimiento almacenado
+    $statsData = $sp->adminDashboardEstadisticas();
 
-    // Pedidos pendientes
-    $stmt = $pdo->query("SELECT COUNT(*) as count FROM pedidos WHERE estado = 'pendiente'");
-    $stats['pendientes'] = $stmt->fetch(PDO::FETCH_ASSOC)['count'];
+    $stats = [
+        'pendientes' => $statsData['pendientes'] ?? 0,
+        'confirmados' => $statsData['confirmados'] ?? 0,
+        'ingresos_mes' => $statsData['ingresos_mes'] ?? 0,
+        'total_clientes' => $statsData['total_clientes'] ?? 0
+    ];
 
-    // Pedidos confirmados
-    $stmt = $pdo->query("SELECT COUNT(*) as count FROM pedidos WHERE estado = 'confirmado'");
-    $stats['confirmados'] = $stmt->fetch(PDO::FETCH_ASSOC)['count'];
+    // Ventas por método de pago usando procedimiento almacenado
+    $metodosPago = $sp->adminMetodosPago();
 
-    // Ingresos del mes actual
-    $stmt = $pdo->query("
-        SELECT COALESCE(SUM(total), 0) as total
-        FROM pedidos
-        WHERE MONTH(fecha_pedido) = MONTH(CURRENT_DATE())
-        AND YEAR(fecha_pedido) = YEAR(CURRENT_DATE())
-        AND estado != 'cancelado'
-    ");
-    $stats['ingresos_mes'] = $stmt->fetch(PDO::FETCH_ASSOC)['total'];
+    // Productos más vendidos usando procedimiento almacenado
+    $productosVendidos = $sp->adminProductosVendidos();
 
-    // Total de clientes únicos
-    $stmt = $pdo->query("SELECT COUNT(DISTINCT email_cliente) as count FROM pedidos");
-    $stats['total_clientes'] = $stmt->fetch(PDO::FETCH_ASSOC)['count'];
-
-    // Ventas por método de pago (últimos 30 días)
-    $stmt = $pdo->query("
-        SELECT
-            metodo_pago,
-            COUNT(*) as cantidad,
-            SUM(total) as total
-        FROM pedidos
-        WHERE fecha_pedido >= DATE_SUB(CURRENT_DATE(), INTERVAL 30 DAY)
-        AND estado != 'cancelado'
-        GROUP BY metodo_pago
-    ");
-    $metodosPago = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-    // Productos más vendidos
-    $stmt = $pdo->query("
-        SELECT
-            dp.nombre_producto,
-            SUM(dp.cantidad) as total_vendido
-        FROM detalle_pedidos dp
-        INNER JOIN pedidos p ON dp.pedido_id = p.id
-        WHERE p.estado != 'cancelado'
-        AND p.fecha_pedido >= DATE_SUB(CURRENT_DATE(), INTERVAL 30 DAY)
-        GROUP BY dp.nombre_producto
-        ORDER BY total_vendido DESC
-        LIMIT 5
-    ");
-    $productosVendidos = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-    // Pedidos recientes
-    $stmt = $pdo->query("
-        SELECT
-            id,
-            numero_pedido,
-            nombre_cliente,
-            total,
-            estado,
-            fecha_pedido
-        FROM pedidos
-        ORDER BY fecha_pedido DESC
-        LIMIT 10
-    ");
-    $pedidosRecientes = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    // Pedidos recientes usando procedimiento almacenado
+    $pedidosRecientes = $sp->adminPedidosRecientes();
 
     echo json_encode([
         'success' => true,

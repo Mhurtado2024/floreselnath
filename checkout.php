@@ -205,6 +205,29 @@ $googleMapsApiKey = getGoogleMapsApiKey();
             font-size: 1.2rem;
         }
 
+        /* Animaciones para notificaciones */
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideOut {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+        }
+
         @media (max-width: 768px) {
             .resumen-pedido {
                 position: relative;
@@ -666,6 +689,9 @@ $googleMapsApiKey = getGoogleMapsApiKey();
                 const data = await response.json();
 
                 if (data.success) {
+                    // Guardar las regiones para búsqueda
+                    regionesData = data.regiones;
+
                     const selectRegion = document.getElementById('region');
                     selectRegion.innerHTML = '<option value="">Selecciona tu región</option>';
 
@@ -697,6 +723,9 @@ $googleMapsApiKey = getGoogleMapsApiKey();
                 const data = await response.json();
 
                 if (data.success) {
+                    // Guardar las comunas para búsqueda
+                    comunasData[regionId] = data.comunas;
+
                     selectComuna.innerHTML = '<option value="">Selecciona tu comuna</option>';
 
                     data.comunas.forEach(comuna => {
@@ -717,12 +746,129 @@ $googleMapsApiKey = getGoogleMapsApiKey();
         // Variables globales para Google Maps
         let autocomplete;
         let direccionValidada = false;
+        let regionesData = []; // Almacenar todas las regiones
+        let comunasData = {}; // Almacenar todas las comunas por región
+
+        // Normalizar nombre para comparación
+        function normalizarNombre(nombre) {
+            return nombre
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "") // Quitar acentos
+                .replace(/región\s+de\s+/g, '') // Quitar "Región de"
+                .replace(/región\s+del?\s+/g, '') // Quitar "Región del/de la"
+                .replace(/región\s+/g, '') // Quitar "Región"
+                .trim();
+        }
+
+        // Buscar región por nombre (con coincidencia flexible)
+        function buscarRegionPorNombre(nombreRegion) {
+            const nombreNormalizado = normalizarNombre(nombreRegion);
+
+            // Primero buscar coincidencia exacta
+            let region = regionesData.find(r =>
+                normalizarNombre(r.nombre) === nombreNormalizado
+            );
+
+            // Si no encuentra, buscar por inclusión
+            if (!region) {
+                region = regionesData.find(r =>
+                    normalizarNombre(r.nombre).includes(nombreNormalizado) ||
+                    nombreNormalizado.includes(normalizarNombre(r.nombre))
+                );
+            }
+
+            return region;
+        }
+
+        // Buscar comuna por nombre dentro de una región
+        function buscarComunaPorNombre(nombreComuna, regionId) {
+            if (!comunasData[regionId]) return null;
+
+            const nombreNormalizado = normalizarNombre(nombreComuna);
+
+            return comunasData[regionId].find(c =>
+                normalizarNombre(c.nombre) === nombreNormalizado
+            );
+        }
+
+        // Auto-seleccionar región y comuna basado en la dirección de Google
+        async function autoSeleccionarRegionComuna(nombreRegion, nombreComuna) {
+            const selectRegion = document.getElementById('region');
+            const selectComuna = document.getElementById('comuna');
+
+            if (!nombreRegion || !nombreComuna) {
+                console.log('Falta información de región o comuna');
+                return;
+            }
+
+            // Buscar la región
+            const region = buscarRegionPorNombre(nombreRegion);
+
+            if (region) {
+                // Seleccionar la región
+                selectRegion.value = region.id;
+                console.log('✓ Región auto-seleccionada:', region.nombre);
+
+                // Cargar las comunas de esa región
+                await cargarComunas();
+
+                // Esperar un momento para que se carguen las comunas
+                setTimeout(() => {
+                    // Buscar la comuna
+                    const comuna = buscarComunaPorNombre(nombreComuna, region.id);
+
+                    if (comuna) {
+                        selectComuna.value = comuna.id;
+                        console.log('✓ Comuna auto-seleccionada:', comuna.nombre);
+
+                        // Mostrar mensaje de éxito al usuario
+                        mostrarNotificacion('✓ Región y comuna detectadas automáticamente', 'success');
+                    } else {
+                        console.log('⚠ No se encontró la comuna:', nombreComuna);
+                        mostrarNotificacion('⚠ Por favor selecciona tu comuna manualmente', 'warning');
+                    }
+                }, 500);
+            } else {
+                console.log('⚠ No se encontró la región:', nombreRegion);
+                mostrarNotificacion('⚠ Por favor selecciona tu región manualmente', 'warning');
+            }
+        }
+
+        // Mostrar notificación temporal
+        function mostrarNotificacion(mensaje, tipo = 'info') {
+            const colores = {
+                'success': '#4caf50',
+                'warning': '#ff9800',
+                'info': '#2196f3'
+            };
+
+            const notif = document.createElement('div');
+            notif.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${colores[tipo]};
+                color: white;
+                padding: 15px 20px;
+                border-radius: 10px;
+                box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+                z-index: 10001;
+                animation: slideIn 0.3s ease;
+                max-width: 300px;
+            `;
+            notif.textContent = mensaje;
+            document.body.appendChild(notif);
+
+            setTimeout(() => {
+                notif.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => notif.remove(), 300);
+            }, 3000);
+        }
 
         // Inicializar autocompletado de Google Maps
         function inicializarAutocompletado() {
             const input = document.getElementById('direccion');
-            const selectRegion = document.getElementById('region');
-            const selectComuna = document.getElementById('comuna');
 
             // Crear el autocompletado de Google Maps
             autocomplete = new google.maps.places.Autocomplete(input, {
@@ -732,7 +878,7 @@ $googleMapsApiKey = getGoogleMapsApiKey();
             });
 
             // Cuando el usuario selecciona una dirección
-            autocomplete.addListener('place_changed', function() {
+            autocomplete.addListener('place_changed', async function() {
                 const place = autocomplete.getPlace();
 
                 if (!place.geometry) {
@@ -767,8 +913,10 @@ $googleMapsApiKey = getGoogleMapsApiKey();
                     region: region
                 });
 
-                // Opcional: Auto-seleccionar región y comuna si coinciden
-                // Esto requeriría comparar los nombres con los de la base de datos
+                // Auto-seleccionar región y comuna
+                if (region && comuna) {
+                    await autoSeleccionarRegionComuna(region, comuna);
+                }
             });
 
             // Limpiar validación si el usuario modifica manualmente
