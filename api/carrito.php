@@ -9,12 +9,18 @@ if (!isset($_SESSION['carrito'])) {
 }
 
 // Obtener la acción
-$accion = $_GET['accion'] ?? ($_POST['accion'] ?? null);
+$accion = $_GET['accion'] ?? null;
+$input = []; // Inicializar el array de input
 
-// Si es POST, leer el JSON del body
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$accion) {
-    $input = json_decode(file_get_contents('php://input'), true);
-    $accion = $input['accion'] ?? null;
+// Si es POST, leer el JSON del body primero
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $rawInput = file_get_contents('php://input');
+    $input = json_decode($rawInput, true) ?? [];
+
+    // Limpiar la acción de espacios en blanco
+    if (isset($input['accion'])) {
+        $accion = trim($input['accion']);
+    }
 }
 
 try {
@@ -23,7 +29,7 @@ try {
     switch ($accion) {
         case 'agregar':
             // Agregar producto al carrito
-            $input = json_decode(file_get_contents('php://input'), true);
+            // El $input ya fue decodificado al inicio del archivo
             $productoId = $input['producto_id'] ?? null;
             $opcion = $input['opcion'] ?? null;
 
@@ -93,7 +99,7 @@ try {
 
         case 'actualizar':
             // Actualizar cantidad de un item
-            $input = json_decode(file_get_contents('php://input'), true);
+            // El $input ya fue decodificado al inicio del archivo
             $clave = $input['clave'] ?? null;
             $cantidad = $input['cantidad'] ?? null;
 
@@ -115,7 +121,7 @@ try {
 
         case 'eliminar':
             // Eliminar item del carrito
-            $input = json_decode(file_get_contents('php://input'), true);
+            // El $input ya fue decodificado al inicio del archivo
             $clave = $input['clave'] ?? null;
 
             if (!$clave) {

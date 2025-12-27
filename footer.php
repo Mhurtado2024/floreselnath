@@ -1,46 +1,19 @@
-
-<style>
-.footer ul li {
-  font-size: 1rem;
-  font-weight: 400;
-  font-style: normal;
-  font-family: inherit;
-}
-
-.footer ul li a {
-  font-size: 1rem;
-  font-weight: 400;
-  font-style: normal;
-  font-family: inherit;
-}
-
-.footer .text-white:hover {
-  opacity: 0.8;
-}
-
-.social-icons a:hover {
-  transform: scale(1.2);
-}
-</style>
+<!-- Footer Styles -->
+<link rel="stylesheet" href="css/global/footer.css">
 
 <br/>
 <br/>
-<footer class="footer mt-5 py-5 text-white" style="
-  background: linear-gradient(135deg, rgba(102, 126, 234, 0.95) 0%, rgba(118, 75, 162, 0.95) 100%);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-top: 2px solid rgba(255, 255, 255, 0.2);
-  box-shadow: 0 -4px 20px rgba(0,0,0,0.5);">
+<footer class="footer mt-5 py-5 text-white">
 
   <div class="container">
     <div class="row g-4">
       <div class="col-lg-3 col-md-6">
         <h5 class="fw-bold mb-3 border-bottom border-white pb-2">Síguenos!!</h5>
         <div class="social-icons d-flex gap-3">
-          <a href="https://www.instagram.com/floreselnath?igsh=OTVlZjQ3dG1uMW1q" target="_blank" class="text-white" style="transition: transform 0.3s;">
+          <a href="https://www.instagram.com/floreselnath?igsh=OTVlZjQ3dG1uMW1q" target="_blank" class="text-white">
             <i class="bi bi-instagram fs-2"></i>
           </a>
-          <a href="https://wa.me/56946894771?text=Hola%20quiero%20más%20información" target="_blank" class="text-white" style="transition: transform 0.3s;">
+          <a href="https://wa.me/56946894771?text=Hola%20quiero%20más%20información" target="_blank" class="text-white">
             <i class="bi bi-whatsapp fs-2"></i>
           </a>
         </div>
@@ -82,19 +55,7 @@
   </div>
 </footer>
 
-<a href="#" class="back-to-top d-flex justify-content-center align-items-center" style="
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  width: 50px;
-  height: 50px;
-  background-color: rgba(255, 255, 255, 0.2);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border-radius: 50%;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-  transition: all 0.3s ease;
-  z-index: 1000;">
+<a href="#" class="back-to-top d-flex justify-content-center align-items-center">
   <i class="bi bi-arrow-up-short fs-3 text-white"></i>
 </a>
 
