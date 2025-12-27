@@ -2,7 +2,14 @@
   "permissions": {
     "allow": [
       "Bash(php -l:*)",
-      "Bash(php -r:*)"
+      "Bash(php -r:*)",
+      "Bash(mysql:*)",
+      "Bash(\"C:\\xampp\\mysql\\bin\\mysql.exe\" -u root -e \"USE floreselnath; SOURCE C:/xampp/htdocs/FloresElnath/procedimientos_almacenados.sql;\")",
+      "Bash(\"C:\\xampp\\mysql\\bin\\mysql.exe\" -u root -e \"SHOW DATABASES;\")",
+      "Bash(curl:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(rm:*)"
     ]
   }
 }
