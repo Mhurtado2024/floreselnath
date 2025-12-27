@@ -205,8 +205,12 @@ if (!isset($_SESSION['admin_logged_in']) || !$_SESSION['admin_logged_in']) {
 
             let videoId = null;
 
-            // YouTube
-            if (url.includes('youtube.com/watch')) {
+            // YouTube Shorts
+            if (url.includes('youtube.com/shorts/')) {
+                videoId = url.split('youtube.com/shorts/')[1].split('?')[0];
+            }
+            // YouTube normal
+            else if (url.includes('youtube.com/watch')) {
                 const urlParams = new URLSearchParams(url.split('?')[1]);
                 videoId = urlParams.get('v');
             } else if (url.includes('youtu.be/')) {

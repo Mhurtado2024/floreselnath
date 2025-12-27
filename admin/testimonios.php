@@ -219,8 +219,12 @@ if (!isset($_SESSION['admin_logged_in']) || !$_SESSION['admin_logged_in']) {
             // Convertir URL de YouTube a embed
             let videoId = null;
 
+            // Formato: https://www.youtube.com/shorts/VIDEO_ID
+            if (url.includes('youtube.com/shorts/')) {
+                videoId = url.split('youtube.com/shorts/')[1].split('?')[0];
+            }
             // Formato: https://www.youtube.com/watch?v=VIDEO_ID
-            if (url.includes('youtube.com/watch')) {
+            else if (url.includes('youtube.com/watch')) {
                 const urlParams = new URLSearchParams(url.split('?')[1]);
                 videoId = urlParams.get('v');
             }
