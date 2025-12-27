@@ -229,6 +229,11 @@ if (!isset($_SESSION['admin_logged_in'])) {
                     <i class="bi bi-people"></i> Clientes
                 </button>
             </li>
+            <li class="nav-item" role="presentation">
+                <a class="nav-link" href="testimonios.php">
+                    <i class="bi bi-chat-quote"></i> Testimonios
+                </a>
+            </li>
         </ul>
 
         <!-- Contenido de las pestañas -->
