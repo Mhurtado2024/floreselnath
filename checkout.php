@@ -263,14 +263,24 @@ $googleMapsApiKey = getGoogleMapsApiKey();
                 subtotal = 0;
 
                 for (const [clave, item] of Object.entries(data.carrito)) {
-                    const totalItem = item.precio_unitario * item.cantidad_items;
-                    subtotal += totalItem;
+                    let totalItem, detalles;
+
+                    // Determinar si es producto o taller
+                    if (item.tipo === 'taller') {
+                        totalItem = item.precio * item.cantidad;
+                        subtotal += totalItem;
+                        detalles = `${item.modalidad.charAt(0).toUpperCase() + item.modalidad.slice(1)} × ${item.cantidad}`;
+                    } else {
+                        totalItem = item.precio_unitario * item.cantidad_items;
+                        subtotal += totalItem;
+                        detalles = `${item.cantidad_unidades} × ${item.cantidad_items}`;
+                    }
 
                     itemsHTML += `
                         <div class="resumen-item">
                             <div>
                                 <div style="font-weight: 500;">${item.nombre}</div>
-                                <small style="opacity: 0.8;">${item.cantidad_unidades} × ${item.cantidad_items}</small>
+                                <small style="opacity: 0.8;">${detalles}</small>
                             </div>
                             <strong>$${formatearPrecio(totalItem)}</strong>
                         </div>

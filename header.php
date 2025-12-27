@@ -8,7 +8,12 @@ if (session_status() === PHP_SESSION_NONE) {
 $cantidadCarrito = 0;
 if (isset($_SESSION['carrito']) && is_array($_SESSION['carrito'])) {
     foreach ($_SESSION['carrito'] as $item) {
-        $cantidadCarrito += $item['cantidad'];
+        // Manejar tanto productos como talleres
+        if (isset($item['tipo']) && $item['tipo'] === 'taller') {
+            $cantidadCarrito += $item['cantidad'] ?? 0;
+        } else {
+            $cantidadCarrito += $item['cantidad_items'] ?? 0;
+        }
     }
 }
 ?>
@@ -57,6 +62,11 @@ if (isset($_SESSION['carrito']) && is_array($_SESSION['carrito'])) {
           <li class="nav-item">
             <a class="nav-link" href="terapias.php">
               <i class="bi bi-calendar-check"></i> Terapias
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="talleres.php">
+              <i class="bi bi-book"></i> Talleres
             </a>
           </li>
           <li class="nav-item">

@@ -81,29 +81,43 @@ if (session_status() === PHP_SESSION_NONE) {
                 let subtotal = 0;
 
                 for (const [clave, item] of Object.entries(data.carrito)) {
-                    const totalItem = item.precio_unitario * item.cantidad_items;
-                    subtotal += totalItem;
-
                     // Escapar comillas en el nombre para evitar problemas en el onclick
                     const nombreEscapado = item.nombre.replace(/'/g, "\\'");
 
+                    let totalItem, detalles, cantidad, imagen;
+
+                    // Determinar si es producto o taller
+                    if (item.tipo === 'taller') {
+                        totalItem = item.precio * item.cantidad;
+                        subtotal += totalItem;
+                        cantidad = item.cantidad;
+                        detalles = `Modalidad: ${item.modalidad.charAt(0).toUpperCase() + item.modalidad.slice(1)} × $${formatearPrecio(item.precio)}`;
+                        imagen = 'img/talleres/reiki/1000103034.png'; // Imagen por defecto para talleres
+                    } else {
+                        totalItem = item.precio_unitario * item.cantidad_items;
+                        subtotal += totalItem;
+                        cantidad = item.cantidad_items;
+                        detalles = `${item.cantidad_unidades} unidad${item.cantidad_unidades > 1 ? 'es' : ''} × $${formatearPrecio(item.precio_unitario)}`;
+                        imagen = item.imagen;
+                    }
+
                     html += `
                         <div class="carrito-item">
-                            <img src="${item.imagen}" alt="${item.nombre}" class="item-imagen"
+                            <img src="${imagen}" alt="${item.nombre}" class="item-imagen"
                                  onerror="this.src='img/flores/fondo.jpg'">
                             <div class="item-info">
                                 <div class="item-nombre">${item.nombre}</div>
                                 <div class="item-detalles">
-                                    ${item.cantidad_unidades} unidad${item.cantidad_unidades > 1 ? 'es' : ''} × $${formatearPrecio(item.precio_unitario)}
+                                    ${detalles}
                                 </div>
                             </div>
                             <div class="d-flex align-items-center gap-3">
                                 <div class="cantidad-control">
-                                    <button class="btn-cantidad" onclick="actualizarCantidad('${clave}', ${item.cantidad_items - 1})">
+                                    <button class="btn-cantidad" onclick="actualizarCantidad('${clave}', ${cantidad - 1}, '${item.tipo || 'producto'}')">
                                         <i class="bi bi-dash"></i>
                                     </button>
-                                    <div class="cantidad-numero">${item.cantidad_items}</div>
-                                    <button class="btn-cantidad" onclick="actualizarCantidad('${clave}', ${item.cantidad_items + 1})">
+                                    <div class="cantidad-numero">${cantidad}</div>
+                                    <button class="btn-cantidad" onclick="actualizarCantidad('${clave}', ${cantidad + 1}, '${item.tipo || 'producto'}')">
                                         <i class="bi bi-plus"></i>
                                     </button>
                                 </div>
@@ -134,7 +148,7 @@ if (session_status() === PHP_SESSION_NONE) {
             }
         }
 
-        async function actualizarCantidad(clave, nuevaCantidad) {
+        async function actualizarCantidad(clave, nuevaCantidad, tipo) {
             if (nuevaCantidad < 0) return;
 
             try {
@@ -146,7 +160,8 @@ if (session_status() === PHP_SESSION_NONE) {
                     body: JSON.stringify({
                         accion: 'actualizar',
                         clave: clave,
-                        cantidad: nuevaCantidad
+                        cantidad: nuevaCantidad,
+                        tipo: tipo
                     })
                 });
 
