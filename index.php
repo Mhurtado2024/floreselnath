@@ -36,26 +36,15 @@
   </p>
   <p class="subtitulo-principal mb-5">
     emocional y espiritual de forma integral
-  </p>
-
-  <!-- Sección Videos Informativos -->
-  <section id="videos-informativos" class="mb-5">
-    <h2 class="section-title">VIDEOS INFORMATIVOS</h2>
-    <p class="text-center text-muted mb-4">Conoce más sobre nuestras terapias y tratamientos</p>
-
-    <div id="videos-container" class="row justify-content-center">
-      <!-- Los videos se cargarán aquí dinámicamente -->
-      <div class="col-12 text-center">
-        <p class="text-muted">Cargando videos...</p>
-      </div>
-    </div>
-  </section>
+  </p>  
 
   <!-- Sección Terapias -->
   <h2 class="section-title">TERAPIAS</h2>
   <p class="location-text text-center">
     <i class="bi bi-geo-alt-fill"></i> Quilpué, Región de Valparaíso
   </p>
+
+
 
   <div id="terapiasCarousel" class="carousel slide mt-5" data-bs-interval="4000" data-bs-ride="carousel">
     <div class="carousel-inner">
@@ -122,6 +111,19 @@
       <span class="visually-hidden">Siguiente</span>
     </button>
   </div>
+
+    <!-- Sección Videos Informativos -->
+  <section id="videos-informativos" class="mb-5">
+    <h2 class="section-title">VIDEOS INFORMATIVOS</h2>
+    <p class="text-center text-muted mb-4">Conoce más sobre nuestras terapias y tratamientos</p>
+
+    <div id="videos-container" class="row justify-content-center">
+      <!-- Los videos se cargarán aquí dinámicamente -->
+      <div class="col-12 text-center">
+        <p class="text-muted">Cargando videos...</p>
+      </div>
+    </div>
+  </section>
 
   <!-- Banner de Envíos -->
   <div class="row justify-content-center mt-5 mb-4">
