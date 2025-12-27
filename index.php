@@ -38,6 +38,19 @@
     emocional y espiritual de forma integral
   </p>
 
+  <!-- Sección Videos Informativos -->
+  <section id="videos-informativos" class="mb-5">
+    <h2 class="section-title">VIDEOS INFORMATIVOS</h2>
+    <p class="text-center text-muted mb-4">Conoce más sobre nuestras terapias y tratamientos</p>
+
+    <div id="videos-container" class="row justify-content-center">
+      <!-- Los videos se cargarán aquí dinámicamente -->
+      <div class="col-12 text-center">
+        <p class="text-muted">Cargando videos...</p>
+      </div>
+    </div>
+  </section>
+
   <!-- Sección Terapias -->
   <h2 class="section-title">TERAPIAS</h2>
   <p class="location-text text-center">
@@ -247,6 +260,93 @@
 <!-- Bootstrap JS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 <script src="js/testimonios.js"></script>
+
+<!-- Script para cargar Videos Informativos -->
+<script>
+async function cargarVideosInformativos() {
+    try {
+        const response = await fetch('api/videos.php');
+        const data = await response.json();
+
+        if (data.success && data.videos.length > 0) {
+            mostrarVideos(data.videos);
+        } else {
+            document.getElementById('videos-container').innerHTML =
+                '<div class="col-12 text-center"><p class="text-muted">No hay videos disponibles en este momento</p></div>';
+        }
+    } catch (error) {
+        console.error('Error al cargar videos:', error);
+        document.getElementById('videos-container').innerHTML =
+            '<div class="col-12 text-center"><p class="text-muted">Error al cargar videos</p></div>';
+    }
+}
+
+function convertirVideoURL(url) {
+    if (!url) return null;
+
+    let videoId = null;
+
+    // YouTube
+    if (url.includes('youtube.com/watch')) {
+        const urlParams = new URLSearchParams(url.split('?')[1]);
+        videoId = urlParams.get('v');
+    } else if (url.includes('youtu.be/')) {
+        videoId = url.split('youtu.be/')[1].split('?')[0];
+    } else if (url.includes('youtube.com/embed/')) {
+        videoId = url.split('embed/')[1].split('?')[0];
+    }
+
+    if (videoId) {
+        return `https://www.youtube.com/embed/${videoId}`;
+    }
+
+    // Vimeo
+    if (url.includes('vimeo.com/')) {
+        const vimeoId = url.split('vimeo.com/')[1].split('?')[0];
+        return `https://player.vimeo.com/video/${vimeoId}`;
+    }
+
+    return url;
+}
+
+function mostrarVideos(videos) {
+    const container = document.getElementById('videos-container');
+    let html = '';
+
+    videos.forEach(video => {
+        const embedUrl = convertirVideoURL(video.video_url);
+        const descripcion = video.descripcion ? `<p class="video-descripcion">${video.descripcion}</p>` : '';
+
+        html += `
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="video-card">
+                    <div class="video-embed-container">
+                        <iframe
+                            width="100%"
+                            height="250"
+                            src="${embedUrl}"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen
+                            loading="lazy">
+                        </iframe>
+                    </div>
+                    <div class="video-info">
+                        <h5 class="video-titulo">${video.titulo}</h5>
+                        ${descripcion}
+                        ${video.categoria !== 'General' ? `<span class="video-categoria">${video.categoria}</span>` : ''}
+                    </div>
+                </div>
+            </div>
+        `;
+    });
+
+    container.innerHTML = html;
+}
+
+// Cargar videos al cargar la página
+document.addEventListener('DOMContentLoaded', cargarVideosInformativos);
+</script>
 
 <!-- Script para insertar emojis en el textarea -->
 <script>
