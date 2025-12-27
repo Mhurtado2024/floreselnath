@@ -46,6 +46,7 @@
           <li class="mb-2">• Política de privacidad</li>
           <li class="mb-2">• Términos y condiciones</li>
           <li class="mb-2">• Aviso legal</li>
+          <li class="mb-2">• <a href="admin/" class="text-white text-decoration-none">Administrar</a></li>
         </ul>
       </div>
     </div>

@@ -2,7 +2,7 @@
 require_once '../config/session.php';
 
 // Sistema de autenticación simple (mejorar en producción)
-$admin_password = 'admin123'; // CAMBIAR en producción
+$admin_password = 'bonjovi1962'; // CAMBIAR en producción
 
 if (!isset($_SESSION['admin_logged_in'])) {
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
