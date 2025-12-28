@@ -169,7 +169,7 @@ try {
  * Envía correo de confirmación al cliente
  */
 function enviarEmailPedidoCliente($email, $nombreCliente, $numeroPedido, $items, $subtotal, $costoEnvio, $total, $tipoEntrega, $metodoPago) {
-    $asunto = "Pedido Confirmado - $numeroPedido - Flores Elnath";
+    $asunto = "Pedido Confirmado - $numeroPedido - Terapias Elnath";
     $mensaje = generarEmailPedido($nombreCliente, $numeroPedido, $items, $subtotal, $costoEnvio, $total, $tipoEntrega, $metodoPago);
 
     $resultado = enviarCorreo($email, $asunto, $mensaje, true);
@@ -189,7 +189,7 @@ function enviarEmailPedidoCliente($email, $nombreCliente, $numeroPedido, $items,
 function enviarEmailPedidoAdmin($numeroPedido, $nombreCliente, $total, $metodoPago) {
     $metodoPagoTexto = $metodoPago === 'transferencia' ? 'Transferencia Bancaria' : 'Mercado Pago (Tarjeta)';
 
-    $asunto = "Nuevo Pedido - $numeroPedido - Flores Elnath";
+    $asunto = "Nuevo Pedido - $numeroPedido - Terapias Elnath";
     $mensaje = "
     <html>
     <body style='font-family: Arial, sans-serif;'>

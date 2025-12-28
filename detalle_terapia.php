@@ -5,6 +5,7 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 require_once 'config/database.php';
+require_once 'registrar_visita.php';
 
 $terapia_id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
 
@@ -18,6 +19,9 @@ try {
         header('Location: terapias.php');
         exit;
     }
+
+    // Registrar visita con el nombre de la terapia
+    registrarVisita('terapia: ' . $terapia['nombre']);
 } catch (Exception $e) {
     $error = "Error al cargar la terapia: " . $e->getMessage();
 }
@@ -26,7 +30,7 @@ try {
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title><?= htmlspecialchars($terapia['nombre']) ?> - Flores Elnath</title>
+    <title><?= htmlspecialchars($terapia['nombre']) ?> - Terapias Elnath</title>
     <meta name="description" content="<?= htmlspecialchars($terapia['descripcion']) ?>">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">

@@ -40,7 +40,7 @@ $taller = $talleres[$taller_id];
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title><?= htmlspecialchars($taller['nombre']) ?> - Flores Elnath</title>
+    <title><?= htmlspecialchars($taller['nombre']) ?> - Terapias Elnath</title>
     <meta name="description" content="<?= htmlspecialchars($taller['descripcion']) ?>">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">

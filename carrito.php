@@ -3,13 +3,15 @@
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
+require_once 'registrar_visita.php';
+registrarVisita('carrito.php');
 ?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Carrito de Compras - Flores Elnath</title>
+    <title>Carrito de Compras - Terapias Elnath</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <link href="css/pages/carrito.css" rel="stylesheet">

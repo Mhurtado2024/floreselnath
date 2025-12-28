@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"/>
-<title>Flores Elnath - Terapias Complementarias y Flores de Bach</title>
+<title>Terapias Elnath - Terapias Complementarias y Flores de Bach</title>
 <meta name="description" content="Terapias Complementarias enfocadas en mejorar tu bienestar físico, mental, emocional y espiritual. Flores de Bach, Reiki, Geometría Sagrada y más."/>
 <meta name="keywords" content="flores de bach, reiki, geometría sagrada, biomagnetismo, tameana, cruz de ankh, terapias alternativas, chile"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
@@ -16,12 +16,17 @@
 </head>
 <body>
 
-<?php include "header.php"; ?>
+<?php
+include "header.php";
+// Registrar visita a la página
+require_once 'registrar_visita.php';
+registrarVisita('index');
+?>
 
 <main class="container mt-5 text-center">
   <!-- Logo -->
   <div class="logo-container">
-    <img src="img/logo3.png" alt="Logo Flores Elnath" class="logo-main">
+    <img src="img/logo3.png" alt="Logo Terapias Elnath" class="logo-main">
   </div>
 
   <!-- Título Principal -->

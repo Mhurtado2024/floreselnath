@@ -9,7 +9,10 @@
       "Bash(curl:*)",
       "Bash(git add:*)",
       "Bash(git commit:*)",
-      "Bash(rm:*)"
+      "Bash(rm:*)",
+      "Bash(\"C:\\xampp\\mysql\\bin\\mysql.exe\" -u root -e \"USE skycloud_floreselnath; SOURCE C:/xampp/htdocs/FloresElnath/crear_tabla_visitas.sql;\")",
+      "Bash(\"C:\\xampp\\mysql\\bin\\mysql.exe\" -u root -e \"USE floreselnath; SOURCE C:/xampp/htdocs/FloresElnath/crear_tabla_visitas.sql;\")",
+      "Bash(find:*)"
     ]
   }
 }

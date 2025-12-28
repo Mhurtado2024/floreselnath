@@ -1,7 +1,7 @@
 <?php
 // ====================================
 // DIAGNÓSTICO PARA PRODUCCIÓN
-// Flores Elnath - Versión Segura
+// Terapias Elnath - Versión Segura
 // ====================================
 
 // CONFIGURACIÓN DE SEGURIDAD
@@ -79,7 +79,7 @@ echo "<!DOCTYPE html>
 <head>
     <meta charset='UTF-8'>
     <meta name='viewport' content='width=device-width, initial-scale=1.0'>
-    <title>Diagnóstico Producción - Flores Elnath</title>
+    <title>Diagnóstico Producción - Terapias Elnath</title>
     <link href='https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css' rel='stylesheet'>
     <link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css'>
     <style>
@@ -96,7 +96,7 @@ echo "<!DOCTYPE html>
 <div class='container'>";
 
 echo "<div class='d-flex justify-content-between align-items-center mb-4'>";
-echo "<h1 class='mb-0'><i class='bi bi-shield-check'></i> Diagnóstico Producción - Flores Elnath</h1>";
+echo "<h1 class='mb-0'><i class='bi bi-shield-check'></i> Diagnóstico Producción - Terapias Elnath</h1>";
 echo "<a href='?logout=1' class='btn btn-danger'><i class='bi bi-box-arrow-right'></i> Cerrar Sesión</a>";
 echo "</div>";
 

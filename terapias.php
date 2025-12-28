@@ -5,6 +5,8 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 require_once 'config/database.php';
+require_once 'registrar_visita.php';
+registrarVisita('terapias.php');
 
 try {
     $pdo = getDBConnection();
@@ -19,7 +21,7 @@ try {
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Terapias - Flores Elnath</title>
+    <title>Terapias - Terapias Elnath</title>
     <meta name="description" content="Terapias complementarias: Cruz de Ankh, Biomagnetismo, Reiki y Tameana. Sesiones presenciales y a distancia.">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">

@@ -166,7 +166,7 @@ try {
  * Enviar email de confirmación al cliente
  */
 function enviarEmailReservaCliente($email, $nombre, $numeroReserva, $terapia, $modalidad, $total, $notas, $metodoPago = 'mercadopago') {
-    $asunto = "Reserva Confirmada - $terapia - Flores Elnath";
+    $asunto = "Reserva Confirmada - $terapia - Terapias Elnath";
 
     $mensajeMetodoPago = '';
     if ($metodoPago === 'transferencia') {
@@ -247,7 +247,7 @@ function enviarEmailReservaCliente($email, $nombre, $numeroReserva, $terapia, $m
             </div>
 
             <div class='footer'>
-                <p>&copy; 2025 Flores Elnath - Todos los derechos reservados</p>
+                <p>&copy; 2025 Terapias Elnath - Todos los derechos reservados</p>
                 <p>Este es un correo automático, por favor no respondas a este mensaje.</p>
             </div>
         </div>

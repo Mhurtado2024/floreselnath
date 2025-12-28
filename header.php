@@ -23,8 +23,8 @@ if (isset($_SESSION['carrito']) && is_array($_SESSION['carrito'])) {
     <div class="container-fluid">
       <!-- Logo y nombre -->
       <a class="navbar-brand d-flex align-items-center" href="index.php">
-        <img src="img/logo3.png" alt="Flores Elnath Logo" class="header-logo me-2">
-        <span class="brand-text">FLORES ELNATH</span>
+        <img src="img/logo3.png" alt="Terapias Elnath Logo" class="header-logo me-2">
+        <span class="brand-text">TERAPIAS ELNATH</span>
       </a>
 
       <!-- Banner de envíos animado -->

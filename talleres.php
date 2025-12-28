@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Talleres - Flores Elnath</title>
+    <title>Talleres - Terapias Elnath</title>
     <meta name="description" content="Talleres de Reiki Karuna y más terapias complementarias. Modalidad presencial y online.">
     <link rel="icon" type="image/png" href="img/logo3.png"/>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">

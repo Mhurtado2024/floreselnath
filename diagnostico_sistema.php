@@ -1,7 +1,7 @@
 <?php
 // ====================================
 // SCRIPT DE DIAGNÓSTICO Y PRUEBAS
-// Flores Elnath - Sistema Completo
+// Terapias Elnath - Sistema Completo
 // Versión 2.0 - Con verificación de Procedimientos Almacenados
 // ====================================
 error_reporting(E_ALL);
@@ -12,7 +12,7 @@ echo "<!DOCTYPE html>
 <head>
     <meta charset='UTF-8'>
     <meta name='viewport' content='width=device-width, initial-scale=1.0'>
-    <title>Diagnóstico Sistema - Flores Elnath</title>
+    <title>Diagnóstico Sistema - Terapias Elnath</title>
     <link href='https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css' rel='stylesheet'>
     <link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css'>
     <style>
@@ -106,7 +106,7 @@ echo "<!DOCTYPE html>
 <body>
 <div class='container'>";
 
-echo "<h1><i class='bi bi-tools'></i> Diagnóstico Sistema - Flores Elnath</h1>";
+echo "<h1><i class='bi bi-tools'></i> Diagnóstico Sistema - Terapias Elnath</h1>";
 echo "<div class='row mb-4'>";
 echo "<div class='col-md-6'><strong><i class='bi bi-calendar'></i> Fecha:</strong> " . date('d/m/Y H:i:s') . "</div>";
 echo "<div class='col-md-6 text-end'><strong><i class='bi bi-server'></i> Servidor:</strong> " . $_SERVER['SERVER_SOFTWARE'] . "</div>";
