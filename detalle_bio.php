@@ -284,6 +284,12 @@ if (session_status() === PHP_SESSION_NONE) {
         <p class="description-text">
             Al colocar los imanes en puntos específicos del cuerpo, se neutralizan las cargas electromagnéticas anormales, restableciendo el equilibrio natural del organismo. Esto permite que el cuerpo active sus propios mecanismos de autocuración, eliminando virus, bacterias, hongos y parásitos de forma natural, sin efectos secundarios.
         </p>
+
+        <?php
+        // Mostrar carrusel dinámico desde base de datos
+        require_once 'includes/carrusel_dinamico.php';
+        mostrarCarruselDinamico('detalle_bio');
+        ?>
     </div>
 
     <h2 class="section-title">Principios del Biomagnetismo</h2>

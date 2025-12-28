@@ -284,6 +284,12 @@ if (session_status() === PHP_SESSION_NONE) {
         <p class="description-text">
             Una sesión de limpieza con Cruz de Ankh te permite identificar y eliminar más de 15 contaminaciones energéticas que interfieren y obstaculizan tu desarrollo personal, emocional, amoroso, social y profesional. La eliminación de estos interferentes genera un reseteo de tu energía, volviendo a tu pureza y esencia.
         </p>
+
+        <?php
+        // Mostrar carrusel dinámico desde base de datos
+        require_once 'includes/carrusel_dinamico.php';
+        mostrarCarruselDinamico('detalle_cruzankh');
+        ?>
     </div>
 
     <h2 class="section-title">Beneficios de una sesión</h2>

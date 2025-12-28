@@ -284,6 +284,12 @@ if (session_status() === PHP_SESSION_NONE) {
         <p class="description-text">
             Durante una sesión de Reiki, la energía fluye hacia donde más se necesita en el cuerpo, desbloqueando canales energéticos, liberando tensiones acumuladas y activando los mecanismos naturales de autocuración del organismo. Es una experiencia profundamente relajante que restaura la armonía interior y fortalece el sistema inmunológico.
         </p>
+
+        <?php
+        // Mostrar carrusel dinámico desde base de datos
+        require_once 'includes/carrusel_dinamico.php';
+        mostrarCarruselDinamico('detalle_reiki');
+        ?>
     </div>
 
     <h2 class="section-title">Niveles de Reiki</h2>

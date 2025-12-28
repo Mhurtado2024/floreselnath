@@ -284,6 +284,12 @@ if (session_status() === PHP_SESSION_NONE) {
         <p class="description-text">
             Durante una sesión de Tameana, se activan los 13 puntos energéticos principales del cuerpo, liberando bloqueos profundos, sanando traumas de vidas pasadas y presente, y elevando la frecuencia vibratoria. Esta terapia trabaja en los planos físico, emocional, mental y espiritual, generando una profunda transformación y reconexión con nuestro ser superior.
         </p>
+
+        <?php
+        // Mostrar carrusel dinámico desde base de datos
+        require_once 'includes/carrusel_dinamico.php';
+        mostrarCarruselDinamico('detalle_tameana');
+        ?>
     </div>
 
     <h2 class="section-title">Niveles de Tameana</h2>

@@ -244,6 +244,11 @@ if (!isset($_SESSION['admin_logged_in'])) {
                     <i class="bi bi-play-circle"></i> Videos
                 </a>
             </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="carrusel-tab" data-bs-toggle="tab" data-bs-target="#carrusel" type="button">
+                    <i class="bi bi-images"></i> Carrusel
+                </button>
+            </li>
         </ul>
 
         <!-- Contenido de las pestañas -->
@@ -691,6 +696,200 @@ if (!isset($_SESSION['admin_logged_in'])) {
                 </div>
             </div>
 
+            <!-- TAB: CARRUSEL -->
+            <div class="tab-pane fade" id="carrusel" role="tabpanel">
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <div class="pedidos-table">
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <h5><i class="bi bi-images"></i> Gestión de Carrusel</h5>
+                                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalNuevoSlide">
+                                    <i class="bi bi-plus-circle"></i> Agregar Imagen
+                                </button>
+                            </div>
+
+                            <!-- Configuración de secciones -->
+                            <div class="alert alert-info mb-4">
+                                <h6 class="mb-3"><i class="bi bi-gear"></i> Habilitar/Deshabilitar Carruseles por Sección</h6>
+                                <div id="config-secciones-carrusel" class="row">
+                                    <div class="col-12">
+                                        <small class="text-muted">Cargando configuración...</small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Filtro por sección -->
+                            <div class="mb-3">
+                                <label class="form-label">Filtrar por sección:</label>
+                                <select id="filtro-seccion-carrusel" class="form-select" onchange="cargarCarrusel()">
+                                    <option value="">Todas las secciones</option>
+                                    <option value="index">Página Principal (index)</option>
+                                    <option value="tienda">Tienda</option>
+                                    <option value="terapias">Terapias</option>
+                                    <option value="talleres">Talleres</option>
+                                    <optgroup label="Detalle de Terapias">
+                                        <option value="detalle_flores">Flores de Bach</option>
+                                        <option value="detalle_geometria">Geometría Sagrada</option>
+                                        <option value="detalle_reiki">Reiki</option>
+                                        <option value="detalle_cruzankh">Cruz de Ankh</option>
+                                        <option value="detalle_bio">Biomagnetismo</option>
+                                        <option value="detalle_tameana">Tameana</option>
+                                    </optgroup>
+                                </select>
+                            </div>
+
+                            <!-- Tabla de slides -->
+                            <div class="table-responsive">
+                                <table class="table table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>Vista Previa</th>
+                                            <th>Sección</th>
+                                            <th>Título</th>
+                                            <th>Descripción</th>
+                                            <th>Enlace</th>
+                                            <th>Orden</th>
+                                            <th>Estado</th>
+                                            <th>Acciones</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tabla-carrusel">
+                                        <tr><td colspan="8" class="text-center">Cargando...</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Modal Nuevo Slide -->
+    <div class="modal fade" id="modalNuevoSlide" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Agregar Nueva Imagen al Carrusel</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <form id="formNuevoSlide" enctype="multipart/form-data">
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label class="form-label">Sección *</label>
+                            <select name="seccion" class="form-select" required>
+                                <option value="index">Página Principal (index)</option>
+                                <option value="tienda">Tienda</option>
+                                <option value="terapias">Terapias</option>
+                                <option value="talleres">Talleres</option>
+                                <optgroup label="Detalle de Terapias">
+                                    <option value="detalle_flores">Flores de Bach</option>
+                                    <option value="detalle_geometria">Geometría Sagrada</option>
+                                    <option value="detalle_reiki">Reiki</option>
+                                    <option value="detalle_cruzankh">Cruz de Ankh</option>
+                                    <option value="detalle_bio">Biomagnetismo</option>
+                                    <option value="detalle_tameana">Tameana</option>
+                                </optgroup>
+                            </select>
+                            <small class="text-muted">Selecciona en qué página se mostrará esta imagen</small>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Imagen *</label>
+                            <input type="file" name="imagen" class="form-control" accept="image/*" required>
+                            <small class="text-muted">Formatos permitidos: JPG, PNG, GIF, WEBP</small>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Título</label>
+                            <input type="text" name="titulo" class="form-control" placeholder="Ej: Bienvenido a Terapias Elnath">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Descripción</label>
+                            <textarea name="descripcion" class="form-control" rows="2" placeholder="Descripción corta"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Enlace (opcional)</label>
+                            <input type="text" name="enlace" class="form-control" placeholder="Ej: terapias.php">
+                            <small class="text-muted">Deja vacío si no quieres que la imagen tenga enlace</small>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Orden</label>
+                            <input type="number" name="orden" class="form-control" value="0" min="0">
+                            <small class="text-muted">Las imágenes se ordenan de menor a mayor</small>
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" name="activo" class="form-check-input" id="checkActivo" value="1" checked>
+                            <label class="form-check-label" for="checkActivo">Activar inmediatamente</label>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-primary">Guardar Imagen</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Editar Slide -->
+    <div class="modal fade" id="modalEditarSlide" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Editar Imagen del Carrusel</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <form id="formEditarSlide">
+                    <input type="hidden" name="id" id="edit-id">
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label class="form-label">Sección *</label>
+                            <select name="seccion" id="edit-seccion" class="form-select" required>
+                                <option value="index">Página Principal (index)</option>
+                                <option value="tienda">Tienda</option>
+                                <option value="terapias">Terapias</option>
+                                <option value="talleres">Talleres</option>
+                                <optgroup label="Detalle de Terapias">
+                                    <option value="detalle_flores">Flores de Bach</option>
+                                    <option value="detalle_geometria">Geometría Sagrada</option>
+                                    <option value="detalle_reiki">Reiki</option>
+                                    <option value="detalle_cruzankh">Cruz de Ankh</option>
+                                    <option value="detalle_bio">Biomagnetismo</option>
+                                    <option value="detalle_tameana">Tameana</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Imagen actual</label>
+                            <img id="edit-imagen-preview" src="" alt="Preview" class="img-fluid mb-2" style="max-height: 200px;">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Título</label>
+                            <input type="text" name="titulo" id="edit-titulo" class="form-control">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Descripción</label>
+                            <textarea name="descripcion" id="edit-descripcion" class="form-control" rows="2"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Enlace</label>
+                            <input type="text" name="enlace" id="edit-enlace" class="form-control">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Orden</label>
+                            <input type="number" name="orden" id="edit-orden" class="form-control" min="0">
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" name="activo" id="edit-activo" class="form-check-input" value="1">
+                            <label class="form-check-label" for="edit-activo">Activo</label>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-primary">Actualizar</button>
+                    </div>
+                </form>
+            </div>
         </div>
     </div>
 
@@ -1636,6 +1835,12 @@ if (!isset($_SESSION['admin_logged_in'])) {
             // Cargar clientes
             buscarClientes();
 
+            // Cargar configuración de secciones de carrusel
+            cargarConfigSeccionesCarrusel();
+
+            // Cargar carrusel
+            cargarCarrusel();
+
             // Configurar fechas por defecto para reportes (último mes)
             const hoy = new Date();
             const hace30dias = new Date();
@@ -1643,7 +1848,279 @@ if (!isset($_SESSION['admin_logged_in'])) {
 
             document.getElementById('fecha-desde').valueAsDate = hace30dias;
             document.getElementById('fecha-hasta').valueAsDate = hoy;
+
+            // Event listener para cuando se cambia de tab a carrusel
+            const carruselTab = document.getElementById('carrusel-tab');
+            if (carruselTab) {
+                carruselTab.addEventListener('shown.bs.tab', function() {
+                    cargarConfigSeccionesCarrusel();
+                    cargarCarrusel();
+                });
+            }
         });
+
+        // ==================== FUNCIONES DE CARRUSEL ====================
+
+        // Cargar configuración de secciones
+        async function cargarConfigSeccionesCarrusel() {
+            try {
+                const response = await fetch('../api/admin_carrusel_secciones.php');
+                const data = await response.json();
+
+                if (data.success) {
+                    mostrarConfigSecciones(data.secciones);
+                }
+            } catch (error) {
+                console.error('Error al cargar configuración de secciones:', error);
+            }
+        }
+
+        function mostrarConfigSecciones(secciones) {
+            const container = document.getElementById('config-secciones-carrusel');
+
+            if (!secciones || secciones.length === 0) {
+                container.innerHTML = '<div class="col-12"><p class="text-muted">No hay secciones configuradas</p></div>';
+                return;
+            }
+
+            let html = '';
+            secciones.forEach(seccion => {
+                const checked = seccion.habilitado == 1 ? 'checked' : '';
+                const badgeClass = seccion.habilitado == 1 ? 'bg-success' : 'bg-secondary';
+                const estadoTexto = seccion.habilitado == 1 ? 'Habilitado' : 'Deshabilitado';
+
+                html += `
+                    <div class="col-md-3 mb-2">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox"
+                                   id="switch-${seccion.seccion}"
+                                   ${checked}
+                                   onchange="toggleSeccionCarrusel('${seccion.seccion}', this.checked)">
+                            <label class="form-check-label" for="switch-${seccion.seccion}">
+                                <strong>${seccion.nombre_display}</strong>
+                                <span class="badge ${badgeClass} ms-2" style="font-size: 0.7em;">${estadoTexto}</span>
+                            </label>
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        async function toggleSeccionCarrusel(seccion, habilitado) {
+            try {
+                const response = await fetch('../api/admin_carrusel_secciones.php', {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: new URLSearchParams({
+                        seccion: seccion,
+                        habilitado: habilitado ? 1 : 0
+                    }).toString()
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    // Recargar configuración para actualizar badges
+                    cargarConfigSeccionesCarrusel();
+                } else {
+                    alert('Error: ' + data.message);
+                    // Revertir el switch
+                    document.getElementById('switch-' + seccion).checked = !habilitado;
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Error al actualizar configuración');
+                // Revertir el switch
+                document.getElementById('switch-' + seccion).checked = !habilitado;
+            }
+        }
+
+        async function cargarCarrusel() {
+            try {
+                const seccion = document.getElementById('filtro-seccion-carrusel').value;
+                const url = seccion ? `../api/admin_carrusel.php?seccion=${seccion}` : '../api/admin_carrusel.php';
+
+                const response = await fetch(url);
+                const data = await response.json();
+
+                if (data.success) {
+                    mostrarCarrusel(data.slides);
+                }
+            } catch (error) {
+                console.error('Error al cargar carrusel:', error);
+            }
+        }
+
+        function mostrarCarrusel(slides) {
+            const tbody = document.getElementById('tabla-carrusel');
+
+            if (!slides || slides.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="8" class="text-center">No hay imágenes en el carrusel</td></tr>';
+                return;
+            }
+
+            let html = '';
+            slides.forEach(slide => {
+                const estadoBadge = slide.activo == 1
+                    ? '<span class="badge bg-success">Activo</span>'
+                    : '<span class="badge bg-secondary">Inactivo</span>';
+
+                const descripcionCorta = slide.descripcion
+                    ? (slide.descripcion.length > 50 ? slide.descripcion.substring(0, 50) + '...' : slide.descripcion)
+                    : '-';
+
+                html += `
+                    <tr>
+                        <td>
+                            <img src="../${slide.imagen}" alt="${slide.titulo}" style="width: 100px; height: 60px; object-fit: cover; border-radius: 5px;">
+                        </td>
+                        <td><span class="badge bg-info">${slide.seccion}</span></td>
+                        <td>${slide.titulo || '-'}</td>
+                        <td>${descripcionCorta}</td>
+                        <td>${slide.enlace || '-'}</td>
+                        <td>${slide.orden}</td>
+                        <td>${estadoBadge}</td>
+                        <td>
+                            <button class="btn btn-sm btn-primary" onclick="editarSlide(${slide.id})">
+                                <i class="bi bi-pencil"></i>
+                            </button>
+                            <button class="btn btn-sm btn-danger" onclick="eliminarSlide(${slide.id})">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            tbody.innerHTML = html;
+        }
+
+        // Formulario nuevo slide
+        document.getElementById('formNuevoSlide').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const formData = new FormData(e.target);
+
+            try {
+                const response = await fetch('../api/admin_carrusel.php', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    alert('Imagen agregada exitosamente');
+                    bootstrap.Modal.getInstance(document.getElementById('modalNuevoSlide')).hide();
+                    e.target.reset();
+                    cargarCarrusel();
+                } else {
+                    alert('Error: ' + data.message);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Error al guardar la imagen');
+            }
+        });
+
+        // Editar slide
+        async function editarSlide(id) {
+            try {
+                const response = await fetch('../api/admin_carrusel.php');
+                const data = await response.json();
+
+                if (data.success) {
+                    const slide = data.slides.find(s => s.id == id);
+
+                    if (slide) {
+                        document.getElementById('edit-id').value = slide.id;
+                        document.getElementById('edit-seccion').value = slide.seccion;
+                        document.getElementById('edit-titulo').value = slide.titulo || '';
+                        document.getElementById('edit-descripcion').value = slide.descripcion || '';
+                        document.getElementById('edit-enlace').value = slide.enlace || '';
+                        document.getElementById('edit-orden').value = slide.orden;
+                        document.getElementById('edit-activo').checked = slide.activo == 1;
+                        document.getElementById('edit-imagen-preview').src = '../' + slide.imagen;
+
+                        new bootstrap.Modal(document.getElementById('modalEditarSlide')).show();
+                    }
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Error al cargar datos del slide');
+            }
+        }
+
+        // Formulario editar slide
+        document.getElementById('formEditarSlide').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const formData = new FormData(e.target);
+            const data = {};
+            formData.forEach((value, key) => {
+                if (key === 'activo') {
+                    data[key] = document.getElementById('edit-activo').checked ? 1 : 0;
+                } else {
+                    data[key] = value;
+                }
+            });
+
+            try {
+                const response = await fetch('../api/admin_carrusel.php', {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: new URLSearchParams(data).toString()
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    alert('Slide actualizado exitosamente');
+                    bootstrap.Modal.getInstance(document.getElementById('modalEditarSlide')).hide();
+                    cargarCarrusel();
+                } else {
+                    alert('Error: ' + result.message);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Error al actualizar el slide');
+            }
+        });
+
+        // Eliminar slide
+        async function eliminarSlide(id) {
+            if (!confirm('¿Estás seguro de eliminar esta imagen del carrusel?')) {
+                return;
+            }
+
+            try {
+                const response = await fetch('../api/admin_carrusel.php', {
+                    method: 'DELETE',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: new URLSearchParams({ id: id }).toString()
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    alert('Imagen eliminada exitosamente');
+                    cargarCarrusel();
+                } else {
+                    alert('Error: ' + data.message);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Error al eliminar la imagen');
+            }
+        }
 
         // Actualizar cada 30 segundos
         setInterval(() => {

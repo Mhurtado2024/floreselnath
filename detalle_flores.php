@@ -352,6 +352,12 @@ if (session_status() === PHP_SESSION_NONE) {
             El tiempo que tardan en hacer efecto varía de persona a persona, pueden ser semanas o meses. El tiempo de tratamiento puede durar meses o ser indefinido.
         </p>
 
+        <?php
+        // Mostrar carrusel dinámico desde base de datos
+        require_once 'includes/carrusel_dinamico.php';
+        mostrarCarruselDinamico('detalle_flores');
+        ?>
+
         <div id="floresCarousel" class="carousel slide mt-4" data-bs-interval="3000" data-bs-ride="carousel">
             <div class="carousel-inner">
                 <div class="carousel-item active">

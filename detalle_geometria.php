@@ -284,6 +284,12 @@ if (session_status() === PHP_SESSION_NONE) {
         <p class="description-text">
             Cada símbolo geométrico sagrado porta una frecuencia específica que resuena con diferentes aspectos de nuestro ser. Al trabajar con estas formas, podemos equilibrar nuestros chakras, activar nuestro ADN espiritual, y conectar con la sabiduría ancestral contenida en estas estructuras perfectas.
         </p>
+
+        <?php
+        // Mostrar carrusel dinámico desde base de datos
+        require_once 'includes/carrusel_dinamico.php';
+        mostrarCarruselDinamico('detalle_geometria');
+        ?>
     </div>
 
     <h2 class="section-title">Símbolos de Geometría Sagrada</h2>

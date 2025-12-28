@@ -12,7 +12,18 @@
       "Bash(rm:*)",
       "Bash(\"C:\\xampp\\mysql\\bin\\mysql.exe\" -u root -e \"USE skycloud_floreselnath; SOURCE C:/xampp/htdocs/FloresElnath/crear_tabla_visitas.sql;\")",
       "Bash(\"C:\\xampp\\mysql\\bin\\mysql.exe\" -u root -e \"USE floreselnath; SOURCE C:/xampp/htdocs/FloresElnath/crear_tabla_visitas.sql;\")",
-      "Bash(find:*)"
+      "Bash(find:*)",
+      "Bash(\"C:\\xampp\\mysql\\bin\\mysql.exe\" -u root -e \"USE skycloud_floreselnath; SOURCE C:/xampp/htdocs/FloresElnath/crear_tabla_carrusel.sql;\")",
+      "Bash(\"C:\\xampp\\mysql\\bin\\mysql.exe\" -u root -e \"USE floreselnath; SOURCE C:/xampp/htdocs/FloresElnath/crear_tabla_carrusel.sql;\")",
+      "Bash(\"C:\\xampp\\mysql\\bin\\mysql.exe\" -u root -e \"USE floreselnath; SHOW TABLES LIKE ''carrusel'';\")",
+      "Bash(\"C:\\xampp\\mysql\\bin\\mysql.exe\" -u root -e \"USE floreselnath; SELECT * FROM carrusel;\")",
+      "Bash(\"C:\\xampp\\mysql\\bin\\mysql.exe\" -u root -e \"USE floreselnath; SELECT * FROM carrusel WHERE seccion = ''detalle_flores'';\")",
+      "Bash(\"C:\\xampp\\mysql\\bin\\mysql.exe\" -u root -e \"USE floreselnath; SELECT seccion, COUNT(*) as cantidad FROM carrusel GROUP BY seccion;\")",
+      "Bash(\"C:\\xampp\\mysql\\bin\\mysql.exe\" -u root -e \"USE floreselnath; SOURCE C:/xampp/htdocs/FloresElnath/insertar_imagenes_carrusel.sql;\")",
+      "Bash(\"C:\\xampp\\mysql\\bin\\mysql.exe\" -u root -e \"USE floreselnath; SOURCE C:/xampp/htdocs/FloresElnath/crear_config_carrusel_secciones.sql;\")",
+      "Bash(\"C:\\xampp\\php\\php.exe\" -l C:xampphtdocsFloresElnathapiadmin_carrusel_secciones.php)",
+      "Bash(\"C:\\xampp\\php\\php.exe\" -l \"C:\\xampp\\htdocs\\FloresElnath\\api\\admin_carrusel_secciones.php\")",
+      "Bash(\"C:\\xampp\\php\\php.exe\" -l \"C:\\xampp\\htdocs\\FloresElnath\\includes\\carrusel_dinamico.php\")"
     ]
   }
 }
