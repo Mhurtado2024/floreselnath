@@ -71,6 +71,24 @@ try {
                 throw new Exception('Formato de imagen no permitido. Use: ' . implode(', ', $extensionesPermitidas));
             }
 
+            // SEGURIDAD: Validar que es realmente una imagen
+            $imageInfo = @getimagesize($imagen['tmp_name']);
+            if ($imageInfo === false) {
+                throw new Exception('El archivo no es una imagen válida');
+            }
+
+            // SEGURIDAD: Validar tipo MIME
+            $tiposPermitidos = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+            if (!in_array($imageInfo['mime'], $tiposPermitidos)) {
+                throw new Exception('Tipo MIME no permitido: ' . $imageInfo['mime']);
+            }
+
+            // SEGURIDAD: Validar tamaño máximo (5MB)
+            $maxSize = 5 * 1024 * 1024; // 5MB en bytes
+            if ($imagen['size'] > $maxSize) {
+                throw new Exception('La imagen excede el tamaño máximo de 5MB');
+            }
+
             // Crear directorio si no existe
             $directorioDestino = '../img/carousel/';
             if (!file_exists($directorioDestino)) {

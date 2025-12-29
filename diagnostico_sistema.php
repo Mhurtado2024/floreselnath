@@ -201,7 +201,44 @@ if (!$extensiones_ok) {
 // ====================================
 echo "<h2><i class='bi bi-database'></i> 3. Conexión a Base de Datos</h2>";
 
+// Cargar config de database (que ahora incluye variables de entorno)
 require_once 'config/database.php';
+
+// ====================================
+// 3.5. VERIFICAR VARIABLES DE ENTORNO
+// ====================================
+echo "<h2><i class='bi bi-key'></i> 3.5. Variables de Entorno</h2>";
+
+if (file_exists('.env')) {
+    echo "<div class='alert alert-success'><i class='bi bi-check-circle'></i> Archivo <code>.env</code> encontrado</div>";
+
+    $vars_requeridas = ['DB_HOST', 'DB_USER', 'DB_PASS', 'DB_NAME', 'DB_CHARSET'];
+    echo "<div class='table-responsive'>";
+    echo "<table class='table table-hover'>";
+    echo "<thead class='table-dark'><tr><th>Variable</th><th>Estado</th><th>Valor</th></tr></thead>";
+    echo "<tbody>";
+
+    foreach ($vars_requeridas as $var) {
+        $total_tests++;
+        $valor = constant($var);
+        if ($valor) {
+            $valor_mostrar = ($var === 'DB_PASS') ? '***configurado***' : $valor;
+            echo "<tr><td><code>$var</code></td>";
+            echo "<td><span class='badge bg-success'><i class='bi bi-check'></i> OK</span></td>";
+            echo "<td>$valor_mostrar</td></tr>";
+            $passed_tests++;
+        } else {
+            echo "<tr class='table-danger'><td><code>$var</code></td>";
+            echo "<td><span class='badge bg-danger'><i class='bi bi-x'></i> NO</span></td>";
+            echo "<td>-</td></tr>";
+            $failed_tests++;
+        }
+    }
+    echo "</tbody></table></div>";
+} else {
+    echo "<div class='alert alert-warning'><i class='bi bi-exclamation-triangle'></i> Archivo <code>.env</code> NO encontrado (usando valores por defecto)</div>";
+    $warnings++;
+}
 
 try {
     $pdo = getDBConnection();

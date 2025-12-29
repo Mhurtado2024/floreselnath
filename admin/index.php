@@ -1,15 +1,54 @@
 <?php
 require_once '../config/session.php';
+require_once '../config/database.php';
 
-// Sistema de autenticación simple (mejorar en producción)
-$admin_password = 'bonjovi1962'; // CAMBIAR en producción
-
+// Sistema de autenticación con base de datos y contraseñas hasheadas
 if (!isset($_SESSION['admin_logged_in'])) {
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-        if ($_POST['password'] === $admin_password) {
-            $_SESSION['admin_logged_in'] = true;
-        } else {
-            $error = 'Contraseña incorrecta';
+        $username = $_POST['username'] ?? '';
+        $password = $_POST['password'] ?? '';
+
+        try {
+            $pdo = getDBConnection();
+
+            // Buscar usuario en la base de datos
+            $stmt = $pdo->prepare("
+                SELECT id, username, password_hash, nombre, activo
+                FROM usuarios_admin
+                WHERE username = ? AND activo = 1
+            ");
+            $stmt->execute([$username]);
+            $usuario = $stmt->fetch(PDO::FETCH_ASSOC);
+
+            // Verificar usuario y contraseña
+            if ($usuario && password_verify($password, $usuario['password_hash'])) {
+                // SEGURIDAD: Regenerar session ID para prevenir session fixation
+                session_regenerate_id(true);
+
+                // Guardar información de sesión
+                $_SESSION['admin_logged_in'] = true;
+                $_SESSION['admin_id'] = $usuario['id'];
+                $_SESSION['admin_username'] = $usuario['username'];
+                $_SESSION['admin_nombre'] = $usuario['nombre'];
+
+                // SEGURIDAD: Guardar IP y user agent para validación
+                $_SESSION['admin_ip'] = $_SERVER['REMOTE_ADDR'];
+                $_SESSION['admin_user_agent'] = $_SERVER['HTTP_USER_AGENT'];
+
+                // Actualizar último acceso
+                $stmtUpdate = $pdo->prepare("
+                    UPDATE usuarios_admin
+                    SET ultimo_acceso = NOW()
+                    WHERE id = ?
+                ");
+                $stmtUpdate->execute([$usuario['id']]);
+
+            } else {
+                $error = 'Usuario o contraseña incorrectos';
+            }
+        } catch (PDOException $e) {
+            error_log("Error en login: " . $e->getMessage());
+            $error = 'Error al procesar el login. Intenta nuevamente.';
         }
     }
 
@@ -56,8 +95,12 @@ if (!isset($_SESSION['admin_logged_in'])) {
                 <?php endif; ?>
                 <form method="POST">
                     <div class="mb-3">
-                        <label class="form-label">Contraseña de Administrador</label>
-                        <input type="password" name="password" class="form-control" required autofocus>
+                        <label class="form-label">Usuario</label>
+                        <input type="text" name="username" class="form-control" required autofocus autocomplete="username">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Contraseña</label>
+                        <input type="password" name="password" class="form-control" required autocomplete="current-password">
                     </div>
                     <button type="submit" class="btn btn-primary w-100">Ingresar</button>
                 </form>
@@ -195,8 +238,14 @@ if (!isset($_SESSION['admin_logged_in'])) {
             <div class="d-flex justify-content-between align-items-center w-100">
                 <h1 class="navbar-title text-white">Panel de Administración - Terapias Elnath</h1>
                 <div>
+                    <span class="text-white me-3">
+                        <i class="bi bi-person-circle"></i> <?php echo htmlspecialchars($_SESSION['admin_nombre'] ?? 'Admin'); ?>
+                    </span>
                     <a href="../index.php" class="btn btn-light me-2">
                         <i class="bi bi-house"></i> Ver Sitio
+                    </a>
+                    <a href="cambiar_password.php" class="btn btn-warning me-2">
+                        <i class="bi bi-key"></i> Cambiar Contraseña
                     </a>
                     <a href="logout.php" class="btn btn-outline-light">
                         <i class="bi bi-box-arrow-right"></i> Cerrar Sesión

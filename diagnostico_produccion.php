@@ -321,6 +321,130 @@ try {
     }
     echo "</tbody></table>";
 
+    // ====================================
+    // 8. VARIABLES DE ENTORNO
+    // ====================================
+    echo "<h2><i class='bi bi-key'></i> 8. Variables de Entorno</h2>";
+
+    if (file_exists('.env')) {
+        $total_tests++;
+        echo "<div class='alert alert-success'><i class='bi bi-check-circle'></i> Archivo <code>.env</code> encontrado</div>";
+        $passed_tests++;
+
+        $vars_requeridas = ['DB_HOST', 'DB_USER', 'DB_PASS', 'DB_NAME', 'DB_CHARSET'];
+        echo "<table class='table table-hover'>";
+        echo "<thead class='table-dark'><tr><th>Variable</th><th>Estado</th></tr></thead><tbody>";
+
+        foreach ($vars_requeridas as $var) {
+            $total_tests++;
+            if (defined($var) && constant($var)) {
+                echo "<tr><td><code>$var</code></td>";
+                echo "<td><span class='badge bg-success'><i class='bi bi-check'></i> Configurada</span></td></tr>";
+                $passed_tests++;
+            } else {
+                echo "<tr class='table-danger'><td><code>$var</code></td>";
+                echo "<td><span class='badge bg-danger'><i class='bi bi-x'></i> NO configurada</span></td></tr>";
+                $failed_tests++;
+            }
+        }
+        echo "</tbody></table>";
+    } else {
+        echo "<div class='alert alert-warning'><i class='bi bi-exclamation-triangle'></i> Archivo <code>.env</code> NO encontrado (usando valores por defecto)</div>";
+        $warnings++;
+    }
+
+    // ====================================
+    // 9. TABLAS DE SEGURIDAD
+    // ====================================
+    echo "<h2><i class='bi bi-shield-lock'></i> 9. Tablas de Seguridad</h2>";
+
+    $tablas_seguridad = [
+        'usuarios_admin' => 'Usuarios administradores',
+        'carrusel' => 'Carrusel administrable',
+        'carrusel_secciones_config' => 'Configuración de carruseles'
+    ];
+
+    echo "<table class='table table-hover'>";
+    echo "<thead class='table-dark'><tr><th>Tabla</th><th>Descripción</th><th>Registros</th><th>Estado</th></tr></thead><tbody>";
+
+    foreach ($tablas_seguridad as $tabla => $descripcion) {
+        $total_tests++;
+        try {
+            $stmt = $pdo->query("SELECT COUNT(*) as total FROM $tabla");
+            $row = $stmt->fetch();
+            $total = $row['total'];
+            echo "<tr><td><strong>$tabla</strong></td><td>$descripcion</td><td><span class='badge bg-primary'>$total</span></td><td><span class='badge bg-success'><i class='bi bi-check'></i> OK</span></td></tr>";
+            $passed_tests++;
+        } catch (PDOException $e) {
+            echo "<tr class='table-danger'><td><strong>$tabla</strong></td><td>$descripcion</td><td>-</td><td><span class='badge bg-danger'><i class='bi bi-x'></i> Falta</span></td></tr>";
+            $failed_tests++;
+            error_log("Error en tabla $tabla: " . $e->getMessage());
+        }
+    }
+    echo "</tbody></table>";
+
+    // ====================================
+    // 10. ARCHIVOS DE SEGURIDAD
+    // ====================================
+    echo "<h2><i class='bi bi-file-lock'></i> 10. Archivos de Seguridad</h2>";
+
+    $archivos_seguridad = [
+        'config/env.php' => 'Cargador de variables de entorno',
+        'config/csrf.php' => 'Protección CSRF',
+        'config/security_headers.php' => 'Headers de seguridad',
+        'config/admin_auth.php' => 'Autenticación administradores',
+        '.htaccess' => 'Configuración Apache'
+    ];
+
+    echo "<table class='table table-hover'>";
+    echo "<thead class='table-dark'><tr><th>Archivo</th><th>Descripción</th><th>Estado</th></tr></thead><tbody>";
+
+    foreach ($archivos_seguridad as $archivo => $descripcion) {
+        $total_tests++;
+        $existe = file_exists($archivo);
+
+        echo "<tr>";
+        echo "<td><code>$archivo</code></td>";
+        echo "<td>$descripcion</td>";
+        echo "<td>" . ($existe ? "<span class='badge bg-success'><i class='bi bi-check'></i> OK</span>" : "<span class='badge bg-danger'><i class='bi bi-x'></i> Falta</span>") . "</td>";
+        echo "</tr>";
+
+        if ($existe) {
+            $passed_tests++;
+        } else {
+            $failed_tests++;
+        }
+    }
+    echo "</tbody></table>";
+
+    // Verificar protecciones en .htaccess
+    if (file_exists('.htaccess')) {
+        echo "<h5 class='mt-3'>Protecciones en .htaccess</h5>";
+        $htaccess_content = file_get_contents('.htaccess');
+
+        $checks_htaccess = [
+            'X-Frame-Options' => strpos($htaccess_content, 'X-Frame-Options') !== false,
+            'X-Content-Type-Options' => strpos($htaccess_content, 'X-Content-Type-Options') !== false,
+            'Content-Security-Policy' => strpos($htaccess_content, 'Content-Security-Policy') !== false,
+            'Protección .env' => strpos($htaccess_content, '.env') !== false,
+        ];
+
+        echo "<table class='table table-sm table-hover'>";
+        echo "<thead class='table-secondary'><tr><th>Protección</th><th>Estado</th></tr></thead><tbody>";
+
+        foreach ($checks_htaccess as $check => $presente) {
+            $total_tests++;
+            if ($presente) {
+                echo "<tr><td>$check</td><td><span class='badge bg-success'><i class='bi bi-check'></i> Configurado</span></td></tr>";
+                $passed_tests++;
+            } else {
+                echo "<tr><td>$check</td><td><span class='badge bg-warning'><i class='bi bi-exclamation-triangle'></i> No configurado</span></td></tr>";
+                $warnings++;
+            }
+        }
+        echo "</tbody></table>";
+    }
+
 } catch (PDOException $e) {
     $failed_tests++;
     echo "<div class='alert alert-danger'><i class='bi bi-exclamation-triangle-fill'></i> <strong>ERROR DE CONEXIÓN A BASE DE DATOS</strong></div>";

@@ -43,7 +43,32 @@
       "Bash(\"C:\\xampp\\mysql\\bin\\mysql.exe\" -h s470.v2nets.com -u skycloud_admin -padmin.2025 -e \"USE skycloud_floreselnath; INSERT INTO carrusel (seccion, titulo, descripcion, imagen, enlace, orden, activo) VALUES (''index'', ''FLORES DE BACH'', ''Esencias florales que tratan todo tipo de estados emocionales'', ''img/carrusel/flores de bach.png'', ''detalle_flores.php'', 1, 1), (''index'', ''GEOMETRÍA SAGRADA'', ''Patrones de armonía y equilibrio universal'', ''img/carrusel/geometria sagrada.png'', ''detalle_geometria.php'', 2, 1), (''index'', ''REIKI'', ''Terapia energética japonesa para el bienestar integral'', ''img/carrusel/reiki.png'', ''detalle_reiki.php'', 3, 1), (''index'', ''CRUZ DE ANKH'', ''Símbolo ancestral de vida y energía'', ''img/carrusel/cruz de ankh.png'', ''detalle_cruzankh.php'', 4, 1), (''index'', ''BIOMAGNETISMO'', ''Equilibrio del pH mediante pares biomagnéticos'', ''img/carrusel/biomagnetismo.png'', ''detalle_bio.php'', 5, 1), (''index'', ''TAMEANA'', ''Geometría sagrada aplicada a la sanación'', ''img/carrusel/tameana.png'', ''detalle_tameana.php'', 6, 1);\")",
       "Bash(\"C:\\xampp\\mysql\\bin\\mysql.exe\" -h s470.v2nets.com -u skycloud_admin -padmin.2025 -e \"USE skycloud_floreselnath; SELECT id, titulo, imagen, orden, activo FROM carrusel WHERE seccion = ''index'' ORDER BY orden;\")",
       "Bash(\"C:\\xampp\\mysql\\bin\\mysql.exe\" -h s470.v2nets.com -u skycloud_admin -padmin.2025 -e \"USE skycloud_floreselnath; ALTER TABLE carrusel AUTO_INCREMENT = 1;\")",
-      "Bash(\"C:\\xampp\\mysql\\bin\\mysql.exe\" -h s470.v2nets.com -u skycloud_admin -padmin.2025 -e \"USE skycloud_floreselnath; SHOW TABLE STATUS LIKE ''''carrusel'''';\")"
+      "Bash(\"C:\\xampp\\mysql\\bin\\mysql.exe\" -h s470.v2nets.com -u skycloud_admin -padmin.2025 -e \"USE skycloud_floreselnath; SHOW TABLE STATUS LIKE ''''carrusel'''';\")",
+      "Bash(test:*)",
+      "Bash(\"C:\\xampp\\php\\php.exe\" -l \"C:\\xampp\\htdocs\\FloresElnath\\admin\\index.php\")",
+      "Bash(\"C:\\xampp\\php\\php.exe\" -l \"C:\\xampp\\htdocs\\FloresElnath\\admin\\cambiar_password.php\")",
+      "Bash(\"C:\\xampp\\php\\php.exe\" -l \"C:\\xampp\\htdocs\\FloresElnath\\admin\\generar_hash.php\")",
+      "Bash(\"C:\\xampp\\php\\php.exe\" -r \"echo password_hash(''Admin2025!Elnath'', PASSWORD_BCRYPT);\")",
+      "Bash(\"C:\\xampp\\mysql\\bin\\mysql.exe\" -h s470.v2nets.com -u skycloud_admin -padmin.2025 -e \"USE skycloud_floreselnath; UPDATE usuarios_admin SET password_hash = ''$2y$10$VBAHC7AbxLnnM4yFl6mAe.xILU.hd6pmDULiYa9KgYA/4YGTZBabO'' WHERE username = ''admin'';\")",
+      "Bash(\"C:\\xampp\\mysql\\bin\\mysql.exe\" -h s470.v2nets.com -u skycloud_admin -padmin.2025 -e \"USE skycloud_floreselnath; SELECT username, LEFT(password_hash, 20) as hash_inicio FROM usuarios_admin WHERE username = ''admin'';\")",
+      "Bash(\"C:\\xampp\\mysql\\bin\\mysql.exe\" -h s470.v2nets.com -u skycloud_admin -padmin.2025 -e \"USE skycloud_floreselnath; DELETE FROM usuarios_admin WHERE username = ''admin'';\")",
+      "Bash(\"C:\\xampp\\mysql\\bin\\mysql.exe\" -h s470.v2nets.com -u skycloud_admin -padmin.2025 -e \"USE skycloud_floreselnath; SELECT id, username, nombre, activo, LENGTH(password_hash) as hash_length, password_hash FROM usuarios_admin WHERE username = ''admin'';\")",
+      "Bash(\"C:\\xampp\\php\\php.exe\" -r \"var_dump(password_verify(''Admin2025!Elnath'', ''$2y$10$VBAHC7AbxLnnM4yFl6mAe.xILU.hd6pmDULiYa9KgYA/4YGTZBabO''));\")",
+      "Bash(\"C:\\xampp\\php\\php.exe\" -r \"$hash = password_hash(''Admin2025!Elnath'', PASSWORD_BCRYPT); echo \"\"Hash: \"\" . $hash . \"\"\\n\"\"; echo \"\"Verificacion: \"\" . (password_verify(''Admin2025!Elnath'', $hash) ? ''OK'' : ''FAIL'') . \"\"\\n\"\";\")",
+      "Bash(\"C:\\xampp\\php\\php.exe\" \"C:\\xampp\\htdocs\\FloresElnath\\test_password.php\")",
+      "Bash(\"C:\\xampp\\mysql\\bin\\mysql.exe\" -h s470.v2nets.com -u skycloud_admin -padmin.2025 skycloud_floreselnath -e \"UPDATE usuarios_admin SET password_hash = ''$2y$10$RjjIhZgj6oKj2c0Cz3frM.Mmc3AcNUPDrT6tS6ZlTOy3flmKxBgue'' WHERE username = ''admin'';\")",
+      "Bash(\"C:\\xampp\\mysql\\bin\\mysql.exe\" -h s470.v2nets.com -u skycloud_admin -padmin.2025 -e \"USE skycloud_floreselnath; SELECT id, username, nombre, password_hash FROM usuarios_admin WHERE username = ''admin'';\")",
+      "Bash(\"C:\\xampp\\mysql\\bin\\mysql.exe\" -h s470.v2nets.com -u skycloud_admin -padmin.2025 -e \"USE skycloud_floreselnath; SELECT username, password_hash FROM usuarios_admin WHERE username = ''admin'';\")",
+      "Bash(\"C:\\xampp\\php\\php.exe\" -r \"require_once ''C:/xampp/htdocs/FloresElnath/config/database.php''; echo ''DB_HOST: '' . DB_HOST . \"\"\\n\"\"; echo ''DB_NAME: '' . DB_NAME . \"\"\\n\"\"; echo ''DB_USER: '' . DB_USER . \"\"\\n\"\"; echo ''DB_PASS: '' . (DB_PASS ? ''***configurado***'' : ''NO CONFIGURADO'') . \"\"\\n\"\";\")",
+      "Bash(\"C:\\xampp\\php\\php.exe\" -r \"require_once ''C:/xampp/htdocs/FloresElnath/config/database.php''; try { $pdo = getDBConnection(); echo ''Conexión exitosa a la base de datos!'' . \"\"\\n\"\"; echo ''Base de datos: '' . DB_NAME . \"\"\\n\"\"; } catch (Exception $e) { echo ''Error: '' . $e->getMessage() . \"\"\\n\"\"; }\")",
+      "Bash(\"C:\\xampp\\php\\php.exe\" test_env_connection.php)",
+      "Bash(\"C:\\xampp\\php\\php.exe\" -l \"C:\\xampp\\htdocs\\FloresElnath\\diagnostico.php\")",
+      "Bash(dir \"C:\\xampp\\htdocs\\FloresElnath\\*diagnostico*.php\" /b)",
+      "Bash(dir:*)",
+      "Bash(findstr:*)",
+      "Bash(\"C:\\xampp\\php\\php.exe\" -l \"C:\\xampp\\htdocs\\FloresElnath\\diagnostico_produccion.php\")",
+      "Bash(\"C:\\xampp\\php\\php.exe\" -l \"C:\\xampp\\htdocs\\FloresElnath\\diagnostico_sistema.php\")",
+      "Bash(git config:*)"
     ]
   }
 }

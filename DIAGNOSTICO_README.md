@@ -291,7 +291,47 @@ diagnostico_produccion.php → diag_x93k2m.php
 ---
 
 **Estado Actual:**
-- ✅ `diagnostico_sistema.php` - Listo para desarrollo
-- ✅ `diagnostico_produccion.php` - Listo para producción (cambiar contraseña)
+- ✅ `diagnostico_sistema.php` - Listo para desarrollo (**ACTUALIZADO 2025-12-29**)
+- ✅ `diagnostico_produccion.php` - Listo para producción (**ACTUALIZADO 2025-12-29**)
+- ✅ `diagnostico.php` - Diagnóstico básico rápido (proteger en producción)
+
+## 📋 Novedades - Actualización 2025-12-29
+
+### Nuevas Verificaciones Agregadas:
+
+#### ✅ Variables de Entorno (.env)
+- Verifica existencia del archivo `.env`
+- Comprueba configuración de variables críticas: `DB_HOST`, `DB_USER`, `DB_PASS`, `DB_NAME`, `DB_CHARSET`
+- **diagnostico_sistema.php**: Muestra valores (oculta contraseña)
+- **diagnostico_produccion.php**: Solo verifica existencia
+
+#### ✅ Tablas de Seguridad
+- `usuarios_admin` - Sistema de autenticación con bcrypt
+- `carrusel` - Carruseles administrables
+- `carrusel_secciones_config` - Control de carruseles por sección
+
+#### ✅ Archivos de Seguridad
+- `config/env.php` - Cargador de variables de entorno
+- `config/csrf.php` - Protección contra CSRF
+- `config/security_headers.php` - Headers HTTP de seguridad
+- `config/admin_auth.php` - Autenticación centralizada
+- `.htaccess` - Configuración Apache con headers de seguridad
+
+#### ✅ Protecciones en .htaccess
+- `X-Frame-Options` - Anti-clickjacking
+- `X-Content-Type-Options` - Prevención MIME sniffing
+- `Content-Security-Policy` - Política de seguridad de contenido
+- Protección archivo `.env` - Bloquea acceso público
+
+### Diferencias Clave:
+
+| Aspecto | diagnostico.php | diagnostico_sistema.php | diagnostico_produccion.php |
+|---------|----------------|-------------------------|---------------------------|
+| **Protección** | ❌ Sin contraseña | ❌ Sin contraseña | ✅ Con contraseña |
+| **Datos sensibles** | ⚠️ Muestra algunos | ✅ Muestra todos | ❌ Ocultos |
+| **Nivel detalle** | Básico (7 secciones) | Completo (10+ secciones) | Moderado (10 secciones) |
+| **Procedimientos** | ❌ No verifica | ✅ Todos (25+) | ⚠️ Solo críticos (4) |
+| **Datos muestra** | ❌ No muestra | ✅ Productos/pedidos | ❌ Solo conteos |
+| **Uso recomendado** | Debug rápido local | Desarrollo completo | Servidor producción |
 
 **Recuerda:** NUNCA uses el archivo de desarrollo en producción. Siempre usa el archivo de producción con contraseña cambiada.
