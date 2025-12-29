@@ -22,7 +22,7 @@
 /* Banner de envíos animado */
 .shipping-banner {
   position: absolute;
-  left: 250px;
+  left: 290px;
   right: 700px;
   top: 50%;
   transform: translateY(-50%);
