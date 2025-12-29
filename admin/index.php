@@ -289,6 +289,11 @@ if (!isset($_SESSION['admin_logged_in'])) {
                 </a>
             </li>
             <li class="nav-item" role="presentation">
+                <a class="nav-link" href="talleres.php">
+                    <i class="bi bi-clipboard-check"></i> Talleres
+                </a>
+            </li>
+            <li class="nav-item" role="presentation">
                 <a class="nav-link" href="tienda.php">
                     <i class="bi bi-shop"></i> Tienda
                 </a>

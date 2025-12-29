@@ -1,3 +1,23 @@
+<?php
+// Iniciar sesión al principio del archivo para evitar warnings
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+require_once 'config/database.php';
+require_once 'registrar_visita.php';
+registrarVisita('talleres.php');
+
+// Obtener talleres activos desde la base de datos
+try {
+    $pdo = getDBConnection();
+    $stmt = $pdo->query("SELECT * FROM talleres WHERE activo = 1 ORDER BY fecha_creacion DESC");
+    $talleres = $stmt->fetchAll(PDO::FETCH_ASSOC);
+} catch (Exception $e) {
+    $error = "Error al cargar los talleres: " . $e->getMessage();
+    $talleres = [];
+}
+?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -21,170 +41,221 @@
             <p class="page-subtitle">Aprende y crece con nuestros talleres especializados</p>
         </div>
 
-        <!-- Taller de Reiki Karuna -->
-        <div class="taller-card">
-            <div class="row g-4">
-                <!-- Columna de Imágenes -->
-                <div class="col-lg-5">
-                    <div class="taller-images">
-                        <!-- Carrusel de imágenes -->
-                        <div id="reikiCarousel" class="carousel slide" data-bs-ride="carousel">
-                            <div class="carousel-indicators">
-                                <button type="button" data-bs-target="#reikiCarousel" data-bs-slide-to="0" class="active"></button>
-                                <button type="button" data-bs-target="#reikiCarousel" data-bs-slide-to="1"></button>
-                            </div>
-                            <div class="carousel-inner">
-                                <div class="carousel-item active">
-                                    <img src="img/talleres/reiki/1000103034.png" alt="Taller Reiki Karuna - Información" class="d-block w-100 rounded shadow">
+        <?php if (isset($error)): ?>
+            <div class="alert alert-danger" role="alert">
+                <?= htmlspecialchars($error) ?>
+            </div>
+        <?php endif; ?>
+
+        <?php if (empty($talleres)): ?>
+            <div class="alert alert-info text-center">
+                <h4>Próximamente nuevos talleres</h4>
+                <p>Estamos preparando nuevos talleres para ti. ¡Vuelve pronto!</p>
+            </div>
+        <?php else: ?>
+            <?php foreach ($talleres as $taller):
+                $imagenes = json_decode($taller['imagenes'], true) ?: [];
+                $beneficios = json_decode($taller['beneficios'], true) ?: [];
+                $significados = json_decode($taller['significados'], true) ?: [];
+                $niveles = json_decode($taller['niveles'], true) ?: [];
+                $incluye = json_decode($taller['incluye'], true) ?: [];
+                $carouselId = 'carousel-' . $taller['id'];
+            ?>
+            <!-- Taller: <?= htmlspecialchars($taller['nombre']) ?> -->
+            <div class="taller-card">
+                <div class="row g-4">
+                    <!-- Columna de Imágenes -->
+                    <?php if (!empty($imagenes)): ?>
+                    <div class="col-lg-5">
+                        <div class="taller-images">
+                            <!-- Carrusel de imágenes -->
+                            <div id="<?= $carouselId ?>" class="carousel slide" data-bs-ride="carousel">
+                                <?php if (count($imagenes) > 1): ?>
+                                <div class="carousel-indicators">
+                                    <?php foreach ($imagenes as $idx => $img): ?>
+                                    <button type="button" data-bs-target="#<?= $carouselId ?>"
+                                            data-bs-slide-to="<?= $idx ?>"
+                                            class="<?= $idx === 0 ? 'active' : '' ?>"></button>
+                                    <?php endforeach; ?>
                                 </div>
-                                <div class="carousel-item">
-                                    <img src="img/talleres/reiki/1000103056.png" alt="Taller Reiki Karuna - Detalles" class="d-block w-100 rounded shadow">
+                                <?php endif; ?>
+
+                                <div class="carousel-inner">
+                                    <?php foreach ($imagenes as $idx => $img): ?>
+                                    <div class="carousel-item <?= $idx === 0 ? 'active' : '' ?>">
+                                        <img src="<?= htmlspecialchars($img) ?>"
+                                             alt="<?= htmlspecialchars($taller['nombre']) ?>"
+                                             class="d-block w-100 rounded shadow">
+                                    </div>
+                                    <?php endforeach; ?>
                                 </div>
+
+                                <?php if (count($imagenes) > 1): ?>
+                                <button class="carousel-control-prev" type="button" data-bs-target="#<?= $carouselId ?>" data-bs-slide="prev">
+                                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                    <span class="visually-hidden">Anterior</span>
+                                </button>
+                                <button class="carousel-control-next" type="button" data-bs-target="#<?= $carouselId ?>" data-bs-slide="next">
+                                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                    <span class="visually-hidden">Siguiente</span>
+                                </button>
+                                <?php endif; ?>
                             </div>
-                            <button class="carousel-control-prev" type="button" data-bs-target="#reikiCarousel" data-bs-slide="prev">
-                                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                                <span class="visually-hidden">Anterior</span>
-                            </button>
-                            <button class="carousel-control-next" type="button" data-bs-target="#reikiCarousel" data-bs-slide="next">
-                                <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                                <span class="visually-hidden">Siguiente</span>
-                            </button>
                         </div>
                     </div>
-                </div>
+                    <?php endif; ?>
 
-                <!-- Columna de Información -->
-                <div class="col-lg-7">
-                    <div class="taller-header">
-                        <h2 class="taller-titulo">🕉️ Reiki Karuna</h2>
-                        <p class="taller-subtitulo">Reiki compasivo o del amor</p>
-                        <span class="badge-modalidad">Presencial / Online - Personalizado</span>
-                    </div>
-
-                    <div class="taller-content">
-                        <!-- ¿Qué es Reiki? -->
-                        <div class="info-section">
-                            <h4>➡️ ¿Qué es Reiki?</h4>
-                            <p>Es un sistema de sanación, auto sanación y reequilibrado bioenergético, mediante la transmisión de energía universal curativa a través de la imposición de manos.</p>
+                    <!-- Columna de Información -->
+                    <div class="col-lg-<?= !empty($imagenes) ? '7' : '12' ?>">
+                        <div class="taller-header">
+                            <h2 class="taller-titulo">
+                                <?= htmlspecialchars($taller['emoji']) ?>
+                                <?= htmlspecialchars($taller['nombre']) ?>
+                            </h2>
+                            <?php if ($taller['subtitulo']): ?>
+                            <p class="taller-subtitulo"><?= htmlspecialchars($taller['subtitulo']) ?></p>
+                            <?php endif; ?>
+                            <?php if ($taller['modalidad']): ?>
+                            <span class="badge-modalidad"><?= htmlspecialchars($taller['modalidad']) ?></span>
+                            <?php endif; ?>
                         </div>
 
-                        <!-- Significado -->
-                        <div class="info-section">
-                            <h4>➡️ Significado</h4>
-                            <ul class="significado-list">
-                                <li><strong>Rei:</strong> es la energía universal, divina omnipresente en todo el universo.</li>
-                                <li><strong>Ki:</strong> fuerza vital, es la fuerza de naturaleza divina que posibilita la vida.</li>
-                                <li><strong>Reiki:</strong> energía universal vital, dirigida o guiada espiritualmente.</li>
-                            </ul>
-                        </div>
-
-                        <!-- Beneficios -->
-                        <div class="info-section">
-                            <h4>➡️ Beneficios</h4>
-                            <ul class="beneficios-list">
-                                <li>✅ Sanación a nivel físico, emocional, mental y espiritual</li>
-                                <li>✅ Nos ayuda a avanzar en nuestro camino de evolución</li>
-                                <li>✅ Nos conecta con nuestra esencia luminosa de amor divino</li>
-                                <li>✅ Sanación de heridas y traumas</li>
-                                <li>✅ Sanación a nivel celular, logrando un buen equilibrio vital</li>
-                                <li>✅ Elevación de nuestra vibración</li>
-                            </ul>
-                        </div>
-
-                        <!-- ¿Qué aprenderemos? -->
-                        <div class="info-section">
-                            <h4>➡️ ¿Qué aprenderemos?</h4>
-                            <div class="niveles-container">
-                                <div class="nivel-item">
-                                    <h5>📘 Primer Nivel</h5>
-                                    <p>Se brindan conocimientos teóricos y propios de la vivencia de la compasión como acción. Se enseñan los primeros cuatro símbolos.</p>
-                                </div>
-                                <div class="nivel-item">
-                                    <h5>📗 Segundo Nivel</h5>
-                                    <p>Se brindan conocimientos teóricos hacia el amor universal. Se enseñan los siguientes 4 símbolos.</p>
-                                </div>
-                                <div class="nivel-item">
-                                    <h5>📕 Maestría</h5>
-                                    <p>Se enseñan las técnicas y métodos de sanación, se ven los símbolos correspondientes al nivel y como transferir esta enseñanza.</p>
-                                </div>
+                        <div class="taller-content">
+                            <!-- ¿Qué es? -->
+                            <?php if ($taller['descripcion_que_es']): ?>
+                            <div class="info-section">
+                                <h4>➡️ ¿Qué es <?= htmlspecialchars($taller['nombre']) ?>?</h4>
+                                <p><?= nl2br(htmlspecialchars($taller['descripcion_que_es'])) ?></p>
                             </div>
-                        </div>
+                            <?php endif; ?>
 
-                        <!-- Información Práctica -->
-                        <div class="info-practica">
-                            <div class="row g-3">
-                                <div class="col-md-6">
-                                    <div class="info-box">
-                                        <h5><i class="bi bi-calendar-event"></i> Modalidad Presencial</h5>
-                                        <p>🗓️ Sábados por la tarde previa coordinación<br>
-                                        🕐 14:00 horas en adelante<br>
-                                        💲 $65.000</p>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="info-box">
-                                        <h5><i class="bi bi-laptop"></i> Modalidad Online</h5>
-                                        <p>💻 Días y horarios a coordinar<br>
-                                        💲 $60.000</p>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="incluye-section mt-3">
-                                <h5><i class="bi bi-check-circle"></i> Incluye:</h5>
-                                <ul>
-                                    <li>📒 Manual impreso anillado (presencial) / Digital (online)</li>
-                                    <li>📜 Diploma de participación impreso (presencial) / Digital (online)</li>
+                            <!-- Significado (si aplica) -->
+                            <?php if (!empty($significados)): ?>
+                            <div class="info-section">
+                                <h4>➡️ Significado</h4>
+                                <ul class="significado-list">
+                                    <?php foreach ($significados as $significado): ?>
+                                    <li><strong><?= htmlspecialchars($significado['titulo']) ?>:</strong> <?= htmlspecialchars($significado['descripcion']) ?></li>
+                                    <?php endforeach; ?>
                                 </ul>
                             </div>
-                        </div>
+                            <?php endif; ?>
 
-                        <!-- Botones de Acción -->
-                        <div class="acciones-taller mt-4">
-                            <a href="detalle_taller.php?id=reiki-karuna" class="btn btn-reservar">
-                                <i class="bi bi-cart-plus"></i> Inscribirme al Taller
-                            </a>
-                            <a href="https://wa.me/56946894771?text=Hola%2C%20quiero%20información%20sobre%20el%20Taller%20de%20Reiki%20Karuna"
-                               target="_blank"
-                               class="btn btn-whatsapp">
-                                <i class="bi bi-whatsapp"></i> Consultar por WhatsApp
-                            </a>
-                            <a href="contacto.php" class="btn btn-contacto">
-                                <i class="bi bi-envelope"></i> Enviar Consulta
-                            </a>
-                        </div>
+                            <!-- Beneficios -->
+                            <?php if (!empty($beneficios)): ?>
+                            <div class="info-section">
+                                <h4>➡️ Beneficios</h4>
+                                <ul class="beneficios-list">
+                                    <?php foreach ($beneficios as $beneficio): ?>
+                                    <li>✅ <?= htmlspecialchars($beneficio) ?></li>
+                                    <?php endforeach; ?>
+                                </ul>
+                            </div>
+                            <?php endif; ?>
 
-                        <!-- Ubicación -->
-                        <div class="ubicacion-taller mt-4">
-                            <p class="mb-2">
-                                <i class="bi bi-geo-alt-fill text-primary"></i>
-                                <strong>Ubicación (Presencial):</strong> Calle Buenos Aires #1056, entre calle Thompson y Errázuriz, Quilpué, V región
-                            </p>
-                            <p>
-                                <i class="bi bi-globe text-primary"></i>
-                                <strong>Web:</strong> <a href="https://www.terapiascomplementariaselnath.cl" target="_blank">www.terapiascomplementariaselnath.cl</a>
-                            </p>
+                            <!-- ¿Qué aprenderemos? / Niveles -->
+                            <?php if (!empty($niveles)): ?>
+                            <div class="info-section">
+                                <h4>➡️ ¿Qué aprenderemos?</h4>
+                                <div class="niveles-container">
+                                    <?php foreach ($niveles as $nivel): ?>
+                                    <div class="nivel-item">
+                                        <h5><?= htmlspecialchars($nivel['titulo']) ?></h5>
+                                        <p><?= htmlspecialchars($nivel['descripcion']) ?></p>
+                                    </div>
+                                    <?php endforeach; ?>
+                                </div>
+                            </div>
+                            <?php endif; ?>
+
+                            <!-- Información Práctica -->
+                            <?php if ($taller['precio_presencial'] || $taller['precio_online']): ?>
+                            <div class="info-practica">
+                                <div class="row g-3">
+                                    <?php if ($taller['precio_presencial']): ?>
+                                    <div class="col-md-6">
+                                        <div class="info-box">
+                                            <h5><i class="bi bi-calendar-event"></i> Modalidad Presencial</h5>
+                                            <p>
+                                                <?= nl2br(htmlspecialchars($taller['horario_presencial'])) ?><br>
+                                                💲 $<?= number_format($taller['precio_presencial'], 0, ',', '.') ?>
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <?php endif; ?>
+
+                                    <?php if ($taller['precio_online']): ?>
+                                    <div class="col-md-6">
+                                        <div class="info-box">
+                                            <h5><i class="bi bi-laptop"></i> Modalidad Online</h5>
+                                            <p>
+                                                <?= nl2br(htmlspecialchars($taller['horario_online'])) ?><br>
+                                                💲 $<?= number_format($taller['precio_online'], 0, ',', '.') ?>
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <?php endif; ?>
+                                </div>
+
+                                <?php if (!empty($incluye)): ?>
+                                <div class="incluye-section mt-3">
+                                    <h5><i class="bi bi-check-circle"></i> Incluye:</h5>
+                                    <ul>
+                                        <?php foreach ($incluye as $item): ?>
+                                        <li><?= htmlspecialchars($item) ?></li>
+                                        <?php endforeach; ?>
+                                    </ul>
+                                </div>
+                                <?php endif; ?>
+                            </div>
+                            <?php endif; ?>
+
+                            <!-- Botones de Acción -->
+                            <div class="acciones-taller mt-4">
+                                <a href="detalle_taller.php?id=<?= htmlspecialchars($taller['slug']) ?>" class="btn btn-reservar">
+                                    <i class="bi bi-cart-plus"></i> Inscribirme al Taller
+                                </a>
+                                <a href="https://wa.me/56946894771?text=Hola%2C%20quiero%20información%20sobre%20el%20Taller%20de%20<?= urlencode($taller['nombre']) ?>"
+                                   target="_blank"
+                                   class="btn btn-whatsapp">
+                                    <i class="bi bi-whatsapp"></i> Consultar por WhatsApp
+                                </a>
+                                <a href="contacto.php" class="btn btn-contacto">
+                                    <i class="bi bi-envelope"></i> Enviar Consulta
+                                </a>
+                            </div>
+
+                            <!-- Ubicación -->
+                            <?php if ($taller['ubicacion'] || $taller['web']): ?>
+                            <div class="ubicacion-taller mt-4">
+                                <?php if ($taller['ubicacion']): ?>
+                                <p class="mb-2">
+                                    <i class="bi bi-geo-alt-fill text-primary"></i>
+                                    <strong>Ubicación (Presencial):</strong> <?= htmlspecialchars($taller['ubicacion']) ?>
+                                </p>
+                                <?php endif; ?>
+                                <?php if ($taller['web']): ?>
+                                <p>
+                                    <i class="bi bi-globe text-primary"></i>
+                                    <strong>Web:</strong> <a href="<?= htmlspecialchars($taller['web']) ?>" target="_blank"><?= htmlspecialchars($taller['web']) ?></a>
+                                </p>
+                                <?php endif; ?>
+                            </div>
+                            <?php endif; ?>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
+            <?php endforeach; ?>
 
-        <!-- Mensaje Final -->
-        <div class="text-center mt-5 mb-5">
-            <div class="mensaje-final">
-                <h3>🙌 ¡Te esperamos!</h3>
-                <p>Descubre el poder sanador del Reiki Karuna y transforma tu vida</p>
+            <!-- Mensaje Final -->
+            <div class="text-center mt-5 mb-5">
+                <div class="mensaje-final">
+                    <h3>🙌 ¡Te esperamos!</h3>
+                    <p>Descubre el poder sanador de nuestros talleres y transforma tu vida</p>
+                </div>
             </div>
-        </div>
-
-        <!-- Sección para futuros talleres -->
-        <div class="proximos-talleres mt-5 mb-5" style="display: none;">
-            <h2 class="text-center mb-4">Próximos Talleres</h2>
-            <div class="row" id="proximos-talleres-container">
-                <!-- Aquí se agregarán futuros talleres -->
-            </div>
-        </div>
+        <?php endif; ?>
     </main>
 
     <?php include "footer.php"; ?>
