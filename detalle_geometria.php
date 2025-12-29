@@ -279,11 +279,32 @@ if (session_status() === PHP_SESSION_NONE) {
 
     <div class="content-card">
         <p class="description-text">
-            La Geometría Sagrada es el estudio de las formas y patrones geométricos que se encuentran en la naturaleza y el universo. Estas formas sagradas contienen códigos de información universal que actúan como llaves para acceder a niveles superiores de consciencia. Se utilizan para armonizar espacios, meditar, sanar y elevar la vibración energética personal y del entorno.
+            Los Elíxires de Geometría Sagrada son <strong>LIMPIADORES, PROTECTORES ENERGÉTICOS y TRANSMUTADORES</strong> de energías cargadas negativamente en energías positivas.
         </p>
         <p class="description-text">
-            Cada símbolo geométrico sagrado porta una frecuencia específica que resuena con diferentes aspectos de nuestro ser. Al trabajar con estas formas, podemos equilibrar nuestros chakras, activar nuestro ADN espiritual, y conectar con la sabiduría ancestral contenida en estas estructuras perfectas.
+            Este resultado se obtiene porque los elixires <strong>NEUTRALIZAN</strong> los flujos energéticos:
         </p>
+        <ul class="description-text" style="list-style-position: inside; margin-left: 20px;">
+            <li>Mentales</li>
+            <li>Emocionales</li>
+            <li>Físicos</li>
+        </ul>
+        <p class="description-text">
+            provenientes de las personas o ambientes "cargados" negativamente, ayudando de esta manera a restablecer la armonía interna.
+        </p>
+
+        <div class="row mt-4">
+            <div class="col-md-6">
+                <p class="description-text">
+                    Su accionar comienza a desarrollarse desde su trabajo al interior de la célula hasta alcanzar el nivel del cuerpo físico en su totalidad, propiciando el restablecimiento del flujo de energía vital a nivel de chacras y meridianos.
+                </p>
+            </div>
+            <div class="col-md-6">
+                <p class="description-text">
+                    A raíz de esta potente acción sobre los meridianos, estos elixires tienen una multiplicidad de efectos, como también tienen una especificidad muy importante.
+                </p>
+            </div>
+        </div>
 
         <?php
         // Mostrar carrusel dinámico desde base de datos
