@@ -20,20 +20,29 @@ try {
     $statsData = $sp->adminDashboardEstadisticas();
 
     $stats = [
-        'pendientes' => $statsData['pendientes'] ?? 0,
-        'confirmados' => $statsData['confirmados'] ?? 0,
-        'ingresos_mes' => $statsData['ingresos_mes'] ?? 0,
-        'total_clientes' => $statsData['total_clientes'] ?? 0
+        'pendientes' => isset($statsData['pendientes']) ? (int)$statsData['pendientes'] : 0,
+        'confirmados' => isset($statsData['confirmados']) ? (int)$statsData['confirmados'] : 0,
+        'ingresos_mes' => isset($statsData['ingresos_mes']) ? (float)$statsData['ingresos_mes'] : 0,
+        'total_clientes' => isset($statsData['total_clientes']) ? (int)$statsData['total_clientes'] : 0
     ];
 
     // Ventas por método de pago usando procedimiento almacenado
     $metodosPago = $sp->adminMetodosPago();
+    if (!is_array($metodosPago)) {
+        $metodosPago = [];
+    }
 
     // Productos más vendidos usando procedimiento almacenado
     $productosVendidos = $sp->adminProductosVendidos();
+    if (!is_array($productosVendidos)) {
+        $productosVendidos = [];
+    }
 
     // Pedidos recientes usando procedimiento almacenado
     $pedidosRecientes = $sp->adminPedidosRecientes();
+    if (!is_array($pedidosRecientes)) {
+        $pedidosRecientes = [];
+    }
 
     echo json_encode([
         'success' => true,
@@ -44,6 +53,7 @@ try {
     ]);
 
 } catch (Exception $e) {
+    http_response_code(500);
     echo json_encode([
         'success' => false,
         'message' => 'Error al cargar dashboard: ' . $e->getMessage()

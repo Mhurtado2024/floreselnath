@@ -143,25 +143,40 @@ class StoredProcedures {
     public function adminDashboardEstadisticas() {
         $stmt = $this->pdo->prepare("CALL sp_admin_dashboard_estadisticas()");
         $stmt->execute();
-        return $stmt->fetch(PDO::FETCH_ASSOC);
+        $result = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        // Si no hay datos, devolver estructura con valores en 0
+        if (!$result) {
+            return [
+                'pendientes' => 0,
+                'confirmados' => 0,
+                'ingresos_mes' => 0,
+                'total_clientes' => 0
+            ];
+        }
+
+        return $result;
     }
 
     public function adminMetodosPago() {
         $stmt = $this->pdo->prepare("CALL sp_admin_metodos_pago()");
         $stmt->execute();
-        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        $result = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        return $result !== false ? $result : [];
     }
 
     public function adminProductosVendidos() {
         $stmt = $this->pdo->prepare("CALL sp_admin_productos_vendidos()");
         $stmt->execute();
-        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        $result = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        return $result !== false ? $result : [];
     }
 
     public function adminPedidosRecientes() {
         $stmt = $this->pdo->prepare("CALL sp_admin_pedidos_recientes()");
         $stmt->execute();
-        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        $result = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        return $result !== false ? $result : [];
     }
 
     // =====================================================

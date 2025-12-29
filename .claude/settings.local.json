@@ -23,7 +23,27 @@
       "Bash(\"C:\\xampp\\mysql\\bin\\mysql.exe\" -u root -e \"USE floreselnath; SOURCE C:/xampp/htdocs/FloresElnath/crear_config_carrusel_secciones.sql;\")",
       "Bash(\"C:\\xampp\\php\\php.exe\" -l C:xampphtdocsFloresElnathapiadmin_carrusel_secciones.php)",
       "Bash(\"C:\\xampp\\php\\php.exe\" -l \"C:\\xampp\\htdocs\\FloresElnath\\api\\admin_carrusel_secciones.php\")",
-      "Bash(\"C:\\xampp\\php\\php.exe\" -l \"C:\\xampp\\htdocs\\FloresElnath\\includes\\carrusel_dinamico.php\")"
+      "Bash(\"C:\\xampp\\php\\php.exe\" -l \"C:\\xampp\\htdocs\\FloresElnath\\includes\\carrusel_dinamico.php\")",
+      "Bash(\"C:\\xampp\\mysql\\bin\\mysql.exe\" -u root -e \"USE floreselnath; SHOW PROCEDURE STATUS WHERE Db = ''''floreselnath'''';\")",
+      "Bash(\"C:\\xampp\\mysql\\bin\\mysql.exe\" -u root -e \"USE floreselnath; SOURCE C:/xampp/htdocs/FloresElnath/regiones_comunas_chile.sql;\")",
+      "Bash(\"C:\\xampp\\mysql\\bin\\mysql.exe\" -u root -e \"USE floreselnath; SHOW PROCEDURE STATUS WHERE Db = ''floreselnath'' AND Name LIKE ''sp_admin%'';\")",
+      "Bash(\"C:\\xampp\\mysql\\bin\\mysql.exe\" -u root -e \"USE floreselnath; CALL sp_admin_dashboard_estadisticas();\")",
+      "Bash(\"C:\\xampp\\php\\php.exe\" -l \"C:\\xampp\\htdocs\\FloresElnath\\api\\admin_dashboard.php\")",
+      "Bash(\"C:\\xampp\\php\\php.exe\" -l \"C:\\xampp\\htdocs\\FloresElnath\\config\\stored_procedures.php\")",
+      "Bash(\"C:\\xampp\\php\\php.exe\" -l \"C:\\xampp\\htdocs\\FloresElnath\\api\\admin_pedidos.php\")",
+      "Bash(\"C:\\xampp\\mysql\\bin\\mysql.exe\" -h s470.v2nets.com -u skycloud_admin -padmin.2025 -e \"USE skycloud_floreselnath; SELECT COUNT(*) as total FROM carrusel WHERE seccion = ''detalle_flores'';\")",
+      "Bash(\"C:\\xampp\\mysql\\bin\\mysql.exe\" -h s470.v2nets.com -u skycloud_admin -padmin.2025 -e \"USE skycloud_floreselnath; SELECT id, titulo, imagen, activo FROM carrusel WHERE seccion = ''detalle_flores'';\")",
+      "Bash(\"C:\\xampp\\mysql\\bin\\mysql.exe\" -h s470.v2nets.com -u skycloud_admin -padmin.2025 -e \"USE skycloud_floreselnath; UPDATE carrusel_secciones_config SET habilitado = 0 WHERE seccion LIKE ''detalle_%'';\")",
+      "Bash(\"C:\\xampp\\mysql\\bin\\mysql.exe\" -h s470.v2nets.com -u skycloud_admin -padmin.2025 -e \"USE skycloud_floreselnath; SELECT seccion, nombre_display, habilitado FROM carrusel_secciones_config ORDER BY seccion;\")",
+      "Bash(\"C:\\xampp\\mysql\\bin\\mysql.exe\" -h s470.v2nets.com -u skycloud_admin -padmin.2025 -e \"USE skycloud_floreselnath; UPDATE carrusel_secciones_config SET habilitado = 1 WHERE seccion = ''index'';\")",
+      "Bash(\"C:\\xampp\\mysql\\bin\\mysql.exe\" -h s470.v2nets.com -u skycloud_admin -padmin.2025 -e \"USE skycloud_floreselnath; SELECT id, titulo, imagen, activo, orden FROM carrusel WHERE seccion = ''index'' ORDER BY orden, id;\")",
+      "Bash(\"C:\\xampp\\mysql\\bin\\mysql.exe\" -h s470.v2nets.com -u skycloud_admin -padmin.2025 -e \"USE skycloud_floreselnath; DELETE FROM carrusel WHERE seccion = ''index'' AND id NOT IN (1, 2, 3);\")",
+      "Bash(\"C:\\xampp\\mysql\\bin\\mysql.exe\" -h s470.v2nets.com -u skycloud_admin -padmin.2025 -e \"USE skycloud_floreselnath; UPDATE carrusel SET activo = 1 WHERE seccion = ''index'' AND id IN (1, 2, 3);\")",
+      "Bash(\"C:\\xampp\\mysql\\bin\\mysql.exe\" -h s470.v2nets.com -u skycloud_admin -padmin.2025 -e \"USE skycloud_floreselnath; DELETE FROM carrusel WHERE seccion = ''index'';\")",
+      "Bash(\"C:\\xampp\\mysql\\bin\\mysql.exe\" -h s470.v2nets.com -u skycloud_admin -padmin.2025 -e \"USE skycloud_floreselnath; INSERT INTO carrusel (seccion, titulo, descripcion, imagen, enlace, orden, activo) VALUES (''index'', ''FLORES DE BACH'', ''Esencias florales que tratan todo tipo de estados emocionales'', ''img/carrusel/flores de bach.png'', ''detalle_flores.php'', 1, 1), (''index'', ''GEOMETRÍA SAGRADA'', ''Patrones de armonía y equilibrio universal'', ''img/carrusel/geometria sagrada.png'', ''detalle_geometria.php'', 2, 1), (''index'', ''REIKI'', ''Terapia energética japonesa para el bienestar integral'', ''img/carrusel/reiki.png'', ''detalle_reiki.php'', 3, 1), (''index'', ''CRUZ DE ANKH'', ''Símbolo ancestral de vida y energía'', ''img/carrusel/cruz de ankh.png'', ''detalle_cruzankh.php'', 4, 1), (''index'', ''BIOMAGNETISMO'', ''Equilibrio del pH mediante pares biomagnéticos'', ''img/carrusel/biomagnetismo.png'', ''detalle_bio.php'', 5, 1), (''index'', ''TAMEANA'', ''Geometría sagrada aplicada a la sanación'', ''img/carrusel/tameana.png'', ''detalle_tameana.php'', 6, 1);\")",
+      "Bash(\"C:\\xampp\\mysql\\bin\\mysql.exe\" -h s470.v2nets.com -u skycloud_admin -padmin.2025 -e \"USE skycloud_floreselnath; SELECT id, titulo, imagen, orden, activo FROM carrusel WHERE seccion = ''index'' ORDER BY orden;\")",
+      "Bash(\"C:\\xampp\\mysql\\bin\\mysql.exe\" -h s470.v2nets.com -u skycloud_admin -padmin.2025 -e \"USE skycloud_floreselnath; ALTER TABLE carrusel AUTO_INCREMENT = 1;\")",
+      "Bash(\"C:\\xampp\\mysql\\bin\\mysql.exe\" -h s470.v2nets.com -u skycloud_admin -padmin.2025 -e \"USE skycloud_floreselnath; SHOW TABLE STATUS LIKE ''''carrusel'''';\")"
     ]
   }
 }

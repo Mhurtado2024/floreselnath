@@ -49,73 +49,11 @@ registrarVisita('index');
     <i class="bi bi-geo-alt-fill"></i> Quilpué, Región de Valparaíso
   </p>
 
-
-
-  <div id="terapiasCarousel" class="carousel slide mt-5" data-bs-interval="4000" data-bs-ride="carousel">
-    <div class="carousel-inner">
-      <!-- Slide 1 -->
-      <div class="carousel-item active">
-        <div class="row justify-content-center">
-          <?php
-          $terapias1 = [
-            ['url' => 'detalle_flores.php', 'img' => 'flores de bach.png', 'alt' => 'Flores de Bach', 'titulo' => 'FLORES DE BACH'],
-            ['url' => 'detalle_geometria.php', 'img' => 'geometria sagrada.png', 'alt' => 'Geometría Sagrada', 'titulo' => 'GEOMETRÍA SAGRADA'],
-            ['url' => 'detalle_reiki.php', 'img' => 'reiki.png', 'alt' => 'Reiki', 'titulo' => 'REIKI']
-          ];
-
-          foreach ($terapias1 as $terapia) {
-            echo '<div class="col-lg-4 col-md-6">
-                    <div class="terapia-card">
-                      <a href="' . $terapia['url'] . '" class="text-decoration-none">
-                        <div class="imagen-marco">
-                          <img src="img/carrusel/' . $terapia['img'] . '" alt="' . $terapia['alt'] . '" />
-                        </div>
-                        <h5>' . $terapia['titulo'] . '</h5>
-                      </a>
-                    </div>
-                  </div>';
-          }
-          ?>
-        </div>
-      </div>
-
-      <!-- Slide 2 -->
-      <div class="carousel-item">
-        <div class="row justify-content-center">
-          <?php
-          $terapias2 = [
-            ['url' => 'detalle_cruzankh.php', 'img' => 'cruz de ankh.png', 'alt' => 'Cruz de Ankh', 'titulo' => 'CRUZ DE ANKH'],
-            ['url' => 'detalle_bio.php', 'img' => 'biomagnetismo.png', 'alt' => 'Biomagnetismo', 'titulo' => 'BIOMAGNETISMO'],
-            ['url' => 'detalle_tameana.php', 'img' => 'tameana.png', 'alt' => 'Tameana', 'titulo' => 'TAMEANA']
-          ];
-
-          foreach ($terapias2 as $terapia) {
-            echo '<div class="col-lg-4 col-md-6">
-                    <div class="terapia-card">
-                      <a href="' . $terapia['url'] . '" class="text-decoration-none">
-                        <div class="imagen-marco">
-                          <img src="img/carrusel/' . $terapia['img'] . '" alt="' . $terapia['alt'] . '" />
-                        </div>
-                        <h5>' . $terapia['titulo'] . '</h5>
-                      </a>
-                    </div>
-                  </div>';
-          }
-          ?>
-        </div>
-      </div>
-    </div>
-
-    <button class="carousel-control-prev" type="button" data-bs-target="#terapiasCarousel" data-bs-slide="prev">
-      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-      <span class="visually-hidden">Anterior</span>
-    </button>
-
-    <button class="carousel-control-next" type="button" data-bs-target="#terapiasCarousel" data-bs-slide="next">
-      <span class="carousel-control-next-icon" aria-hidden="true"></span>
-      <span class="visually-hidden">Siguiente</span>
-    </button>
-  </div>
+  <?php
+  // Mostrar carrusel de terapias desde base de datos
+  require_once 'includes/carrusel_terapias.php';
+  mostrarCarruselTerapias();
+  ?>
 
     <!-- Sección Videos Informativos -->
   <section id="videos-informativos" class="mb-5">

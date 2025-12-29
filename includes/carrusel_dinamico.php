@@ -10,16 +10,22 @@ function mostrarCarruselDinamico($seccion) {
         $pdo = getDBConnection();
 
         // Verificar si la sección está habilitada globalmente
-        $stmtConfig = $pdo->prepare("
-            SELECT habilitado FROM carrusel_secciones_config
-            WHERE seccion = ?
-        ");
-        $stmtConfig->execute([$seccion]);
-        $config = $stmtConfig->fetch(PDO::FETCH_ASSOC);
+        try {
+            $stmtConfig = $pdo->prepare("
+                SELECT habilitado FROM carrusel_secciones_config
+                WHERE seccion = ?
+            ");
+            $stmtConfig->execute([$seccion]);
+            $config = $stmtConfig->fetch(PDO::FETCH_ASSOC);
 
-        // Si la sección está deshabilitada, no mostrar nada
-        if (!$config || $config['habilitado'] != 1) {
-            return;
+            // Si la sección está deshabilitada, no mostrar nada
+            if (!$config || $config['habilitado'] != 1) {
+                return;
+            }
+        } catch (PDOException $e) {
+            // Si la tabla no existe, asumir que está habilitado por defecto
+            // Esto permite que el carrusel funcione aunque no se haya ejecutado el script de actualización
+            error_log("Tabla carrusel_secciones_config no encontrada o error: " . $e->getMessage());
         }
 
         // Obtener slides activos de la sección

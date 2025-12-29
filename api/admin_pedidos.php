@@ -22,14 +22,17 @@ try {
 
     // Obtener pedidos usando procedimiento almacenado
     $pedidos = $sp->adminObtenerPedidos($estado, $busqueda);
+    if (!is_array($pedidos)) {
+        $pedidos = [];
+    }
 
     // Obtener estadísticas usando procedimiento almacenado
     $statsData = $sp->adminDashboardEstadisticas();
 
     $stats = [
-        'pendientes' => $statsData['pendientes'] ?? 0,
-        'confirmados' => $statsData['confirmados'] ?? 0,
-        'total' => $statsData['total_pedidos'] ?? 0
+        'pendientes' => isset($statsData['pendientes']) ? (int)$statsData['pendientes'] : 0,
+        'confirmados' => isset($statsData['confirmados']) ? (int)$statsData['confirmados'] : 0,
+        'total' => isset($statsData['total_pedidos']) ? (int)$statsData['total_pedidos'] : 0
     ];
 
     echo json_encode([
