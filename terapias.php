@@ -1,5 +1,12 @@
 <?php
+// Iniciar sesión al principio del archivo para evitar warnings
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
 require_once 'config/database.php';
+require_once 'registrar_visita.php';
+registrarVisita('terapias.php');
 
 try {
     $pdo = getDBConnection();
@@ -14,8 +21,8 @@ try {
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Servicios - Flores Elnath</title>
-    <meta name="description" content="Servicios de terapias complementarias: Cruz de Ankh, Biomagnetismo, Reiki y Tameana. Sesiones presenciales y a distancia.">
+    <title>Terapias - Terapias Elnath</title>
+    <meta name="description" content="Terapias complementarias: Cruz de Ankh, Biomagnetismo, Reiki y Tameana. Sesiones presenciales y a distancia.">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
@@ -132,7 +139,7 @@ try {
 
 <main class="container mt-5">
     <div class="text-center">
-        <h1 class="page-title">SERVICIOS DE TERAPIAS</h1>
+        <h1 class="page-title">TERAPIAS</h1>
         <p class="page-subtitle">Sesiones de 1 hora - Modalidad presencial o a distancia</p>
     </div>
 
@@ -164,8 +171,8 @@ try {
                     </div>
 
                     <div class="text-center">
-                        <a href="detalle_servicio.php?id=<?= $terapia['id'] ?>" class="btn btn-reservar">
-                            <i class="bi bi-calendar-check"></i> Reservar Sesión
+                        <a href="detalle_terapia.php?id=<?= $terapia['id'] ?>" class="btn btn-reservar">
+                            <i class="bi bi-credit-card"></i> Pagar y Reservar
                         </a>
                     </div>
                 </div>

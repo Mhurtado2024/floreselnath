@@ -9,12 +9,18 @@ if (!isset($_SESSION['carrito'])) {
 }
 
 // Obtener la acción
-$accion = $_GET['accion'] ?? ($_POST['accion'] ?? null);
+$accion = $_GET['accion'] ?? null;
+$input = []; // Inicializar el array de input
 
-// Si es POST, leer el JSON del body
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$accion) {
-    $input = json_decode(file_get_contents('php://input'), true);
-    $accion = $input['accion'] ?? null;
+// Si es POST, leer el JSON del body primero
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $rawInput = file_get_contents('php://input');
+    $input = json_decode($rawInput, true) ?? [];
+
+    // Limpiar la acción de espacios en blanco
+    if (isset($input['accion'])) {
+        $accion = trim($input['accion']);
+    }
 }
 
 try {
@@ -22,52 +28,93 @@ try {
 
     switch ($accion) {
         case 'agregar':
-            // Agregar producto al carrito
-            $input = json_decode(file_get_contents('php://input'), true);
-            $productoId = $input['producto_id'] ?? null;
-            $opcion = $input['opcion'] ?? null;
+            // Agregar producto o taller al carrito
+            // El $input ya fue decodificado al inicio del archivo
+            $tipo = $input['tipo'] ?? 'producto'; // 'producto' o 'taller'
 
-            if (!$productoId || !$opcion) {
-                throw new Exception('Datos incompletos');
-            }
+            if ($tipo === 'taller') {
+                // Agregar taller al carrito
+                $tallerId = $input['id'] ?? null;
+                $nombre = $input['nombre'] ?? null;
+                $modalidad = $input['modalidad'] ?? null;
+                $precio = $input['precio'] ?? null;
+                $cantidad = $input['cantidad'] ?? 1;
 
-            // Obtener información del producto
-            $stmt = $pdo->prepare("SELECT * FROM productos WHERE id = ? AND activo = 1");
-            $stmt->execute([$productoId]);
-            $producto = $stmt->fetch();
+                if (!$tallerId || !$nombre || !$modalidad || !$precio) {
+                    throw new Exception('Datos incompletos del taller');
+                }
 
-            if (!$producto) {
-                throw new Exception('Producto no encontrado');
-            }
+                // Crear clave única para el carrito (taller + modalidad)
+                $claveCarrito = 'taller_' . $tallerId . '_' . $modalidad;
 
-            // Determinar precio y cantidad según la opción
-            $cantidad = $producto["cantidad_$opcion"];
-            $precio = $producto["precio_$opcion"];
+                // Si ya existe en el carrito, incrementar cantidad
+                if (isset($_SESSION['carrito'][$claveCarrito])) {
+                    $_SESSION['carrito'][$claveCarrito]['cantidad'] += $cantidad;
+                } else {
+                    // Agregar nuevo taller al carrito
+                    $_SESSION['carrito'][$claveCarrito] = [
+                        'tipo' => 'taller',
+                        'taller_id' => $tallerId,
+                        'nombre' => $nombre,
+                        'modalidad' => $modalidad,
+                        'precio' => $precio,
+                        'cantidad' => $cantidad
+                    ];
+                }
 
-            // Crear clave única para el carrito (producto + opción)
-            $claveCarrito = $productoId . '_' . $opcion;
-
-            // Si ya existe en el carrito, incrementar cantidad
-            if (isset($_SESSION['carrito'][$claveCarrito])) {
-                $_SESSION['carrito'][$claveCarrito]['cantidad_items']++;
+                echo json_encode([
+                    'success' => true,
+                    'message' => 'Taller agregado al carrito',
+                    'carrito' => $_SESSION['carrito']
+                ]);
             } else {
-                // Agregar nuevo item al carrito
-                $_SESSION['carrito'][$claveCarrito] = [
-                    'producto_id' => $productoId,
-                    'nombre' => $producto['nombre'],
-                    'imagen' => $producto['imagen'],
-                    'opcion' => $opcion,
-                    'cantidad_unidades' => $cantidad, // Cuántas unidades vienen en este pack
-                    'precio_unitario' => $precio,
-                    'cantidad_items' => 1 // Cuántos packs de este tipo
-                ];
-            }
+                // Agregar producto al carrito (código existente)
+                $productoId = $input['producto_id'] ?? null;
+                $opcion = $input['opcion'] ?? null;
 
-            echo json_encode([
-                'success' => true,
-                'message' => 'Producto agregado al carrito',
-                'carrito' => $_SESSION['carrito']
-            ]);
+                if (!$productoId || !$opcion) {
+                    throw new Exception('Datos incompletos');
+                }
+
+                // Obtener información del producto
+                $stmt = $pdo->prepare("SELECT * FROM productos WHERE id = ? AND activo = 1");
+                $stmt->execute([$productoId]);
+                $producto = $stmt->fetch();
+
+                if (!$producto) {
+                    throw new Exception('Producto no encontrado');
+                }
+
+                // Determinar precio y cantidad según la opción
+                $cantidad = $producto["cantidad_$opcion"];
+                $precio = $producto["precio_$opcion"];
+
+                // Crear clave única para el carrito (producto + opción)
+                $claveCarrito = $productoId . '_' . $opcion;
+
+                // Si ya existe en el carrito, incrementar cantidad
+                if (isset($_SESSION['carrito'][$claveCarrito])) {
+                    $_SESSION['carrito'][$claveCarrito]['cantidad_items']++;
+                } else {
+                    // Agregar nuevo item al carrito
+                    $_SESSION['carrito'][$claveCarrito] = [
+                        'tipo' => 'producto',
+                        'producto_id' => $productoId,
+                        'nombre' => $producto['nombre'],
+                        'imagen' => $producto['imagen'],
+                        'opcion' => $opcion,
+                        'cantidad_unidades' => $cantidad, // Cuántas unidades vienen en este pack
+                        'precio_unitario' => $precio,
+                        'cantidad_items' => 1 // Cuántos packs de este tipo
+                    ];
+                }
+
+                echo json_encode([
+                    'success' => true,
+                    'message' => 'Producto agregado al carrito',
+                    'carrito' => $_SESSION['carrito']
+                ]);
+            }
             break;
 
         case 'obtener':
@@ -82,7 +129,11 @@ try {
             // Contar items en el carrito
             $totalItems = 0;
             foreach ($_SESSION['carrito'] as $item) {
-                $totalItems += $item['cantidad_items'];
+                if (isset($item['tipo']) && $item['tipo'] === 'taller') {
+                    $totalItems += $item['cantidad'] ?? 0;
+                } else {
+                    $totalItems += $item['cantidad_items'] ?? 0;
+                }
             }
 
             echo json_encode([
@@ -93,9 +144,10 @@ try {
 
         case 'actualizar':
             // Actualizar cantidad de un item
-            $input = json_decode(file_get_contents('php://input'), true);
+            // El $input ya fue decodificado al inicio del archivo
             $clave = $input['clave'] ?? null;
             $cantidad = $input['cantidad'] ?? null;
+            $tipo = $input['tipo'] ?? 'producto';
 
             if (!$clave || $cantidad === null) {
                 throw new Exception('Datos incompletos');
@@ -104,7 +156,12 @@ try {
             if ($cantidad <= 0) {
                 unset($_SESSION['carrito'][$clave]);
             } else {
-                $_SESSION['carrito'][$clave]['cantidad_items'] = $cantidad;
+                // Actualizar según el tipo
+                if ($tipo === 'taller') {
+                    $_SESSION['carrito'][$clave]['cantidad'] = $cantidad;
+                } else {
+                    $_SESSION['carrito'][$clave]['cantidad_items'] = $cantidad;
+                }
             }
 
             echo json_encode([
@@ -115,7 +172,7 @@ try {
 
         case 'eliminar':
             // Eliminar item del carrito
-            $input = json_decode(file_get_contents('php://input'), true);
+            // El $input ya fue decodificado al inicio del archivo
             $clave = $input['clave'] ?? null;
 
             if (!$clave) {
@@ -146,8 +203,13 @@ try {
             $totalItems = 0;
 
             foreach ($_SESSION['carrito'] as $item) {
-                $subtotal += $item['precio_unitario'] * $item['cantidad_items'];
-                $totalItems += $item['cantidad_items'];
+                if (isset($item['tipo']) && $item['tipo'] === 'taller') {
+                    $subtotal += $item['precio'] * $item['cantidad'];
+                    $totalItems += $item['cantidad'];
+                } else {
+                    $subtotal += $item['precio_unitario'] * $item['cantidad_items'];
+                    $totalItems += $item['cantidad_items'];
+                }
             }
 
             echo json_encode([

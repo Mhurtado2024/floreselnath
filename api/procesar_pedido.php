@@ -1,7 +1,7 @@
 <?php
 require_once '../config/session.php';
 header('Content-Type: application/json');
-require_once '../config/database.php';
+require_once '../config/stored_procedures.php';
 require_once '../config/email.php';
 
 try {
@@ -20,13 +20,12 @@ try {
 
     // Validar dirección si es envío a domicilio
     if ($input['tipo_entrega'] === 'domicilio') {
-        if (empty($input['direccion']) || empty($input['ciudad'])) {
-            throw new Exception('Faltan datos de envío');
+        if (empty($input['region_id']) || empty($input['comuna_id']) || empty($input['direccion'])) {
+            throw new Exception('Faltan datos de envío (región, comuna o dirección)');
         }
     }
 
-    $pdo = getDBConnection();
-    $pdo->beginTransaction();
+    $sp = new StoredProcedures();
 
     // Generar número de pedido único
     $numeroPedido = 'ORD-' . date('Ymd') . '-' . strtoupper(substr(uniqid(), -6));
@@ -43,55 +42,37 @@ try {
     // Determinar método de pago
     $metodoPago = $input['metodo_pago'] ?? 'mercadopago';
 
-    // Insertar pedido
-    $stmt = $pdo->prepare("
-        INSERT INTO pedidos (
-            numero_pedido, nombre_cliente, email_cliente, telefono_cliente,
-            tipo_entrega, direccion_entrega, ciudad, codigo_postal,
-            costo_envio, subtotal, total, estado, estado_pago, notas, metodo_pago
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pendiente', 'pendiente', ?, ?)
-    ");
-
-    $stmt->execute([
-        $numeroPedido,
-        $input['nombre'],
-        $input['email'],
-        $input['telefono'],
-        $input['tipo_entrega'],
-        $input['direccion'] ?? '',
-        $input['ciudad'] ?? '',
-        $input['codigo_postal'] ?? '',
-        $costoEnvio,
-        $subtotal,
-        $total,
-        $input['notas'] ?? '',
-        $metodoPago
+    // Crear pedido usando procedimiento almacenado
+    $pedidoId = $sp->crearPedido([
+        'numero_pedido' => $numeroPedido,
+        'nombre_cliente' => $input['nombre'],
+        'email_cliente' => $input['email'],
+        'telefono_cliente' => $input['telefono'],
+        'tipo_entrega' => $input['tipo_entrega'],
+        'region_id' => $input['region_id'] ?? null,
+        'comuna_id' => $input['comuna_id'] ?? null,
+        'direccion_entrega' => $input['direccion'] ?? '',
+        'ciudad' => $input['ciudad'] ?? '',
+        'codigo_postal' => $input['codigo_postal'] ?? '',
+        'costo_envio' => $costoEnvio,
+        'subtotal' => $subtotal,
+        'total' => $total,
+        'notas' => $input['notas'] ?? '',
+        'metodo_pago' => $metodoPago
     ]);
 
-    $pedidoId = $pdo->lastInsertId();
-
-    // Insertar detalle del pedido
-    $stmtDetalle = $pdo->prepare("
-        INSERT INTO detalle_pedidos (
-            pedido_id, producto_id, nombre_producto, cantidad, precio_unitario, subtotal
-        ) VALUES (?, ?, ?, ?, ?, ?)
-    ");
-
+    // Agregar items del pedido usando procedimiento almacenado
     foreach ($_SESSION['carrito'] as $item) {
-        $cantidadTotal = $item['cantidad_unidades'] * $item['cantidad_items'];
         $subtotalItem = $item['precio_unitario'] * $item['cantidad_items'];
 
-        $stmtDetalle->execute([
-            $pedidoId,
-            $item['producto_id'],
-            $item['nombre'] . ' (' . $item['cantidad_unidades'] . ' unidades)',
-            $item['cantidad_items'],
-            $item['precio_unitario'],
-            $subtotalItem
+        $sp->agregarItemPedido($pedidoId, [
+            'producto_id' => $item['producto_id'],
+            'nombre_producto' => $item['nombre'] . ' (' . $item['cantidad_unidades'] . ' unidades)',
+            'cantidad' => $item['cantidad_items'],
+            'precio_unitario' => $item['precio_unitario'],
+            'subtotal' => $subtotalItem
         ]);
     }
-
-    $pdo->commit();
 
     // IMPORTANTE: Solo enviar email si es transferencia bancaria
     // Si es Mercado Pago, el email se enviará cuando el pago sea confirmado (vía webhook)
@@ -188,7 +169,7 @@ try {
  * Envía correo de confirmación al cliente
  */
 function enviarEmailPedidoCliente($email, $nombreCliente, $numeroPedido, $items, $subtotal, $costoEnvio, $total, $tipoEntrega, $metodoPago) {
-    $asunto = "Pedido Confirmado - $numeroPedido - Flores Elnath";
+    $asunto = "Pedido Confirmado - $numeroPedido - Terapias Elnath";
     $mensaje = generarEmailPedido($nombreCliente, $numeroPedido, $items, $subtotal, $costoEnvio, $total, $tipoEntrega, $metodoPago);
 
     $resultado = enviarCorreo($email, $asunto, $mensaje, true);
@@ -208,7 +189,7 @@ function enviarEmailPedidoCliente($email, $nombreCliente, $numeroPedido, $items,
 function enviarEmailPedidoAdmin($numeroPedido, $nombreCliente, $total, $metodoPago) {
     $metodoPagoTexto = $metodoPago === 'transferencia' ? 'Transferencia Bancaria' : 'Mercado Pago (Tarjeta)';
 
-    $asunto = "Nuevo Pedido - $numeroPedido - Flores Elnath";
+    $asunto = "Nuevo Pedido - $numeroPedido - Terapias Elnath";
     $mensaje = "
     <html>
     <body style='font-family: Arial, sans-serif;'>
@@ -224,7 +205,8 @@ function enviarEmailPedidoAdmin($numeroPedido, $nombreCliente, $total, $metodoPa
     </html>
     ";
 
-    $resultado = enviarCorreo(EMAIL_ADMIN, $asunto, $mensaje, true);
+    // Enviar a ambos correos de administración
+    $resultado = enviarCorreo([EMAIL_ADMIN, EMAIL_ADMIN_ADICIONAL], $asunto, $mensaje, true);
 
     if ($resultado) {
         error_log("Email de notificación enviado a admin - Pedido: $numeroPedido");

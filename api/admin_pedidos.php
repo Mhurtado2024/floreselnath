@@ -1,7 +1,10 @@
 <?php
+ob_start(); // Capturar cualquier output accidental
 require_once '../config/session.php';
+require_once '../config/stored_procedures.php';
+ob_end_clean(); // Limpiar el buffer
+
 header('Content-Type: application/json');
-require_once '../config/database.php';
 
 // Verificar autenticación
 if (!isset($_SESSION['admin_logged_in'])) {
@@ -11,58 +14,26 @@ if (!isset($_SESSION['admin_logged_in'])) {
 }
 
 try {
-    $pdo = getDBConnection();
+    $sp = new StoredProcedures();
 
     // Obtener filtros
     $estado = $_GET['estado'] ?? '';
     $busqueda = $_GET['busqueda'] ?? '';
 
-    // Construir query
-    $query = "SELECT * FROM pedidos WHERE 1=1";
-    $params = [];
-
-    if ($estado) {
-        $query .= " AND estado = ?";
-        $params[] = $estado;
+    // Obtener pedidos usando procedimiento almacenado
+    $pedidos = $sp->adminObtenerPedidos($estado, $busqueda);
+    if (!is_array($pedidos)) {
+        $pedidos = [];
     }
 
-    if ($busqueda) {
-        $query .= " AND (numero_pedido LIKE ? OR nombre_cliente LIKE ? OR email_cliente LIKE ?)";
-        $busquedaParam = "%$busqueda%";
-        $params[] = $busquedaParam;
-        $params[] = $busquedaParam;
-        $params[] = $busquedaParam;
-    }
+    // Obtener estadísticas usando procedimiento almacenado
+    $statsData = $sp->adminDashboardEstadisticas();
 
-    $query .= " ORDER BY fecha_pedido DESC LIMIT 100";
-
-    $stmt = $pdo->prepare($query);
-    $stmt->execute($params);
-    $pedidos = $stmt->fetchAll();
-
-    // Obtener estadísticas
     $stats = [
-        'pendientes' => 0,
-        'confirmados' => 0,
-        'total' => 0
+        'pendientes' => isset($statsData['pendientes']) ? (int)$statsData['pendientes'] : 0,
+        'confirmados' => isset($statsData['confirmados']) ? (int)$statsData['confirmados'] : 0,
+        'total' => isset($statsData['total_pedidos']) ? (int)$statsData['total_pedidos'] : 0
     ];
-
-    $stmtStats = $pdo->query("
-        SELECT
-            COUNT(*) as total,
-            SUM(CASE WHEN estado = 'pendiente' THEN 1 ELSE 0 END) as pendientes,
-            SUM(CASE WHEN estado = 'confirmado' THEN 1 ELSE 0 END) as confirmados
-        FROM pedidos
-    ");
-    $statsData = $stmtStats->fetch();
-
-    if ($statsData) {
-        $stats = [
-            'pendientes' => $statsData['pendientes'],
-            'confirmados' => $statsData['confirmados'],
-            'total' => $statsData['total']
-        ];
-    }
 
     echo json_encode([
         'success' => true,

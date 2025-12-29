@@ -260,7 +260,7 @@ class MercadoPagoIntegration {
             }
 
             // Enviar email al cliente
-            $asuntoCliente = "Pago Confirmado - {$pedido['numero_pedido']} - Flores Elnath";
+            $asuntoCliente = "Pago Confirmado - {$pedido['numero_pedido']} - Terapias Elnath";
             $mensajeCliente = generarEmailPedido(
                 $pedido['nombre_cliente'],
                 $pedido['numero_pedido'],
@@ -276,7 +276,7 @@ class MercadoPagoIntegration {
             error_log("Email de confirmación enviado a cliente: {$pedido['email_cliente']} - Pedido: $numeroPedido");
 
             // Enviar email al admin
-            $asuntoAdmin = "Pago Confirmado - {$pedido['numero_pedido']} - Flores Elnath";
+            $asuntoAdmin = "Pago Confirmado - {$pedido['numero_pedido']} - Terapias Elnath";
             $mensajeAdmin = "
             <html>
             <body style='font-family: Arial, sans-serif;'>
@@ -295,7 +295,8 @@ class MercadoPagoIntegration {
             </html>
             ";
 
-            enviarCorreo(EMAIL_ADMIN, $asuntoAdmin, $mensajeAdmin, true);
+            // Enviar a ambos correos de administración
+            enviarCorreo([EMAIL_ADMIN, EMAIL_ADMIN_ADICIONAL], $asuntoAdmin, $mensajeAdmin, true);
             error_log("Email de notificación enviado a admin - Pedido: $numeroPedido");
 
         } catch (Exception $e) {

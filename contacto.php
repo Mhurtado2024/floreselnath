@@ -1,9 +1,17 @@
+<?php
+// Iniciar sesión al principio del archivo para evitar warnings
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+require_once 'registrar_visita.php';
+registrarVisita('contacto.php');
+?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contacto - Flores Elnath</title>
+    <title>Contacto - Terapias Elnath</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
     <link href="css/styles.css" rel="stylesheet">
@@ -210,7 +218,7 @@
                                 <a href="tel:+56946894771">+56 9 4689 4771</a>
                             </div>
                         </div>
-
+                        <!--
                         <div class="contact-item">
                             <i class="bi bi-envelope-fill"></i>
                             <div>
@@ -218,13 +226,20 @@
                                 <a href="mailto:contacto@floreselnath.cl">contacto@floreselnath.cl</a>
                             </div>
                         </div>
-
+                        -->
                         <div class="contact-item">
                             <i class="bi bi-clock-fill"></i>
                             <div>
                                 <strong>Horario de Atención</strong><br>
                                 Lunes a Viernes: 9:00 - 19:00<br>
                                 Sábado: 10:00 - 14:00
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="bi bi-geo-alt-fill"></i>
+                            <div>
+                                <strong>Ubicación</strong><br>
+                                Quilpué, Región de Valparaíso
                             </div>
                         </div>
                     </div>
@@ -237,9 +252,11 @@
                         <a href="https://www.instagram.com/floreselnath?igsh=OTVlZjQ3dG1uMW1q" target="_blank" class="social-link" title="Instagram">
                             <i class="bi bi-instagram"></i>
                         </a>
+                        <!--
                         <a href="https://www.facebook.com/floreselnath" target="_blank" class="social-link" title="Facebook">
                             <i class="bi bi-facebook"></i>
                         </a>
+                        -->
                         <a href="https://wa.me/56946894771" target="_blank" class="social-link" title="WhatsApp">
                             <i class="bi bi-whatsapp"></i>
                         </a>

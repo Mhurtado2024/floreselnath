@@ -56,7 +56,7 @@ try {
  * Envía el mensaje de contacto al administrador
  */
 function enviarEmailContactoAdmin($nombre, $email, $telefono, $asunto, $mensaje) {
-    $asuntoEmail = "Nuevo Mensaje de Contacto - $asunto - Flores Elnath";
+    $asuntoEmail = "Nuevo Mensaje de Contacto - $asunto - Terapias Elnath";
 
     $mensajeHTML = "
     <html>
@@ -101,7 +101,8 @@ function enviarEmailContactoAdmin($nombre, $email, $telefono, $asunto, $mensaje)
     </html>
     ";
 
-    $resultado = enviarCorreo(EMAIL_ADMIN, $asuntoEmail, $mensajeHTML, true);
+    // Enviar a ambos correos de administración
+    $resultado = enviarCorreo([EMAIL_ADMIN, EMAIL_ADMIN_ADICIONAL], $asuntoEmail, $mensajeHTML, true);
 
     if ($resultado) {
         error_log("Email de contacto enviado a admin desde: $email");
@@ -116,7 +117,7 @@ function enviarEmailContactoAdmin($nombre, $email, $telefono, $asunto, $mensaje)
  * Envía email de confirmación al cliente
  */
 function enviarEmailContactoCliente($email, $nombre, $asunto) {
-    $asuntoEmail = "Hemos recibido tu mensaje - Flores Elnath";
+    $asuntoEmail = "Hemos recibido tu mensaje - Terapias Elnath";
 
     $mensaje = "
     <html>
@@ -150,7 +151,7 @@ function enviarEmailContactoCliente($email, $nombre, $asunto) {
 
                 <div class='footer'>
                     <p>Este es un correo automático, por favor no respondas a este mensaje.</p>
-                    <p>&copy; " . date('Y') . " Flores Elnath - Terapias Complementarias</p>
+                    <p>&copy; " . date('Y') . " Terapias Elnath - Terapias Complementarias</p>
                 </div>
             </div>
         </div>

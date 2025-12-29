@@ -1,19 +1,21 @@
 <?php
-// Configuración de conexión a la base de datos
-// IMPORTANTE: Ajusta estos valores según tu configuración de hosting
+/**
+ * Configuración de conexión a la base de datos
+ * Las credenciales se cargan desde variables de entorno (.env)
+ * por seguridad y para facilitar el despliegue en diferentes ambientes
+ */
 
-// Configuración para desarrollo local (XAMPP) - COMENTADA
-// define('DB_HOST', 'localhost');
-// define('DB_USER', 'root');
-// define('DB_PASS', '');
-// define('DB_NAME', 'floreselnath');
+// Cargar variables de entorno
+require_once __DIR__ . '/env.php';
+DotEnv::load(__DIR__ . '/..');
 
-// Configuración para producción - ACTIVA
-define('DB_HOST', 's470.v2nets.com');
-define('DB_USER', 'skycloud_admin');
-define('DB_PASS', 'admin.2025');
-define('DB_NAME', 'skycloud_floreselnath');
-define('DB_CHARSET', 'utf8mb4');
+// Definir constantes desde variables de entorno
+// Si no existen variables de entorno, usar valores por defecto (producción actual)
+define('DB_HOST', DotEnv::get('DB_HOST', 's470.v2nets.com'));
+define('DB_USER', DotEnv::get('DB_USER', 'skycloud_admin'));
+define('DB_PASS', DotEnv::get('DB_PASS', 'admin.2025'));
+define('DB_NAME', DotEnv::get('DB_NAME', 'skycloud_floreselnath'));
+define('DB_CHARSET', DotEnv::get('DB_CHARSET', 'utf8mb4'));
 
 // Crear conexión
 function getDBConnection() {

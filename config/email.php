@@ -19,6 +19,7 @@ define('EMAIL_FROM_NAME', 'Flores Elnath');
 
 // Email de notificaciones para el administrador
 define('EMAIL_ADMIN', 'ventas@floreselnath.cl');
+define('EMAIL_ADMIN_ADICIONAL', 'carlawestermayer87@hotmail.com');
 
 // Modo desarrollo (simula envío sin realmente enviar)
 define('EMAIL_DEV_MODE', false);  // Desactivado - los correos se enviarán realmente
@@ -126,8 +127,15 @@ function enviarCorreoSMTP($destinatario, $asunto, $mensaje, $esHTML = true) {
         // Remitente
         $mail->setFrom(EMAIL_FROM, EMAIL_FROM_NAME);
 
-        // Destinatario
-        $mail->addAddress($destinatario);
+        // Destinatario(s)
+        // Puede ser un string simple o un array de correos
+        if (is_array($destinatario)) {
+            foreach ($destinatario as $email) {
+                $mail->addAddress($email);
+            }
+        } else {
+            $mail->addAddress($destinatario);
+        }
 
         // Contenido
         $mail->isHTML($esHTML);
@@ -139,7 +147,11 @@ function enviarCorreoSMTP($destinatario, $asunto, $mensaje, $esHTML = true) {
         }
 
         $mail->send();
-        error_log("Correo SMTP enviado a: $destinatario");
+
+        // Log del destinatario (soporta array o string)
+        $destinatarioLog = is_array($destinatario) ? implode(', ', $destinatario) : $destinatario;
+        error_log("Correo SMTP enviado a: $destinatarioLog");
+
         return true;
 
     } catch (\Exception $e) {
@@ -265,7 +277,7 @@ function generarEmailPedido($nombreCliente, $numeroPedido, $items, $subtotal, $c
                 <p>Si tienes alguna pregunta, no dudes en contactarnos:</p>
                 <ul>
                     <li>📞 WhatsApp: +56946894771</li>
-                    <li>📧 Email: contacto@floreselnath.cl</li>
+                    <li>📧 Email: ventas@floreselnath.cl</li>
                     <li>📷 Instagram: @floreselnath</li>
                 </ul>
             </div>

@@ -1,32 +1,26 @@
+<!-- Footer Styles -->
+<link rel="stylesheet" href="css/global/footer.css">
 
 <br/>
 <br/>
-<footer class="footer mt-5 py-5 text-white" style="
-  background: linear-gradient(to top,
-              rgba(0, 0, 0, 0.85) 0%,
-              rgba(0, 0, 0, 0.75) 50%,
-              rgba(0, 0, 0, 0.65) 100%);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-top: 2px solid rgba(255, 255, 255, 0.2);
-  box-shadow: 0 -4px 20px rgba(0,0,0,0.5);">
+<footer class="footer mt-5 py-5 text-white">
 
   <div class="container">
     <div class="row g-4">
       <div class="col-lg-3 col-md-6">
         <h5 class="fw-bold mb-3 border-bottom border-white pb-2">Síguenos!!</h5>
         <div class="social-icons d-flex gap-3">
-          <a href="https://www.instagram.com/floreselnath?igsh=OTVlZjQ3dG1uMW1q" target="_blank" class="text-white" style="transition: transform 0.3s;">
+          <a href="https://www.instagram.com/floreselnath?igsh=OTVlZjQ3dG1uMW1q" target="_blank" class="text-white">
             <i class="bi bi-instagram fs-2"></i>
           </a>
-          <a href="https://wa.me/56946894771?text=Hola%20quiero%20más%20información" target="_blank" class="text-white" style="transition: transform 0.3s;">
+          <a href="https://wa.me/56946894771?text=Hola%20quiero%20más%20información" target="_blank" class="text-white">
             <i class="bi bi-whatsapp fs-2"></i>
           </a>
         </div>
       </div>
 
       <div class="col-lg-3 col-md-6">
-        <h5 class="fw-bold mb-3 border-bottom border-white pb-2">Servicios</h5>
+        <h5 class="fw-bold mb-3 border-bottom border-white pb-2">Terapias</h5>
         <ul class="list-unstyled">
           <li class="mb-2">✅ FLORES DE BACH</li>
           <li class="mb-2">✅ GEOMETRÍA SAGRADA</li>
@@ -40,8 +34,9 @@
       <div class="col-lg-3 col-md-6">
         <h5 class="fw-bold mb-3 border-bottom border-white pb-2">Contacto</h5>
         <ul class="list-unstyled">
-          <li class="mb-2"><i class="bi bi-phone me-2"></i>+56946894771</li>
-          <li class="mb-2"><i class="bi bi-envelope me-2"></i>contacto@floreselnath.cl</li>
+          <li class="mb-2"><i class="bi bi-phone me-2"></i><a href="https://wa.me/56946894771" target="_blank" class="text-white text-decoration-none">+56946894771</a></li>
+          <li class="mb-2"><i class="bi bi-envelope me-2"></i><a href="contacto.php" class="text-white text-decoration-none">Envíanos un mensaje</a></li>
+          <li class="mb-2"><i class="bi bi-geo-alt-fill me-2"></i>Quilpué, Región de Valparaíso</li>
         </ul>
       </div>
 
@@ -51,6 +46,7 @@
           <li class="mb-2">• Política de privacidad</li>
           <li class="mb-2">• Términos y condiciones</li>
           <li class="mb-2">• Aviso legal</li>
+          <li class="mb-2">• <a href="admin/" class="text-white text-decoration-none">Administrar</a></li>
         </ul>
       </div>
     </div>
@@ -60,19 +56,7 @@
   </div>
 </footer>
 
-<a href="#" class="back-to-top d-flex justify-content-center align-items-center" style="
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  width: 50px;
-  height: 50px;
-  background-color: rgba(255, 255, 255, 0.2);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border-radius: 50%;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-  transition: all 0.3s ease;
-  z-index: 1000;">
+<a href="#" class="back-to-top d-flex justify-content-center align-items-center">
   <i class="bi bi-arrow-up-short fs-3 text-white"></i>
 </a>
 

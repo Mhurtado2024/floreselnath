@@ -2,33 +2,17 @@
 header('Content-Type: application/json');
 header('Access-Control-Allow-Origin: *');
 header('Access-Control-Allow-Methods: GET');
-require_once '../config/database.php';
+require_once '../config/stored_procedures.php';
 
 try {
-    $pdo = getDBConnection();
-
-    // Obtener todos los productos activos
-    $stmt = $pdo->query("
-        SELECT id, nombre, descripcion, imagen, categoria,
-               precio_1, precio_2, precio_3,
-               cantidad_1, cantidad_2, cantidad_3,
-               stock
-        FROM productos
-        WHERE activo = 1
-        ORDER BY id ASC
-    ");
-
-    $productos = $stmt->fetchAll();
+    $sp = new StoredProcedures();
+    $productos = $sp->obtenerProductos();
 
     // Log para debugging
     error_log("Productos encontrados: " . count($productos));
 
     // Si no hay productos, devolver array vacío pero con éxito
-    if (empty($productos)) {
-        echo json_encode([]);
-    } else {
-        echo json_encode($productos);
-    }
+    echo json_encode(empty($productos) ? [] : $productos);
 
 } catch (PDOException $e) {
     error_log("Error de base de datos al obtener productos: " . $e->getMessage());

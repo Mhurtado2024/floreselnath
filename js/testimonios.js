@@ -1,6 +1,6 @@
 /**
  * JavaScript para manejar testimonios
- * Flores Elnath
+ * Terapias Elnath
  */
 
 document.addEventListener('DOMContentLoaded', function() {

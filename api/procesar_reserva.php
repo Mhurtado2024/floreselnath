@@ -23,13 +23,14 @@ try {
     $numeroReserva = 'RES-' . date('Ymd') . '-' . strtoupper(substr(uniqid(), -6));
 
     $total = floatval($input['terapia_precio']);
+    $metodoPago = $input['metodo_pago'] ?? 'mercadopago';
 
     // Insertar reserva en la tabla de pedidos (reutilizamos la tabla)
     $stmt = $pdo->prepare("
         INSERT INTO pedidos (
             numero_pedido, nombre_cliente, email_cliente, telefono_cliente,
-            tipo_entrega, subtotal, total, estado, estado_pago, notas
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, 'pendiente', 'pendiente', ?)
+            tipo_entrega, subtotal, total, estado, estado_pago, notas, metodo_pago
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, 'pendiente', 'pendiente', ?, ?)
     ");
 
     $notasCompletas = "RESERVA DE TERAPIA\n";
@@ -48,7 +49,8 @@ try {
         'servicio_' . $input['modalidad'], // Tipo de entrega especial para servicios
         $total,
         $total,
-        $notasCompletas
+        $notasCompletas,
+        $metodoPago
     ]);
 
     $reservaId = $pdo->lastInsertId();
@@ -79,7 +81,8 @@ try {
         $input['terapia_nombre'],
         $input['modalidad'],
         $total,
-        $input['notas'] ?? ''
+        $input['notas'] ?? '',
+        $metodoPago
     );
 
     // Enviar notificación al administrador
@@ -116,8 +119,38 @@ try {
 /**
  * Envía correo de confirmación al cliente
  */
-function enviarEmailReservaCliente($email, $nombreCliente, $numeroReserva, $terapiaNombre, $modalidad, $precio, $notas) {
-    $asunto = "Reserva Confirmada - $numeroReserva - Flores Elnath";
+function enviarEmailReservaCliente($email, $nombreCliente, $numeroReserva, $terapiaNombre, $modalidad, $precio, $notas, $metodoPago = 'mercadopago') {
+    $asunto = "Reserva Confirmada - $numeroReserva - Terapias Elnath";
+
+    // Mensaje específico según método de pago
+    $mensajeMetodoPago = '';
+    if ($metodoPago === 'transferencia') {
+        $mensajeMetodoPago = "
+        <div style='background: #fff3cd; padding: 20px; border-radius: 8px; margin: 20px 0; border-left: 4px solid #ffc107;'>
+            <h3 style='margin-top: 0; color: #856404;'>📋 Instrucciones de Pago por Transferencia</h3>
+            <p><strong>Por favor, realiza la transferencia a la siguiente cuenta:</strong></p>
+            <div style='background: white; padding: 15px; border-radius: 5px; margin: 15px 0;'>
+                <p style='margin: 5px 0;'><strong>Titular:</strong> Carla Mabel Westermayer Rojas</p>
+                <p style='margin: 5px 0;'><strong>RUT:</strong> 16.710.890-3</p>
+                <p style='margin: 5px 0;'><strong>Banco:</strong> Banco Santander</p>
+                <p style='margin: 5px 0;'><strong>Tipo:</strong> Cuenta Corriente</p>
+                <p style='margin: 5px 0;'><strong>Número:</strong> 0-000-83-37231-1</p>
+                <p style='margin: 5px 0;'><strong>Monto:</strong> $" . number_format($precio, 0, ',', '.') . " CLP</p>
+            </div>
+            <p><strong>⚠️ Importante:</strong></p>
+            <ul style='margin: 10px 0; padding-left: 20px;'>
+                <li>Después de realizar la transferencia, envía el comprobante por WhatsApp al <strong>+56 9 4689 4771</strong></li>
+                <li>Indica tu nombre y número de reserva: <strong>$numeroReserva</strong></li>
+                <li>Tu reserva será confirmada una vez validado el pago</li>
+            </ul>
+        </div>";
+    } else {
+        $mensajeMetodoPago = "
+        <div style='background: #e8f5e9; padding: 15px; border-radius: 8px; margin: 20px 0; border-left: 4px solid #4caf50;'>
+            <strong>✅ Pago procesado con Mercado Pago</strong><br>
+            Tu pago ha sido procesado de forma segura a través de Mercado Pago.
+        </div>";
+    }
 
     $mensaje = "
     <html>
@@ -136,7 +169,7 @@ function enviarEmailReservaCliente($email, $nombreCliente, $numeroReserva, $tera
         <div class='container'>
             <div class='header'>
                 <h1>¡Reserva Confirmada!</h1>
-                <p>Gracias por confiar en Flores Elnath</p>
+                <p>Gracias por confiar en Terapias Elnath</p>
             </div>
             <div class='content'>
                 <p>Estimado/a <strong>$nombreCliente</strong>,</p>
@@ -148,10 +181,13 @@ function enviarEmailReservaCliente($email, $nombreCliente, $numeroReserva, $tera
                     <p><strong>Modalidad:</strong> " . ucfirst($modalidad) . "</p>
                     <p><strong>Duración:</strong> 1 hora</p>
                     <p><strong>Inversión:</strong> $" . number_format($precio, 0, ',', '.') . " CLP</p>
+                    <p><strong>Método de Pago:</strong> " . ($metodoPago === 'transferencia' ? 'Transferencia Bancaria' : 'Mercado Pago') . "</p>
                 </div>" .
                 (!empty($notas) ? "<div style='background: #f0f7ff; padding: 15px; border-radius: 8px; border-left: 4px solid #2196f3; margin: 20px 0;'>
                     <p style='margin: 0; color: #1976d2;'><strong>Tus notas:</strong> " . nl2br(htmlspecialchars($notas)) . "</p>
                 </div>" : "") . "
+
+                $mensajeMetodoPago
 
                 <h3>Próximos Pasos:</h3>
                 <ol>
@@ -162,11 +198,11 @@ function enviarEmailReservaCliente($email, $nombreCliente, $numeroReserva, $tera
 
                 <h3>Información de Contacto:</h3>
                 <p><strong>Teléfono:</strong> +56 9 4689 4771<br>
-                <strong>Email:</strong> contacto@floreselnath.cl</p>
+                <strong>Email:</strong> ventas@floreselnath.cl</p>
 
                 <div class='footer'>
                     <p>Este es un correo automático, por favor no respondas a este mensaje.</p>
-                    <p>&copy; " . date('Y') . " Flores Elnath - Terapias Complementarias</p>
+                    <p>&copy; " . date('Y') . " Terapias Elnath - Terapias Complementarias</p>
                 </div>
             </div>
         </div>
@@ -189,7 +225,7 @@ function enviarEmailReservaCliente($email, $nombreCliente, $numeroReserva, $tera
  * Envía notificación de nueva reserva al administrador
  */
 function enviarEmailReservaAdmin($numeroReserva, $nombreCliente, $terapiaNombre, $modalidad, $total, $telefono, $email, $notas) {
-    $asunto = "Nueva Reserva de Terapia - $numeroReserva - Flores Elnath";
+    $asunto = "Nueva Reserva de Terapia - $numeroReserva - Terapias Elnath";
 
     $mensaje = "
     <html>
@@ -215,7 +251,8 @@ function enviarEmailReservaAdmin($numeroReserva, $nombreCliente, $terapiaNombre,
     </html>
     ";
 
-    $resultado = enviarCorreo(EMAIL_ADMIN, $asunto, $mensaje, true);
+    // Enviar a ambos correos de administración
+    $resultado = enviarCorreo([EMAIL_ADMIN, EMAIL_ADMIN_ADICIONAL], $asunto, $mensaje, true);
 
     if ($resultado) {
         error_log("Email de notificación enviado a admin - Reserva: $numeroReserva");

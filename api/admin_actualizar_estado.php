@@ -1,7 +1,10 @@
 <?php
+ob_start(); // Capturar cualquier output accidental
 require_once '../config/session.php';
+require_once '../config/stored_procedures.php';
+ob_end_clean(); // Limpiar el buffer
+
 header('Content-Type: application/json');
-require_once '../config/database.php';
 
 // Verificar autenticación
 if (!isset($_SESSION['admin_logged_in'])) {
@@ -26,11 +29,10 @@ try {
         throw new Exception('Estado no válido');
     }
 
-    $pdo = getDBConnection();
+    $sp = new StoredProcedures();
 
-    // Actualizar estado
-    $stmt = $pdo->prepare("UPDATE pedidos SET estado = ? WHERE id = ?");
-    $stmt->execute([$nuevoEstado, $pedidoId]);
+    // Actualizar estado usando procedimiento almacenado
+    $sp->actualizarEstadoPedido($pedidoId, $nuevoEstado);
 
     echo json_encode([
         'success' => true,

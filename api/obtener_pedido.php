@@ -1,6 +1,6 @@
 <?php
 header('Content-Type: application/json');
-require_once '../config/database.php';
+require_once '../config/stored_procedures.php';
 
 try {
     $numeroPedido = $_GET['numero'] ?? null;
@@ -9,24 +9,17 @@ try {
         throw new Exception('Número de pedido no proporcionado');
     }
 
-    $pdo = getDBConnection();
+    $sp = new StoredProcedures();
 
-    // Obtener información del pedido
-    $stmt = $pdo->prepare("SELECT * FROM pedidos WHERE numero_pedido = ?");
-    $stmt->execute([$numeroPedido]);
-    $pedido = $stmt->fetch();
+    // Obtener información del pedido usando procedimiento almacenado
+    $pedido = $sp->obtenerPedidoPorNumero($numeroPedido);
 
     if (!$pedido) {
         throw new Exception('Pedido no encontrado');
     }
 
-    // Obtener items del pedido
-    $stmt = $pdo->prepare("
-        SELECT * FROM detalle_pedidos
-        WHERE pedido_id = ?
-    ");
-    $stmt->execute([$pedido['id']]);
-    $items = $stmt->fetchAll();
+    // Obtener items del pedido usando procedimiento almacenado
+    $items = $sp->obtenerItemsPedido($pedido['id']);
 
     echo json_encode([
         'success' => true,

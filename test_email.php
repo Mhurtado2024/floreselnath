@@ -16,7 +16,7 @@ require_once 'config/email.php';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Test Email - Flores Elnath</title>
+    <title>Test Email - Terapias Elnath</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
         body {
@@ -148,7 +148,7 @@ require_once 'config/email.php';
         echo "<strong>Enviando correo de prueba a:</strong> " . htmlspecialchars($emailTest);
         echo "</div>";
 
-        $asunto = "Test de Email - Flores Elnath - " . date('Y-m-d H:i:s');
+        $asunto = "Test de Email - Terapias Elnath - " . date('Y-m-d H:i:s');
         $mensaje = "
         <html>
         <body style='font-family: Arial, sans-serif;'>
@@ -163,7 +163,7 @@ require_once 'config/email.php';
                 <li>Usuario: " . SMTP_USERNAME . "</li>
             </ul>
             <hr>
-            <p style='color: #666; font-size: 0.9em;'>Este es un correo de prueba desde Flores Elnath</p>
+            <p style='color: #666; font-size: 0.9em;'>Este es un correo de prueba desde Terapias Elnath</p>
         </body>
         </html>
         ";
