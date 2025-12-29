@@ -278,12 +278,57 @@ if (session_status() === PHP_SESSION_NONE) {
     <h1 class="page-title">CRUZ DE ANKH</h1>
 
     <div class="content-card">
-        <p class="description-text">
-            <strong>LIMPIEZA ENERGÉTICA CON CRUZ DE ANKH:</strong> La Cruz de Ankh o también conocida como llave de la vida. Es uno de los símbolos más antiguos usados por los egipcios como amuleto de fe, fertilidad y protección. Nos brinda la posibilidad de armonizar y neutralizar el campo electromagnético, beneficiar nuestro cuerpo físico y energético, acelerar nuestra evolución espiritual y aumentar la frecuencia vibratoria personal y del entorno, sus beneficios son inimaginables. Actualmente, la Cruz de Ankh es utilizada para realizar limpiezas energéticas y eliminar diferentes tipos de contaminaciones que alteran e interfieren en la vida de una persona, y potencia su energía para su máximo bienestar.
-        </p>
-        <p class="description-text">
-            Una sesión de limpieza con Cruz de Ankh te permite identificar y eliminar más de 15 contaminaciones energéticas que interfieren y obstaculizan tu desarrollo personal, emocional, amoroso, social y profesional. La eliminación de estos interferentes genera un reseteo de tu energía, volviendo a tu pureza y esencia.
-        </p>
+        <div style="background: linear-gradient(135deg, #fff8e1 0%, #ffecb3 100%); padding: 30px; border-radius: 20px; margin-bottom: 30px; border-left: 5px solid #ffa726;">
+            <p style="text-align: center; font-size: 1.3rem; font-weight: 600; color: #333; margin-bottom: 0;">
+                <span style="color: #ffa726; font-size: 1.5rem;">☥ CRUZ DE ANKH ☥</span><br>
+                La llave de la vida - Símbolo egipcio ancestral
+            </p>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div style="background: white; padding: 25px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); height: 100%; border-top: 4px solid #ff9800;">
+                    <div style="font-size: 2.5rem; text-align: center; margin-bottom: 15px;">☥</div>
+                    <h4 style="color: #ff9800; font-weight: 700; text-align: center; margin-bottom: 15px;">Símbolo Egipcio</h4>
+                    <p style="margin-bottom: 0; font-size: 1rem; line-height: 1.6; color: #555;">
+                        La Cruz de Ankh o también conocida como <strong>llave de la vida</strong>. Es uno de los símbolos más antiguos usados por los egipcios como amuleto de <strong>fe, fertilidad y protección</strong>.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div style="background: white; padding: 25px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); height: 100%; border-top: 4px solid #ffa726;">
+                    <div style="font-size: 2.5rem; text-align: center; margin-bottom: 15px;">✨</div>
+                    <h4 style="color: #ffa726; font-weight: 700; text-align: center; margin-bottom: 15px;">Poder de Armonización</h4>
+                    <p style="margin-bottom: 0; font-size: 1rem; line-height: 1.6; color: #555;">
+                        Nos brinda la posibilidad de <strong>armonizar y neutralizar el campo electromagnético</strong>, beneficiar nuestro cuerpo físico y energético, acelerar nuestra evolución espiritual y aumentar la frecuencia vibratoria personal y del entorno.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div style="background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%); padding: 25px; border-radius: 15px; margin-bottom: 20px;">
+            <div style="display: flex; align-items: flex-start; gap: 20px;">
+                <div style="font-size: 3rem; flex-shrink: 0;">🔮</div>
+                <div>
+                    <h5 style="color: #2e7d32; font-weight: 700; margin-bottom: 10px;">Limpieza Energética Profunda</h5>
+                    <p style="font-size: 1.1rem; line-height: 1.7; color: #555; margin-bottom: 0;">
+                        Actualmente, la Cruz de Ankh es utilizada para realizar <strong>limpiezas energéticas</strong> y eliminar diferentes tipos de contaminaciones que alteran e interfieren en la vida de una persona, y potencia su energía para su máximo bienestar.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div style="background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%); padding: 25px; border-radius: 15px; margin-bottom: 30px;">
+            <div style="display: flex; align-items: flex-start; gap: 20px;">
+                <div style="font-size: 3rem; flex-shrink: 0;">🌟</div>
+                <div>
+                    <h5 style="color: #7b1fa2; font-weight: 700; margin-bottom: 10px;">Reseteo Energético</h5>
+                    <p style="font-size: 1.1rem; line-height: 1.7; color: #555; margin-bottom: 0;">
+                        Una sesión de limpieza con Cruz de Ankh te permite identificar y eliminar <strong>más de 15 contaminaciones energéticas</strong> que interfieren y obstaculizan tu desarrollo personal, emocional, amoroso, social y profesional. La eliminación de estos interferentes genera un reseteo de tu energía, volviendo a tu pureza y esencia.
+                    </p>
+                </div>
+            </div>
+        </div>
 
         <?php
         // Mostrar carrusel dinámico desde base de datos

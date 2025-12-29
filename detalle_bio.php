@@ -278,12 +278,45 @@ if (session_status() === PHP_SESSION_NONE) {
     <h1 class="page-title">BIOMAGNETISMO</h1>
 
     <div class="content-card">
-        <p class="description-text">
-            El Biomagnetismo Médico es una terapia desarrollada por el Dr. Isaac Goiz Durán que utiliza pares de imanes de mediana intensidad para detectar y corregir desequilibrios en el pH del organismo. Esta técnica se basa en el principio de que muchas patologías están relacionadas con alteraciones en el nivel de acidez y alcalinidad de diferentes áreas del cuerpo, creando un entorno favorable para microorganismos patógenos.
-        </p>
-        <p class="description-text">
-            Al colocar los imanes en puntos específicos del cuerpo, se neutralizan las cargas electromagnéticas anormales, restableciendo el equilibrio natural del organismo. Esto permite que el cuerpo active sus propios mecanismos de autocuración, eliminando virus, bacterias, hongos y parásitos de forma natural, sin efectos secundarios.
-        </p>
+        <div style="background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%); padding: 30px; border-radius: 20px; margin-bottom: 30px; border-left: 5px solid #2196F3;">
+            <p style="text-align: center; font-size: 1.3rem; font-weight: 600; color: #333; margin-bottom: 0;">
+                <span style="color: #2196F3; font-size: 1.5rem;">🧲 BIOMAGNETISMO 🧲</span><br>
+                Terapia desarrollada por el Dr. Isaac Goiz Durán
+            </p>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div style="background: white; padding: 25px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); height: 100%; border-top: 4px solid #667eea;">
+                    <div style="font-size: 2.5rem; text-align: center; margin-bottom: 15px;">👨‍⚕️</div>
+                    <h4 style="color: #667eea; font-weight: 700; text-align: center; margin-bottom: 15px;">Dr. Isaac Goiz Durán</h4>
+                    <p style="margin-bottom: 0; font-size: 1rem; line-height: 1.6; color: #555;">
+                        El Biomagnetismo es una terapia desarrollada por el <strong>Dr. Isaac Goiz Durán</strong> que utiliza pares de imanes de mediana intensidad para detectar y corregir desequilibrios en el pH del organismo.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div style="background: white; padding: 25px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); height: 100%; border-top: 4px solid #764ba2;">
+                    <div style="font-size: 2.5rem; text-align: center; margin-bottom: 15px;">⚖️</div>
+                    <h4 style="color: #764ba2; font-weight: 700; text-align: center; margin-bottom: 15px;">Principio Fundamental</h4>
+                    <p style="margin-bottom: 0; font-size: 1rem; line-height: 1.6; color: #555;">
+                        Esta técnica se basa en el principio de que muchas patologías están relacionadas con <strong>alteraciones en el nivel de acidez y alcalinidad</strong> de diferentes áreas del cuerpo, creando un entorno favorable para microorganismos patógenos.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div style="background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%); padding: 25px; border-radius: 15px; margin-bottom: 30px;">
+            <div style="display: flex; align-items: flex-start; gap: 20px;">
+                <div style="font-size: 3rem; flex-shrink: 0;">🔄</div>
+                <div>
+                    <h5 style="color: #2e7d32; font-weight: 700; margin-bottom: 10px;">Mecanismo de Acción</h5>
+                    <p style="font-size: 1.1rem; line-height: 1.7; color: #555; margin-bottom: 0;">
+                        Al colocar los imanes en puntos específicos del cuerpo, se <strong>neutralizan las cargas electromagnéticas anormales</strong>, restableciendo el equilibrio natural del organismo. Esto permite que el cuerpo active sus propios mecanismos de autocuración, eliminando virus, bacterias, hongos y parásitos de forma natural, sin efectos secundarios.
+                    </p>
+                </div>
+            </div>
+        </div>
 
         <?php
         // Mostrar carrusel dinámico desde base de datos
@@ -294,30 +327,60 @@ if (session_status() === PHP_SESSION_NONE) {
 
     <h2 class="section-title">Principios del Biomagnetismo</h2>
 
-    <div class="benefits-grid">
-        <div class="benefit-card">
-            <div class="benefit-icon">🧲</div>
-            <div class="benefit-text">Pares Biomagnéticos</div>
+    <div class="row mb-4">
+        <div class="col-md-4 mb-3">
+            <div style="background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%); padding: 25px; border-radius: 15px; height: 100%; text-align: center;">
+                <div style="font-size: 3rem; margin-bottom: 15px;">🧲</div>
+                <h5 style="color: #e65100; font-weight: 700; margin-bottom: 10px;">Pares Biomagnéticos</h5>
+                <p style="font-size: 0.95rem; color: #555; margin-bottom: 0;">
+                    Sistema de puntos específicos donde se colocan los imanes para equilibrar el pH corporal
+                </p>
+            </div>
         </div>
-        <div class="benefit-card">
-            <div class="benefit-icon">⚖️</div>
-            <div class="benefit-text">Equilibrio del pH</div>
+        <div class="col-md-4 mb-3">
+            <div style="background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%); padding: 25px; border-radius: 15px; height: 100%; text-align: center;">
+                <div style="font-size: 3rem; margin-bottom: 15px;">⚖️</div>
+                <h5 style="color: #1565c0; font-weight: 700; margin-bottom: 10px;">Equilibrio del pH</h5>
+                <p style="font-size: 0.95rem; color: #555; margin-bottom: 0;">
+                    Restauración del balance entre acidez y alcalinidad en los tejidos del cuerpo
+                </p>
+            </div>
         </div>
-        <div class="benefit-card">
-            <div class="benefit-icon">🔬</div>
-            <div class="benefit-text">Rastreo de patógenos</div>
+        <div class="col-md-4 mb-3">
+            <div style="background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%); padding: 25px; border-radius: 15px; height: 100%; text-align: center;">
+                <div style="font-size: 3rem; margin-bottom: 15px;">🔬</div>
+                <h5 style="color: #6a1b9a; font-weight: 700; margin-bottom: 10px;">Rastreo de Patógenos</h5>
+                <p style="font-size: 0.95rem; color: #555; margin-bottom: 0;">
+                    Identificación precisa de microorganismos y desequilibrios mediante bioenergética
+                </p>
+            </div>
         </div>
-        <div class="benefit-card">
-            <div class="benefit-icon">🎯</div>
-            <div class="benefit-text">Tratamiento específico</div>
+        <div class="col-md-4 mb-3">
+            <div style="background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%); padding: 25px; border-radius: 15px; height: 100%; text-align: center;">
+                <div style="font-size: 3rem; margin-bottom: 15px;">🎯</div>
+                <h5 style="color: #2e7d32; font-weight: 700; margin-bottom: 10px;">Tratamiento Específico</h5>
+                <p style="font-size: 0.95rem; color: #555; margin-bottom: 0;">
+                    Aplicación dirigida según las necesidades particulares de cada persona
+                </p>
+            </div>
         </div>
-        <div class="benefit-card">
-            <div class="benefit-icon">🌊</div>
-            <div class="benefit-text">Drenaje de toxinas</div>
+        <div class="col-md-4 mb-3">
+            <div style="background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%); padding: 25px; border-radius: 15px; height: 100%; text-align: center;">
+                <div style="font-size: 3rem; margin-bottom: 15px;">🌊</div>
+                <h5 style="color: #c2185b; font-weight: 700; margin-bottom: 10px;">Drenaje de Toxinas</h5>
+                <p style="font-size: 0.95rem; color: #555; margin-bottom: 0;">
+                    Estimula la eliminación natural de desechos metabólicos y sustancias tóxicas
+                </p>
+            </div>
         </div>
-        <div class="benefit-card">
-            <div class="benefit-icon">🔋</div>
-            <div class="benefit-text">Restauración energética</div>
+        <div class="col-md-4 mb-3">
+            <div style="background: linear-gradient(135deg, #fff9c4 0%, #fff59d 100%); padding: 25px; border-radius: 15px; height: 100%; text-align: center;">
+                <div style="font-size: 3rem; margin-bottom: 15px;">🔋</div>
+                <h5 style="color: #f57f17; font-weight: 700; margin-bottom: 10px;">Restauración Energética</h5>
+                <p style="font-size: 0.95rem; color: #555; margin-bottom: 0;">
+                    Restablece el campo electromagnético natural del organismo
+                </p>
+            </div>
         </div>
     </div>
 

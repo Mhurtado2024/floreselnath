@@ -346,11 +346,45 @@ if (session_status() === PHP_SESSION_NONE) {
     <h1 class="page-title">FLORES DE BACH</h1>
 
     <div class="content-card">
-        <p class="description-text">
-            Son un conjunto de esencias florales que tratan todo tipo de estados emocionales. Método reconocido por la OMS. Estudiado por el doctor Edward Bach.
-            Pueden ser utilizados en niños y niñas, adultos, embarazadas, mascotas. No tienen contraindicaciones, ni efectos secundarios.
-            El tiempo que tardan en hacer efecto varía de persona a persona, pueden ser semanas o meses. El tiempo de tratamiento puede durar meses o ser indefinido.
-        </p>
+        <div style="background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%); padding: 30px; border-radius: 20px; margin-bottom: 30px; border-left: 5px solid #ff9800;">
+            <p style="text-align: center; font-size: 1.3rem; font-weight: 600; color: #333; margin-bottom: 0;">
+                <span style="color: #ff9800; font-size: 1.5rem;">🌸 FLORES DE BACH 🌸</span><br>
+                Esencias florales para equilibrar estados emocionales
+            </p>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div style="background: white; padding: 25px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); height: 100%; border-top: 4px solid #667eea;">
+                    <div style="font-size: 2.5rem; text-align: center; margin-bottom: 15px;">👨‍⚕️</div>
+                    <h4 style="color: #667eea; font-weight: 700; text-align: center; margin-bottom: 15px;">Dr. Edward Bach</h4>
+                    <p style="margin-bottom: 0; font-size: 1rem; line-height: 1.6; color: #555;">
+                        Son un conjunto de <strong>esencias florales</strong> que tratan todo tipo de estados emocionales. Método <strong>reconocido por la OMS</strong>. Estudiado por el doctor Edward Bach.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div style="background: white; padding: 25px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); height: 100%; border-top: 4px solid #4caf50;">
+                    <div style="font-size: 2.5rem; text-align: center; margin-bottom: 15px;">✅</div>
+                    <h4 style="color: #4caf50; font-weight: 700; text-align: center; margin-bottom: 15px;">Seguridad y Uso</h4>
+                    <p style="margin-bottom: 0; font-size: 1rem; line-height: 1.6; color: #555;">
+                        Pueden ser utilizados en <strong>niños y niñas, adultos, embarazadas, mascotas</strong>. No tienen contraindicaciones, ni efectos secundarios.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div style="background: linear-gradient(135deg, #e1f5fe 0%, #b3e5fc 100%); padding: 25px; border-radius: 15px; margin-bottom: 30px;">
+            <div style="display: flex; align-items: flex-start; gap: 20px;">
+                <div style="font-size: 3rem; flex-shrink: 0;">⏱️</div>
+                <div>
+                    <h5 style="color: #0277bd; font-weight: 700; margin-bottom: 10px;">Tiempo de Tratamiento</h5>
+                    <p style="font-size: 1.1rem; line-height: 1.7; color: #555; margin-bottom: 0;">
+                        El tiempo que tardan en hacer efecto <strong>varía de persona a persona</strong>, pueden ser semanas o meses. El tiempo de tratamiento puede durar meses o ser indefinido, adaptándose a las necesidades individuales de cada persona.
+                    </p>
+                </div>
+            </div>
+        </div>
 
         <?php
         // Mostrar carrusel dinámico desde base de datos

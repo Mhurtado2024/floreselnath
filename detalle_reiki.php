@@ -278,12 +278,45 @@ if (session_status() === PHP_SESSION_NONE) {
     <h1 class="page-title">REIKI</h1>
 
     <div class="content-card">
-        <p class="description-text">
-            El Reiki es una antigua técnica japonesa de sanación energética desarrollada por el maestro Mikao Usui. La palabra Reiki se compone de "Rei" (energía universal) y "Ki" (energía vital). Esta terapia canaliza la energía universal a través de las manos del practicante hacia el receptor, promoviendo el equilibrio y la sanación a nivel físico, emocional, mental y espiritual.
-        </p>
-        <p class="description-text">
-            Durante una sesión de Reiki, la energía fluye hacia donde más se necesita en el cuerpo, desbloqueando canales energéticos, liberando tensiones acumuladas y activando los mecanismos naturales de autocuración del organismo. Es una experiencia profundamente relajante que restaura la armonía interior y fortalece el sistema inmunológico.
-        </p>
+        <div style="background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%); padding: 30px; border-radius: 20px; margin-bottom: 30px; border-left: 5px solid #9c27b0;">
+            <p style="text-align: center; font-size: 1.3rem; font-weight: 600; color: #333; margin-bottom: 0;">
+                <span style="color: #9c27b0; font-size: 1.5rem;">🙏 REIKI 🙏</span><br>
+                Antigua técnica japonesa de sanación energética
+            </p>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div style="background: white; padding: 25px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); height: 100%; border-top: 4px solid #667eea;">
+                    <div style="font-size: 2.5rem; text-align: center; margin-bottom: 15px;">🕉️</div>
+                    <h4 style="color: #667eea; font-weight: 700; text-align: center; margin-bottom: 15px;">Mikao Usui</h4>
+                    <p style="margin-bottom: 0; font-size: 1rem; line-height: 1.6; color: #555;">
+                        El Reiki es una antigua técnica japonesa de sanación energética desarrollada por el <strong>maestro Mikao Usui</strong>. La palabra Reiki se compone de <strong>"Rei" (energía universal)</strong> y <strong>"Ki" (energía vital)</strong>.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div style="background: white; padding: 25px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); height: 100%; border-top: 4px solid #764ba2;">
+                    <div style="font-size: 2.5rem; text-align: center; margin-bottom: 15px;">✋</div>
+                    <h4 style="color: #764ba2; font-weight: 700; text-align: center; margin-bottom: 15px;">Canalización de Energía</h4>
+                    <p style="margin-bottom: 0; font-size: 1rem; line-height: 1.6; color: #555;">
+                        Esta terapia <strong>canaliza la energía universal</strong> a través de las manos del practicante hacia el receptor, promoviendo el equilibrio y la sanación a nivel físico, emocional, mental y espiritual.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div style="background: linear-gradient(135deg, #e8eaf6 0%, #c5cae9 100%); padding: 25px; border-radius: 15px; margin-bottom: 30px;">
+            <div style="display: flex; align-items: flex-start; gap: 20px;">
+                <div style="font-size: 3rem; flex-shrink: 0;">🌊</div>
+                <div>
+                    <h5 style="color: #3f51b5; font-weight: 700; margin-bottom: 10px;">Flujo de Energía Sanadora</h5>
+                    <p style="font-size: 1.1rem; line-height: 1.7; color: #555; margin-bottom: 0;">
+                        Durante una sesión de Reiki, la energía fluye hacia donde más se necesita en el cuerpo, <strong>desbloqueando canales energéticos</strong>, liberando tensiones acumuladas y activando los mecanismos naturales de autocuración del organismo. Es una experiencia profundamente relajante que restaura la armonía interior y fortalece el sistema inmunológico.
+                    </p>
+                </div>
+            </div>
+        </div>
 
         <?php
         // Mostrar carrusel dinámico desde base de datos
@@ -294,22 +327,42 @@ if (session_status() === PHP_SESSION_NONE) {
 
     <h2 class="section-title">Niveles de Reiki</h2>
 
-    <div class="benefits-grid">
-        <div class="benefit-card">
-            <div class="benefit-icon">1️⃣</div>
-            <div class="benefit-text">Reiki Nivel I - Shoden</div>
+    <div class="row mb-4">
+        <div class="col-md-6 mb-3">
+            <div style="background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%); padding: 25px; border-radius: 15px; height: 100%; text-align: center;">
+                <div style="font-size: 3rem; margin-bottom: 15px;">1️⃣</div>
+                <h5 style="color: #1976d2; font-weight: 700; margin-bottom: 10px;">Reiki Nivel I - Shoden</h5>
+                <p style="font-size: 0.95rem; color: #555; margin-bottom: 0;">
+                    Primer despertar - Iniciación en la energía Reiki para autosanación
+                </p>
+            </div>
         </div>
-        <div class="benefit-card">
-            <div class="benefit-icon">2️⃣</div>
-            <div class="benefit-text">Reiki Nivel II - Okuden</div>
+        <div class="col-md-6 mb-3">
+            <div style="background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%); padding: 25px; border-radius: 15px; height: 100%; text-align: center;">
+                <div style="font-size: 3rem; margin-bottom: 15px;">2️⃣</div>
+                <h5 style="color: #7b1fa2; font-weight: 700; margin-bottom: 10px;">Reiki Nivel II - Okuden</h5>
+                <p style="font-size: 0.95rem; color: #555; margin-bottom: 0;">
+                    Enseñanzas internas - Trabajo con símbolos sagrados y sanación a distancia
+                </p>
+            </div>
         </div>
-        <div class="benefit-card">
-            <div class="benefit-icon">3️⃣</div>
-            <div class="benefit-text">Reiki Nivel III - Shinpiden</div>
+        <div class="col-md-6 mb-3">
+            <div style="background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%); padding: 25px; border-radius: 15px; height: 100%; text-align: center;">
+                <div style="font-size: 3rem; margin-bottom: 15px;">3️⃣</div>
+                <h5 style="color: #388e3c; font-weight: 700; margin-bottom: 10px;">Reiki Nivel III - Shinpiden</h5>
+                <p style="font-size: 0.95rem; color: #555; margin-bottom: 0;">
+                    Enseñanzas misteriosas - Nivel de maestro y símbolo maestro
+                </p>
+            </div>
         </div>
-        <div class="benefit-card">
-            <div class="benefit-icon">👨‍🏫</div>
-            <div class="benefit-text">Maestría Reiki</div>
+        <div class="col-md-6 mb-3">
+            <div style="background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%); padding: 25px; border-radius: 15px; height: 100%; text-align: center;">
+                <div style="font-size: 3rem; margin-bottom: 15px;">👨‍🏫</div>
+                <h5 style="color: #f57c00; font-weight: 700; margin-bottom: 10px;">Maestría Reiki</h5>
+                <p style="font-size: 0.95rem; color: #555; margin-bottom: 0;">
+                    Capacidad completa para enseñar y sintonizar a otros en la energía Reiki
+                </p>
+            </div>
         </div>
     </div>
 

@@ -278,12 +278,80 @@ if (session_status() === PHP_SESSION_NONE) {
     <h1 class="page-title">TERAPIA TAMEANA</h1>
 
     <div class="content-card">
-        <p class="description-text">
-            La Terapia Tameana es una técnica energética ancestral de origen pleyadiano que trabaja con energías cósmicas de alta vibración. Esta terapia utiliza símbolos sagrados trazados en el aire sobre el cuerpo del receptor, junto con cristales de cuarzo, para canalizar energía universal y activar los códigos de luz dormidos en nuestro ADN espiritual.
+        <div style="background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%); padding: 30px; border-radius: 20px; margin-bottom: 30px; border-left: 5px solid #764ba2;">
+            <p class="description-text" style="font-size: 1.3rem; font-weight: 600; color: #333; text-align: center; margin-bottom: 0;">
+                <span style="color: #764ba2; font-size: 1.5rem;">✨ TAMEANA ✨</span><br>
+                Una técnica pleyadiana de elevada frecuencia energética
+            </p>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div style="background: white; padding: 25px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); height: 100%; border-top: 4px solid #667eea;">
+                    <div style="font-size: 2.5rem; text-align: center; margin-bottom: 15px;">👤</div>
+                    <h4 style="color: #667eea; font-weight: 700; text-align: center; margin-bottom: 15px;">Juan Manuel Giordano</h4>
+                    <p class="description-text" style="margin-bottom: 0; font-size: 1rem;">
+                        Nace el 1 de noviembre de 1972 en Alta Gracia, Córdoba, Argentina. Es un <strong>canal y médium psíquico</strong> con una capacidad innata de transmitir vibración y energía en una frecuencia muy elevada. Durante el año 2007 desarrolla la experiencia Tameana que hoy se extiende como práctica de sanación en todo el mundo.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div style="background: white; padding: 25px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); height: 100%; border-top: 4px solid #764ba2;">
+                    <div style="font-size: 2.5rem; text-align: center; margin-bottom: 15px;">🌟</div>
+                    <h4 style="color: #764ba2; font-weight: 700; text-align: center; margin-bottom: 15px;">Origen Pleyadiano</h4>
+                    <p class="description-text" style="margin-bottom: 0; font-size: 1rem;">
+                        Fueron los pleyadianos quienes se acercaron a Juan Manuel con sus primeras enseñanzas. El resumen de las ideas que traían consigo es que <strong>todo es vibración</strong>. Tameana es una puerta a nosotros mismos, a nuestro reconocimiento profundo.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <p class="description-text" style="text-align: center; font-style: italic; background: #e8f5e9; padding: 20px; border-radius: 10px; border-left: 4px solid #4caf50; margin-bottom: 25px;">
+            Este trabajo con cristales invoca en nosotros la voluntad de alcanzar la plenitud, estimulando en nuestro interior un <strong>proceso de transformación</strong> en varios niveles.
         </p>
-        <p class="description-text">
-            Durante una sesión de Tameana, se activan los 13 puntos energéticos principales del cuerpo, liberando bloqueos profundos, sanando traumas de vidas pasadas y presente, y elevando la frecuencia vibratoria. Esta terapia trabaja en los planos físico, emocional, mental y espiritual, generando una profunda transformación y reconexión con nuestro ser superior.
-        </p>
+
+        <div class="row mb-4">
+            <div class="col-md-6 mb-3">
+                <div style="background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%); padding: 20px; border-radius: 15px; height: 100%;">
+                    <div style="display: flex; align-items: flex-start; gap: 15px;">
+                        <div style="font-size: 2rem; flex-shrink: 0;">⚡</div>
+                        <p style="margin: 0; font-size: 1rem; line-height: 1.6;">
+                            Es una <strong>tecnología vibracional</strong> que actúa en todos los planos del ser, ayudando al cuerpo a liberar el estrés y los bloqueos originados en planos sutiles, sintonizando su frecuencia con el campo electromagnético de la Tierra.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <div style="background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%); padding: 20px; border-radius: 15px; height: 100%;">
+                    <div style="display: flex; align-items: flex-start; gap: 15px;">
+                        <div style="font-size: 2rem; flex-shrink: 0;">🚪</div>
+                        <p style="margin: 0; font-size: 1rem; line-height: 1.6;">
+                            Es una <strong>puerta hacia nosotros mismos</strong>, hacia el reconocimiento profundo de lo que somos. Es la comprensión de la relación recíproca que une a todas las cosas en el universo.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <div style="background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%); padding: 20px; border-radius: 15px; height: 100%;">
+                    <div style="display: flex; align-items: flex-start; gap: 15px;">
+                        <div style="font-size: 2rem; flex-shrink: 0;">🙏</div>
+                        <p style="margin: 0; font-size: 1rem; line-height: 1.6;">
+                            Es una <strong>invitación a sentirnos</strong>, a través de una práctica sencilla y ordenada, desde su estructura hasta la metodología que la sustenta.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <div style="background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%); padding: 20px; border-radius: 15px; height: 100%;">
+                    <div style="display: flex; align-items: flex-start; gap: 15px;">
+                        <div style="font-size: 2rem; flex-shrink: 0;">🌱</div>
+                        <p style="margin: 0; font-size: 1rem; line-height: 1.6;">
+                            Es un <strong>despertar a la semilla del Ser</strong>, conectándonos con nuestro espíritu original mediante la profunda transformación de la vibración en cada célula de nuestro cuerpo.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
 
         <?php
         // Mostrar carrusel dinámico desde base de datos
@@ -292,36 +360,125 @@ if (session_status() === PHP_SESSION_NONE) {
         ?>
     </div>
 
-    <h2 class="section-title">Niveles de Tameana</h2>
+    <h2 class="section-title">7 Niveles de Tameana</h2>
 
-    <div class="benefits-grid">
-        <div class="benefit-card">
-            <div class="benefit-icon">1️⃣</div>
-            <div class="benefit-text">Tameana Nivel 1</div>
+    <div style="background: linear-gradient(135deg, #e8eaf6 0%, #f5f7fa 100%); padding: 30px; border-radius: 20px; margin-bottom: 30px;">
+        <p style="text-align: center; font-size: 1.2rem; color: #333; margin-bottom: 0;">
+            Cada nivel de Tameana trabaja diferentes aspectos del ser, elevando progresivamente tu frecuencia vibratoria y conexión espiritual
+        </p>
+    </div>
+
+    <div class="row mb-4">
+        <!-- Nivel 1: SALUSH NAHÍ -->
+        <div class="col-lg-6 mb-4">
+            <div style="background: white; padding: 30px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); height: 100%; border-top: 5px solid #ff6b6b;">
+                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+                    <div style="font-size: 2.5rem;">1️⃣</div>
+                    <div>
+                        <h4 style="color: #ff6b6b; font-weight: 700; margin: 0;">SALUSH NAHÍ</h4>
+                        <p style="margin: 0; font-size: 0.9rem; color: #666; font-style: italic;">Nivel 1 - Fundación</p>
+                    </div>
+                </div>
+                <p style="font-size: 1rem; line-height: 1.6; color: #555; margin-bottom: 0;">
+                    Se aplican 13 cristales de cuarzo sobre el cuerpo generando una <strong>estructura energética sagrada</strong>. Limpia, alinea y equilibra el campo energético, preparando el cuerpo físico y sutil para elevar su vibración.
+                </p>
+            </div>
         </div>
-        <div class="benefit-card">
-            <div class="benefit-icon">2️⃣</div>
-            <div class="benefit-text">Tameana Nivel 2</div>
+
+        <!-- Nivel 2: MA'AT -->
+        <div class="col-lg-6 mb-4">
+            <div style="background: white; padding: 30px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); height: 100%; border-top: 5px solid #4ecdc4;">
+                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+                    <div style="font-size: 2.5rem;">2️⃣</div>
+                    <div>
+                        <h4 style="color: #4ecdc4; font-weight: 700; margin: 0;">MA'AT</h4>
+                        <p style="margin: 0; font-size: 0.9rem; color: #666; font-style: italic;">Nivel 2 - Equilibrio</p>
+                    </div>
+                </div>
+                <p style="font-size: 1rem; line-height: 1.6; color: #555; margin-bottom: 0;">
+                    Trabaja con <strong>equilibrio y justicia divina</strong>. Utiliza cristales sobre puntos específicos del cuerpo para balancear las polaridades internas, armonizando el yin y yang, lo masculino y femenino en nuestro ser.
+                </p>
+            </div>
         </div>
-        <div class="benefit-card">
-            <div class="benefit-icon">3️⃣</div>
-            <div class="benefit-text">Tameana Nivel 3</div>
+
+        <!-- Nivel 3: PŪJĀ -->
+        <div class="col-lg-6 mb-4">
+            <div style="background: white; padding: 30px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); height: 100%; border-top: 5px solid #95e1d3;">
+                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+                    <div style="font-size: 2.5rem;">3️⃣</div>
+                    <div>
+                        <h4 style="color: #95e1d3; font-weight: 700; margin: 0;">PŪJĀ</h4>
+                        <p style="margin: 0; font-size: 0.9rem; color: #666; font-style: italic;">Nivel 3 - Purificación</p>
+                    </div>
+                </div>
+                <p style="font-size: 1rem; line-height: 1.6; color: #555; margin-bottom: 0;">
+                    <strong>Purificación profunda</strong> del ser. Limpia patrones emocionales densos, traumas almacenados en las células y memorias que bloquean nuestro crecimiento espiritual. Es un proceso de liberación transformadora.
+                </p>
+            </div>
         </div>
-        <div class="benefit-card">
-            <div class="benefit-icon">4️⃣</div>
-            <div class="benefit-text">Tameana Nivel 4</div>
+
+        <!-- Nivel 4: H'AMA AMBIENTES -->
+        <div class="col-lg-6 mb-4">
+            <div style="background: white; padding: 30px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); height: 100%; border-top: 5px solid #f38181;">
+                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+                    <div style="font-size: 2.5rem;">4️⃣</div>
+                    <div>
+                        <h4 style="color: #f38181; font-weight: 700; margin: 0;">H'AMA AMBIENTES</h4>
+                        <p style="margin: 0; font-size: 0.9rem; color: #666; font-style: italic;">Nivel 4 - Espacios</p>
+                    </div>
+                </div>
+                <p style="font-size: 1rem; line-height: 1.6; color: #555; margin-bottom: 0;">
+                    Se aplica en <strong>espacios físicos</strong> (hogares, consultorios, oficinas). Limpia energías densas acumuladas, transmuta cargas emocionales del ambiente y eleva la frecuencia vibratoria del lugar.
+                </p>
+            </div>
         </div>
-        <div class="benefit-card">
-            <div class="benefit-icon">5️⃣</div>
-            <div class="benefit-text">Tameana Nivel 5</div>
+
+        <!-- Nivel 5: TAMEANA NIÑOS -->
+        <div class="col-lg-6 mb-4">
+            <div style="background: white; padding: 30px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); height: 100%; border-top: 5px solid #ffd93d;">
+                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+                    <div style="font-size: 2.5rem;">5️⃣</div>
+                    <div>
+                        <h4 style="color: #ffd93d; font-weight: 700; margin: 0;">TAMEANA NIÑOS</h4>
+                        <p style="margin: 0; font-size: 0.9rem; color: #666; font-style: italic;">Nivel 5 - Infancia</p>
+                    </div>
+                </div>
+                <p style="font-size: 1rem; line-height: 1.6; color: #555; margin-bottom: 0;">
+                    Adaptación especial para <strong>niños</strong>. Sesiones más breves y dinámicas que respetan su naturaleza. Ayuda a equilibrar su energía, calmar la hiperactividad y potenciar sus capacidades naturales.
+                </p>
+            </div>
         </div>
-        <div class="benefit-card">
-            <div class="benefit-icon">6️⃣</div>
-            <div class="benefit-text">Tameana Nivel 6</div>
+
+        <!-- Nivel 6: CALMA INTERNA -->
+        <div class="col-lg-6 mb-4">
+            <div style="background: white; padding: 30px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); height: 100%; border-top: 5px solid #a8e6cf;">
+                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+                    <div style="font-size: 2.5rem;">6️⃣</div>
+                    <div>
+                        <h4 style="color: #a8e6cf; font-weight: 700; margin: 0;">CALMA INTERNA</h4>
+                        <p style="margin: 0; font-size: 0.9rem; color: #666; font-style: italic;">Nivel 6 - Paz Interior</p>
+                    </div>
+                </div>
+                <p style="font-size: 1rem; line-height: 1.6; color: #555; margin-bottom: 0;">
+                    Genera un estado profundo de <strong>paz y serenidad interior</strong>. Trabaja sobre el sistema nervioso, equilibrando la mente y las emociones. Ideal para estrés, ansiedad y agitación mental.
+                </p>
+            </div>
         </div>
-        <div class="benefit-card">
-            <div class="benefit-icon">7️⃣</div>
-            <div class="benefit-text">Tameana Nivel 7</div>
+
+        <!-- Nivel 7: ILUMINACIÓN -->
+        <div class="col-lg-12 mb-4">
+            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 35px; border-radius: 15px; box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3); color: white;">
+                <div style="display: flex; align-items: center; gap: 20px; margin-bottom: 15px;">
+                    <div style="font-size: 3rem;">7️⃣</div>
+                    <div>
+                        <h4 style="color: white; font-weight: 700; margin: 0; font-size: 1.8rem;">ILUMINACIÓN</h4>
+                        <p style="margin: 0; font-size: 1rem; font-style: italic; opacity: 0.9;">Nivel 7 - Despertar Supremo</p>
+                    </div>
+                </div>
+                <p style="font-size: 1.1rem; line-height: 1.7; margin-bottom: 0;">
+                    El nivel más elevado de Tameana. Trabaja con <strong>frecuencias de luz pleyadiana de altísima vibración</strong>. Activa códigos de luz del ADN, expande la conciencia y facilita la reconexión con tu esencia divina. Es la puerta hacia estados superiores de consciencia.
+                </p>
+            </div>
         </div>
     </div>
 

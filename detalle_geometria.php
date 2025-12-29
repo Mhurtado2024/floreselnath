@@ -278,31 +278,59 @@ if (session_status() === PHP_SESSION_NONE) {
     <h1 class="page-title">GEOMETRÍA SAGRADA</h1>
 
     <div class="content-card">
-        <p class="description-text">
-            Los Elíxires de Geometría Sagrada son <strong>LIMPIADORES, PROTECTORES ENERGÉTICOS y TRANSMUTADORES</strong> de energías cargadas negativamente en energías positivas.
-        </p>
-        <p class="description-text">
-            Este resultado se obtiene porque los elixires <strong>NEUTRALIZAN</strong> los flujos energéticos:
-        </p>
-        <ul class="description-text" style="list-style-position: inside; margin-left: 20px;">
-            <li>Mentales</li>
-            <li>Emocionales</li>
-            <li>Físicos</li>
-        </ul>
-        <p class="description-text">
-            provenientes de las personas o ambientes "cargados" negativamente, ayudando de esta manera a restablecer la armonía interna.
+        <div style="background: linear-gradient(135deg, #f5f7fa 0%, #e8eaf6 100%); padding: 30px; border-radius: 20px; margin-bottom: 30px; border-left: 5px solid #667eea;">
+            <p class="description-text" style="font-size: 1.3rem; font-weight: 600; color: #333; text-align: center;">
+                Los Elíxires de Geometría Sagrada son<br>
+                <span style="color: #667eea; font-size: 1.5rem;">✨ LIMPIADORES, PROTECTORES ENERGÉTICOS y TRANSMUTADORES ✨</span><br>
+                de energías cargadas negativamente en energías positivas.
+            </p>
+        </div>
+
+        <p class="description-text" style="text-align: center; font-size: 1.2rem; margin-bottom: 25px;">
+            Este resultado se obtiene porque los elixires <strong style="color: #667eea;">NEUTRALIZAN</strong> los flujos energéticos:
         </p>
 
-        <div class="row mt-4">
+        <div class="row mb-4">
+            <div class="col-md-4">
+                <div style="background: white; padding: 25px; border-radius: 15px; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.1); height: 100%; border-top: 4px solid #667eea;">
+                    <div style="font-size: 3rem; margin-bottom: 15px;">🧠</div>
+                    <h4 style="color: #667eea; font-weight: 700;">Mentales</h4>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div style="background: white; padding: 25px; border-radius: 15px; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.1); height: 100%; border-top: 4px solid #764ba2;">
+                    <div style="font-size: 3rem; margin-bottom: 15px;">💖</div>
+                    <h4 style="color: #764ba2; font-weight: 700;">Emocionales</h4>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div style="background: white; padding: 25px; border-radius: 15px; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.1); height: 100%; border-top: 4px solid #4a5d23;">
+                    <div style="font-size: 3rem; margin-bottom: 15px;">💪</div>
+                    <h4 style="color: #4a5d23; font-weight: 700;">Físicos</h4>
+                </div>
+            </div>
+        </div>
+
+        <p class="description-text" style="text-align: center; font-style: italic; background: #fff3cd; padding: 20px; border-radius: 10px; border-left: 4px solid #ffc107;">
+            Provenientes de las personas o ambientes "cargados" negativamente, ayudando de esta manera a <strong>restablecer la armonía interna</strong>.
+        </p>
+
+        <div class="row mt-5">
             <div class="col-md-6">
-                <p class="description-text">
-                    Su accionar comienza a desarrollarse desde su trabajo al interior de la célula hasta alcanzar el nivel del cuerpo físico en su totalidad, propiciando el restablecimiento del flujo de energía vital a nivel de chacras y meridianos.
-                </p>
+                <div style="background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%); padding: 30px; border-radius: 15px; height: 100%;">
+                    <div style="font-size: 2.5rem; text-align: center; margin-bottom: 15px;">🌱</div>
+                    <p class="description-text" style="margin-bottom: 0;">
+                        Su accionar comienza a desarrollarse desde su trabajo al <strong>interior de la célula</strong> hasta alcanzar el nivel del <strong>cuerpo físico en su totalidad</strong>, propiciando el restablecimiento del flujo de energía vital a nivel de <strong>chacras y meridianos</strong>.
+                    </p>
+                </div>
             </div>
             <div class="col-md-6">
-                <p class="description-text">
-                    A raíz de esta potente acción sobre los meridianos, estos elixires tienen una multiplicidad de efectos, como también tienen una especificidad muy importante.
-                </p>
+                <div style="background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%); padding: 30px; border-radius: 15px; height: 100%;">
+                    <div style="font-size: 2.5rem; text-align: center; margin-bottom: 15px;">⚡</div>
+                    <p class="description-text" style="margin-bottom: 0;">
+                        A raíz de esta potente acción sobre los meridianos, estos elixires tienen una <strong>multiplicidad de efectos</strong>, como también tienen una <strong>especificidad muy importante</strong>.
+                    </p>
+                </div>
             </div>
         </div>
 
