@@ -1,0 +1,77 @@
+# Azure DevOps Pipeline para Deploy Automático por FTP
+# Trigger: Se ejecuta automáticamente al hacer push a la rama main
+
+trigger:
+  branches:
+    include:
+      - main
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  # Variables que debes configurar en Azure DevOps:
+  # - FTP_HOST: Dirección del servidor FTP (ej: ftp.tuservidor.com)
+  # - FTP_USERNAME: Usuario FTP
+  # - FTP_PASSWORD: Contraseña FTP (márcarla como secreta)
+  # - FTP_REMOTE_PATH: Ruta remota en el servidor (ej: /public_html o /httpdocs)
+
+  excludeFiles: |
+    .git/**
+    .github/**
+    .vscode/**
+    node_modules/**
+    .env
+    .gitignore
+    azure-pipelines.yml
+    README.md
+    *.md
+    .htaccess.example
+
+steps:
+- checkout: self
+  clean: true
+  fetchDepth: 1
+
+- task: Bash@3
+  displayName: 'Preparar archivos para deploy'
+  inputs:
+    targetType: 'inline'
+    script: |
+      echo "Preparando archivos para despliegue..."
+      echo "Directorio actual: $(pwd)"
+      ls -la
+
+- task: FtpUpload@2
+  displayName: 'Subir archivos por FTP'
+  inputs:
+    credentialsOption: 'inputs'
+    serverUrl: '$(FTP_HOST)'
+    username: '$(FTP_USERNAME)'
+    password: '$(FTP_PASSWORD)'
+    rootDirectory: '$(Build.SourcesDirectory)'
+    filePatterns: |
+      **/*
+      !.git/**
+      !.github/**
+      !.vscode/**
+      !node_modules/**
+      !.env
+      !.gitignore
+      !azure-pipelines.yml
+      !README.md
+      !*.md
+    remoteDirectory: '$(FTP_REMOTE_PATH)'
+    clean: false
+    cleanContents: false
+    preservePaths: true
+    trustSSL: false
+
+- task: Bash@3
+  displayName: 'Deploy completado'
+  inputs:
+    targetType: 'inline'
+    script: |
+      echo "✅ Deploy completado exitosamente"
+      echo "📁 Archivos desplegados a: $(FTP_HOST)$(FTP_REMOTE_PATH)"
+      echo "🕐 Fecha: $(date)"

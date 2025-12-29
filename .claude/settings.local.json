@@ -69,7 +69,10 @@
       "Bash(\"C:\\xampp\\php\\php.exe\" -l \"C:\\xampp\\htdocs\\FloresElnath\\diagnostico_produccion.php\")",
       "Bash(\"C:\\xampp\\php\\php.exe\" -l \"C:\\xampp\\htdocs\\FloresElnath\\diagnostico_sistema.php\")",
       "Bash(git config:*)",
-      "Bash(git commit -m \"$(cat <<''EOF''\nImplementaciones de seguridad y actualización de diagnósticos\n\n- ✅ Variables de entorno (.env) para credenciales BD\n- ✅ Autenticación con bcrypt (tabla usuarios_admin)\n- ✅ Protección CSRF completa\n- ✅ Headers de seguridad HTTP\n- ✅ Validación mejorada de archivos\n- ✅ Protección de sesiones (IP + User Agent)\n- ✅ Carruseles administrables con control por sección\n- ✅ Actualizados archivos de diagnóstico (sistema y producción)\n- ✅ Documentación completa (SEGURIDAD.md, ENV_SETUP.md, DIAGNOSTICO_README.md)\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nCo-Authored-By: Claude Sonnet 4.5 <noreply@anthropic.com>\nEOF\n)\")"
+      "Bash(git commit -m \"$(cat <<''EOF''\nImplementaciones de seguridad y actualización de diagnósticos\n\n- ✅ Variables de entorno (.env) para credenciales BD\n- ✅ Autenticación con bcrypt (tabla usuarios_admin)\n- ✅ Protección CSRF completa\n- ✅ Headers de seguridad HTTP\n- ✅ Validación mejorada de archivos\n- ✅ Protección de sesiones (IP + User Agent)\n- ✅ Carruseles administrables con control por sección\n- ✅ Actualizados archivos de diagnóstico (sistema y producción)\n- ✅ Documentación completa (SEGURIDAD.md, ENV_SETUP.md, DIAGNOSTICO_README.md)\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nCo-Authored-By: Claude Sonnet 4.5 <noreply@anthropic.com>\nEOF\n)\")",
+      "Bash(git restore:*)",
+      "Bash(C:\\xampp\\php\\php.exe:*)",
+      "Bash(/c/xampp/php/php.exe:*)"
     ]
   }
 }

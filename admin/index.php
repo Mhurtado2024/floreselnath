@@ -284,6 +284,16 @@ if (!isset($_SESSION['admin_logged_in'])) {
                 </button>
             </li>
             <li class="nav-item" role="presentation">
+                <a class="nav-link" href="terapias.php">
+                    <i class="bi bi-heart-pulse"></i> Terapias
+                </a>
+            </li>
+            <li class="nav-item" role="presentation">
+                <a class="nav-link" href="tienda.php">
+                    <i class="bi bi-shop"></i> Tienda
+                </a>
+            </li>
+            <li class="nav-item" role="presentation">
                 <a class="nav-link" href="testimonios.php">
                     <i class="bi bi-chat-quote"></i> Testimonios
                 </a>
