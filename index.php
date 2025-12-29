@@ -29,19 +29,48 @@ registrarVisita('index');
     <img src="img/logo3.png" alt="Logo Terapias Elnath" class="logo-main">
   </div>
 
-  <!-- Título Principal -->
-  <h1 class="titulo-principal">
-    TERAPIAS COMPLEMENTARIAS<br/>
-    ELNATH
-  </h1>
+  <!-- Título Principal con Diseño Mejorado -->
+  <div style="background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%); padding: 40px 30px; border-radius: 25px; margin-bottom: 30px; box-shadow: 0 10px 40px rgba(0,0,0,0.1);">
+    <h1 class="titulo-principal" style="margin-bottom: 15px;">
+      TERAPIAS COMPLEMENTARIAS<br/>
+      ELNATH
+    </h1>
+    <p class="subtitulo-principal" style="font-size: 1.3rem; color: #2e7d32; font-weight: 600; margin-bottom: 0;">
+      ✨ Terapias enfocadas en mejorar tu bienestar físico, mental,<br>
+      emocional y espiritual de forma integral ✨
+    </p>
+  </div>
 
-  <!-- Subtítulo -->
-  <p class="subtitulo-principal">
-    Terapias Complementarias enfocadas en mejorar tu bienestar físico, mental,
-  </p>
-  <p class="subtitulo-principal mb-5">
-    emocional y espiritual de forma integral
-  </p>  
+  <!-- Tarjetas de Información -->
+  <div class="row mb-5 g-3">
+    <div class="col-md-4">
+      <div style="background: white; padding: 25px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); height: 100%; border-top: 4px solid #667eea;">
+        <div style="font-size: 2.5rem; text-align: center; margin-bottom: 15px;">🌸</div>
+        <h5 style="color: #667eea; font-weight: 700; text-align: center; margin-bottom: 10px;">Bienestar Integral</h5>
+        <p style="text-align: center; color: #555; margin-bottom: 0; font-size: 0.95rem;">
+          Tratamientos holísticos que equilibran cuerpo, mente y espíritu
+        </p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div style="background: white; padding: 25px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); height: 100%; border-top: 4px solid #4caf50;">
+        <div style="font-size: 2.5rem; text-align: center; margin-bottom: 15px;">🙏</div>
+        <h5 style="color: #4caf50; font-weight: 700; text-align: center; margin-bottom: 10px;">Terapias Naturales</h5>
+        <p style="text-align: center; color: #555; margin-bottom: 0; font-size: 0.95rem;">
+          Métodos reconocidos y respaldados para tu sanación
+        </p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div style="background: white; padding: 25px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); height: 100%; border-top: 4px solid #ff9800;">
+        <div style="font-size: 2.5rem; text-align: center; margin-bottom: 15px;">💖</div>
+        <h5 style="color: #ff9800; font-weight: 700; text-align: center; margin-bottom: 10px;">Atención Personalizada</h5>
+        <p style="text-align: center; color: #555; margin-bottom: 0; font-size: 0.95rem;">
+          Cada sesión adaptada a tus necesidades específicas
+        </p>
+      </div>
+    </div>
+  </div>  
 
   <!-- Sección Terapias -->
   <h2 class="section-title">TERAPIAS</h2>
