@@ -43,15 +43,28 @@
       <div class="col-lg-3 col-md-6">
         <h5 class="fw-bold mb-3 border-bottom border-white pb-2">Legal</h5>
         <ul class="list-unstyled">
-          <li class="mb-2">• Política de privacidad</li>
-          <li class="mb-2">• Términos y condiciones</li>
-          <li class="mb-2">• Aviso legal</li>
-          <li class="mb-2">• <a href="admin/" class="text-white text-decoration-none">Administrar</a></li>
+          <li class="mb-2"><i class="bi bi-shield-check me-1"></i> <a href="politica-privacidad.php" class="text-white text-decoration-none">Política de Privacidad</a></li>
+          <li class="mb-2"><i class="bi bi-file-text me-1"></i> <a href="terminos.php" class="text-white text-decoration-none">Términos y Condiciones</a></li>
+          <li class="mb-2"><i class="bi bi-cookie me-1"></i> <a href="politica-privacidad.php#cookies" class="text-white text-decoration-none">Política de Cookies</a></li>
+          <li class="mb-2"><i class="bi bi-gear me-1"></i> <a href="admin/" class="text-white text-decoration-none">Administrar</a></li>
         </ul>
       </div>
     </div>
 
     <hr class="my-4 border-white opacity-25">
+
+    <div class="text-center mb-3">
+      <p class="small text-white-50 mb-2">
+        <i class="bi bi-info-circle-fill"></i>
+        Este sitio recopila información de navegación con fines estadísticos y de mejora del servicio.
+        <br>
+        Al utilizar este sitio, aceptas nuestra
+        <a href="politica-privacidad.php" class="text-white text-decoration-underline">Política de Privacidad</a>
+        y nuestros
+        <a href="terminos.php" class="text-white text-decoration-underline">Términos y Condiciones</a>.
+      </p>
+    </div>
+
     <p class="text-center mb-0">&copy; 2025 FLORESELNATH. Todos los derechos reservados.</p>
   </div>
 </footer>
