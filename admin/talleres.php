@@ -211,58 +211,39 @@ try {
     $error = 'Error al cargar talleres: ' . $e->getMessage();
     $talleres = [];
 }
-?>
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Administración de Talleres - Admin Elnath</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
-    <style>
-        body {
-            background-color: #f8f9fa;
-        }
-        .admin-header {
-            background: linear-gradient(135deg, #4a5d23 0%, #6b8e23 100%);
-            color: white;
-            padding: 20px 0;
-            margin-bottom: 30px;
-        }
-        .card {
-            border: none;
-            box-shadow: 0 0 20px rgba(0,0,0,0.1);
-            margin-bottom: 20px;
-        }
-        .nivel-item {
-            background: #f8f9fa;
-            padding: 15px;
-            border-radius: 8px;
-            margin-bottom: 10px;
-            border-left: 3px solid #667eea;
-        }
-        .btn-add-nivel {
-            background: #667eea;
-            color: white;
-        }
-        .imagen-preview {
-            max-width: 200px;
-            margin: 10px;
-            border-radius: 8px;
-        }
-    </style>
-</head>
-<body>
 
+// Configurar variables para el header
+$page_title = 'Administración de Talleres';
+$extra_styles = '
+<style>
+    .nivel-item {
+        background: #f8f9fa;
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 10px;
+        border-left: 3px solid #667eea;
+    }
+    .btn-add-nivel {
+        background: #667eea;
+        color: white;
+    }
+    .imagen-preview {
+        max-width: 200px;
+        margin: 10px;
+        border-radius: 8px;
+    }
+</style>
+';
+
+include 'admin_header.php';
+?>
+
+<!-- Contenido de la página -->
 <div class="admin-header">
     <div class="container">
         <h1><i class="bi bi-clipboard-check"></i> Administración de Talleres</h1>
-        <a href="index.php" class="btn btn-light btn-sm"><i class="bi bi-arrow-left"></i> Volver al Panel</a>
     </div>
 </div>
-
-<div class="container">
     <?php if ($mensaje): ?>
         <div class="alert alert-success alert-dismissible fade show">
             <?= htmlspecialchars($mensaje) ?>
@@ -716,5 +697,7 @@ function agregarNivel() {
 }
 </script>
 
-</body>
-</html>
+<?php
+$extra_scripts = '';
+include 'admin_footer.php';
+?>

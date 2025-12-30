@@ -1,45 +1,12 @@
 <?php
 require_once '../config/session.php';
+require_once '../config/database.php';
 
-// Verificar autenticación
-if (!isset($_SESSION['admin_logged_in']) || !$_SESSION['admin_logged_in']) {
-    header('Location: index.php');
-    exit;
-}
-?>
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gestión de Testimonios - Terapias Elnath</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
-    <style>
-        body {
-            background: #f5f5f5;
-        }
+// Configurar variables para el header
+$page_title = 'Gestión de Testimonios';
 
-        .navbar-admin {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 20px 0;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
-        }
-
-        .navbar-title {
-            font-family: 'Dancing Script', cursive;
-            font-size: 2rem;
-            margin: 0;
-        }
-
-        .admin-container {
-            max-width: 1400px;
-            margin: 30px auto;
-            padding: 0 20px;
-        }
-
+$extra_styles = '
+<style>
         .testimonios-card {
             background: white;
             border-radius: 15px;
@@ -73,27 +40,18 @@ if (!isset($_SESSION['admin_logged_in']) || !$_SESSION['admin_logged_in']) {
         .btn-accion {
             margin: 0 5px;
         }
-    </style>
-</head>
-<body>
-    <!-- Navbar -->
-    <nav class="navbar-admin">
-        <div class="container-fluid">
-            <div class="d-flex justify-content-between align-items-center w-100">
-                <h1 class="navbar-title">FLORES ELNATH - Testimonios</h1>
-                <div>
-                    <a href="index.php" class="btn btn-light me-2">
-                        <i class="bi bi-arrow-left"></i> Volver al Dashboard
-                    </a>
-                    <a href="logout.php" class="btn btn-outline-light">
-                        <i class="bi bi-box-arrow-right"></i> Cerrar Sesión
-                    </a>
-                </div>
-            </div>
-        </div>
-    </nav>
+</style>
+';
 
-    <div class="admin-container">
+include 'admin_header.php';
+?>
+
+<!-- Contenido de la página -->
+<div class="admin-header">
+    <div class="container">
+        <h1><i class="bi bi-chat-quote"></i> Gestión de Testimonios</h1>
+    </div>
+</div>
         <!-- Botón para crear nuevo testimonio -->
         <div class="mb-4">
             <button class="btn btn-primary btn-lg" onclick="mostrarFormularioCrear()">
@@ -161,8 +119,9 @@ if (!isset($_SESSION['admin_logged_in']) || !$_SESSION['admin_logged_in']) {
         </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
+<?php
+$extra_scripts = <<<'EOT'
+<script>
         let editandoId = null;
 
         // Cargar testimonios al inicio
@@ -431,6 +390,8 @@ if (!isset($_SESSION['admin_logged_in']) || !$_SESSION['admin_logged_in']) {
                 alert('Error al eliminar el testimonio');
             }
         }
-    </script>
-</body>
-</html>
+</script>
+EOT;
+
+include 'admin_footer.php';
+?>

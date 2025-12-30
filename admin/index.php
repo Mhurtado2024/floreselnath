@@ -256,62 +256,67 @@ if (!isset($_SESSION['admin_logged_in'])) {
     </nav>
 
     <div class="admin-container">
-        <!-- Navegación por pestañas -->
-        <ul class="nav nav-tabs mb-4" id="adminTabs" role="tablist">
-            <li class="nav-item" role="presentation">
-                <button class="nav-link active" id="dashboard-tab" data-bs-toggle="tab" data-bs-target="#dashboard" type="button">
+        <!-- Navegación por menú -->
+        <ul class="nav nav-tabs mb-4" id="adminTabs">
+            <li class="nav-item">
+                <a class="nav-link active" href="index.php">
                     <i class="bi bi-speedometer2"></i> Dashboard
-                </button>
+                </a>
             </li>
-            <li class="nav-item" role="presentation">
-                <button class="nav-link" id="visitas-tab" data-bs-toggle="tab" data-bs-target="#visitas" type="button">
+            <li class="nav-item">
+                <a class="nav-link" href="pedidos.php">
+                    <i class="bi bi-cart-check"></i> Pedidos
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="clientes.php">
+                    <i class="bi bi-people"></i> Clientes
+                </a>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" id="visitas-tab" data-bs-toggle="tab" data-bs-target="#visitas" type="button" role="tab">
                     <i class="bi bi-eye"></i> Visitas
                 </button>
             </li>
-            <li class="nav-item" role="presentation">
-                <button class="nav-link" id="pedidos-tab" data-bs-toggle="tab" data-bs-target="#pedidos" type="button">
-                    <i class="bi bi-cart-check"></i> Pedidos
-                </button>
+            <li class="nav-item">
+                <a class="nav-link" href="productos.php">
+                    <i class="bi bi-box"></i> Productos
+                </a>
             </li>
-            <li class="nav-item" role="presentation">
-                <button class="nav-link" id="reportes-tab" data-bs-toggle="tab" data-bs-target="#reportes" type="button">
-                    <i class="bi bi-graph-up"></i> Reportes de Ventas
-                </button>
-            </li>
-            <li class="nav-item" role="presentation">
-                <button class="nav-link" id="clientes-tab" data-bs-toggle="tab" data-bs-target="#clientes" type="button">
-                    <i class="bi bi-people"></i> Clientes
-                </button>
-            </li>
-            <li class="nav-item" role="presentation">
+            <li class="nav-item">
                 <a class="nav-link" href="terapias.php">
                     <i class="bi bi-heart-pulse"></i> Terapias
                 </a>
             </li>
-            <li class="nav-item" role="presentation">
+            <li class="nav-item">
                 <a class="nav-link" href="talleres.php">
                     <i class="bi bi-clipboard-check"></i> Talleres
                 </a>
             </li>
-            <li class="nav-item" role="presentation">
-                <a class="nav-link" href="tienda.php">
-                    <i class="bi bi-shop"></i> Tienda
+            <li class="nav-item">
+                <a class="nav-link" href="carrusel.php">
+                    <i class="bi bi-images"></i> Carrusel
                 </a>
             </li>
-            <li class="nav-item" role="presentation">
+            <li class="nav-item">
+                <a class="nav-link" href="cupones.php">
+                    <i class="bi bi-tag"></i> Cupones
+                </a>
+            </li>
+            <li class="nav-item">
                 <a class="nav-link" href="testimonios.php">
                     <i class="bi bi-chat-quote"></i> Testimonios
                 </a>
             </li>
-            <li class="nav-item" role="presentation">
+            <li class="nav-item">
                 <a class="nav-link" href="videos.php">
                     <i class="bi bi-play-circle"></i> Videos
                 </a>
             </li>
-            <li class="nav-item" role="presentation">
-                <button class="nav-link" id="carrusel-tab" data-bs-toggle="tab" data-bs-target="#carrusel" type="button">
-                    <i class="bi bi-images"></i> Carrusel
-                </button>
+            <li class="nav-item">
+                <a class="nav-link" href="usuarios.php">
+                    <i class="bi bi-person-gear"></i> Usuarios
+                </a>
             </li>
         </ul>
 
@@ -1919,6 +1924,14 @@ if (!isset($_SESSION['admin_logged_in'])) {
                 carruselTab.addEventListener('shown.bs.tab', function() {
                     cargarConfigSeccionesCarrusel();
                     cargarCarrusel();
+                });
+            }
+
+            // Event listener para cuando se cambia de tab a visitas
+            const visitasTab = document.getElementById('visitas-tab');
+            if (visitasTab) {
+                visitasTab.addEventListener('shown.bs.tab', function() {
+                    cargarEstadisticasVisitas();
                 });
             }
         });
