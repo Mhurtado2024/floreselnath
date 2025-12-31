@@ -52,3 +52,4 @@ phpunit.xml
 # Cache
 cache/
 *.cache
+nul

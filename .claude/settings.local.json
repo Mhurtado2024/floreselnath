@@ -76,7 +76,12 @@
       "Bash(C:xamppphpphp.exe -r \"require ''C:\\xampp\\htdocs\\FloresElnath\\config\\database.php''; $pdo = getDBConnection(); $result = $pdo->query(''SHOW TABLES LIKE \"\"talleres\"\"''); echo ($result->rowCount() > 0) ? ''La tabla talleres existe'' : ''La tabla talleres NO existe'';\")",
       "Bash(ls:*)",
       "Bash(python fix_header_css.py:*)",
-      "Bash(python3:*)"
+      "Bash(python3:*)",
+      "Bash(dir sqlcreate_cupones_table.sql configcupones.php configemail_cupones.php cronenviar_recordatorios_cupones.php SISTEMA_CUPONES_README.md)",
+      "Bash(git rm:*)",
+      "Bash(del .\\nul)",
+      "Bash(git reset:*)",
+      "Bash(cat:*)"
     ]
   }
 }

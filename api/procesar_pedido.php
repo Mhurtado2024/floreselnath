@@ -3,6 +3,7 @@ require_once '../config/session.php';
 header('Content-Type: application/json');
 require_once '../config/stored_procedures.php';
 require_once '../config/email.php';
+require_once '../config/cupones.php';
 
 try {
     // Leer datos del pedido
@@ -36,8 +37,21 @@ try {
         $subtotal += $item['precio_unitario'] * $item['cantidad_items'];
     }
 
+    // Procesar cupón de descuento si existe
+    $cuponId = null;
+    $descuentoCupon = 0;
+    $codigoCupon = null;
+
+    if (isset($input['cupon']) && !empty($input['cupon']) && isset($input['cupon']['cupon_id'])) {
+        $cuponId = intval($input['cupon']['cupon_id']);
+        $descuentoCupon = floatval($input['cupon']['monto_descuento']);
+        $codigoCupon = $input['cupon']['codigo'];
+
+        error_log("Cupón aplicado en pedido: $codigoCupon - Descuento: $descuentoCupon");
+    }
+
     $costoEnvio = $input['tipo_entrega'] === 'domicilio' ? floatval($input['costo_envio']) : 0;
-    $total = $subtotal + $costoEnvio;
+    $total = $subtotal - $descuentoCupon + $costoEnvio;
 
     // Determinar método de pago
     $metodoPago = $input['metodo_pago'] ?? 'mercadopago';
@@ -74,6 +88,16 @@ try {
         ]);
     }
 
+    // Marcar cupón como usado si se aplicó uno
+    if ($cuponId) {
+        $cuponUsado = usarCupon($cuponId, $pedidoId);
+        if ($cuponUsado) {
+            error_log("Cupón marcado como usado: $codigoCupon para pedido $pedidoId");
+        } else {
+            error_log("Error al marcar cupón como usado: $codigoCupon");
+        }
+    }
+
     // IMPORTANTE: Solo enviar email si es transferencia bancaria
     // Si es Mercado Pago, el email se enviará cuando el pago sea confirmado (vía webhook)
     if ($metodoPago === 'transferencia') {
@@ -87,7 +111,9 @@ try {
             $costoEnvio,
             $total,
             $input['tipo_entrega'],
-            $metodoPago
+            $metodoPago,
+            $descuentoCupon,
+            $codigoCupon
         );
 
         // Enviar notificación al administrador
@@ -168,9 +194,9 @@ try {
 /**
  * Envía correo de confirmación al cliente
  */
-function enviarEmailPedidoCliente($email, $nombreCliente, $numeroPedido, $items, $subtotal, $costoEnvio, $total, $tipoEntrega, $metodoPago) {
+function enviarEmailPedidoCliente($email, $nombreCliente, $numeroPedido, $items, $subtotal, $costoEnvio, $total, $tipoEntrega, $metodoPago, $descuentoCupon = 0, $codigoCupon = null) {
     $asunto = "Pedido Confirmado - $numeroPedido - Terapias Elnath";
-    $mensaje = generarEmailPedido($nombreCliente, $numeroPedido, $items, $subtotal, $costoEnvio, $total, $tipoEntrega, $metodoPago);
+    $mensaje = generarEmailPedido($nombreCliente, $numeroPedido, $items, $subtotal, $costoEnvio, $total, $tipoEntrega, $metodoPago, $descuentoCupon, $codigoCupon);
 
     $resultado = enviarCorreo($email, $asunto, $mensaje, true);
 

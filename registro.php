@@ -54,6 +54,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['register'])) {
                 if ($stmt->execute([$nombre, $email, $telefono, $password_hash])) {
                     $user_id = $pdo->lastInsertId();
 
+                    // Crear cupón de bienvenida
+                    require_once 'config/cupones.php';
+                    $cupon = crearCuponBienvenida($user_id);
+
+                    // Enviar email de bienvenida con cupón
+                    if ($cupon) {
+                        require_once 'config/email_cupones.php';
+                        enviarEmailBienvenidaCupon(
+                            $email,
+                            $nombre,
+                            $cupon['codigo'],
+                            $cupon['descuento'],
+                            $cupon['fecha_expiracion']
+                        );
+                    }
+
                     // Login automático después del registro
                     $_SESSION['user_logged_in'] = true;
                     $_SESSION['user_id'] = $user_id;

@@ -163,7 +163,7 @@ function enviarCorreoSMTP($destinatario, $asunto, $mensaje, $esHTML = true) {
 /**
  * Plantilla HTML para correos de pedido
  */
-function generarEmailPedido($nombreCliente, $numeroPedido, $items, $subtotal, $costoEnvio, $total, $tipoEntrega, $metodoPago = 'mercadopago') {
+function generarEmailPedido($nombreCliente, $numeroPedido, $items, $subtotal, $costoEnvio, $total, $tipoEntrega, $metodoPago = 'mercadopago', $descuentoCupon = 0, $codigoCupon = null) {
     $itemsHTML = '';
     foreach ($items as $item) {
         // Calcular cantidad y subtotal según estructura del carrito
@@ -261,7 +261,12 @@ function generarEmailPedido($nombreCliente, $numeroPedido, $items, $subtotal, $c
                         <tr>
                             <td colspan='3' style='padding: 10px; text-align: right;'><strong>Subtotal:</strong></td>
                             <td style='padding: 10px; text-align: right;'>$" . number_format($subtotal, 0, ',', '.') . "</td>
-                        </tr>
+                        </tr>" .
+                        ($descuentoCupon > 0 ? "
+                        <tr style='color: #28a745;'>
+                            <td colspan='3' style='padding: 10px; text-align: right;'><strong>🎁 Descuento (Cupón: {$codigoCupon}):</strong></td>
+                            <td style='padding: 10px; text-align: right;'><strong>-$" . number_format($descuentoCupon, 0, ',', '.') . "</strong></td>
+                        </tr>" : "") . "
                         <tr>
                             <td colspan='3' style='padding: 10px; text-align: right;'><strong>Envío:</strong></td>
                             <td style='padding: 10px; text-align: right;'>$" . number_format($costoEnvio, 0, ',', '.') . "</td>

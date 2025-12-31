@@ -220,6 +220,34 @@ $googleMapsApiKey = getGoogleMapsApiKey();
                         <strong id="resumen-subtotal">$0</strong>
                     </div>
 
+                    <!-- Sección de cupón de descuento -->
+                    <div class="cupon-section" style="margin: 20px 0; padding: 15px; background: #f8f9fa; border-radius: 10px;">
+                        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                            <i class="bi bi-gift" style="font-size: 1.2rem; color: #667eea;"></i>
+                            <strong style="color: #667eea;">¿Tienes un cupón de descuento?</strong>
+                        </div>
+                        <div style="display: flex; gap: 10px;">
+                            <input type="text"
+                                   id="codigo-cupon"
+                                   class="form-control"
+                                   placeholder="Ingresa tu código"
+                                   style="text-transform: uppercase;"
+                                   maxlength="30">
+                            <button class="btn btn-primary"
+                                    onclick="aplicarCupon()"
+                                    id="btn-aplicar-cupon"
+                                    style="white-space: nowrap;">
+                                Aplicar
+                            </button>
+                        </div>
+                        <div id="cupon-mensaje" style="margin-top: 10px; font-size: 0.9rem;"></div>
+                    </div>
+
+                    <div class="resumen-item" id="descuento-item" style="display: none; color: #28a745;">
+                        <span><i class="bi bi-gift-fill"></i> Descuento (<span id="descuento-porcentaje">0</span>%):</span>
+                        <strong id="resumen-descuento">-$0</strong>
+                    </div>
+
                     <div class="resumen-item" id="costo-envio-item" style="display: none;">
                         <span>Costo de Envío:</span>
                         <strong id="resumen-envio">$0</strong>
@@ -252,6 +280,9 @@ $googleMapsApiKey = getGoogleMapsApiKey();
         let costoEnvio = 0;
         let tipoEntrega = 'retiro';
         let metodoPago = 'mercadopago';
+        let cuponAplicado = null;
+        let descuentoPorcentaje = 0;
+        let montoDescuento = 0;
 
         async function cargarResumen() {
             try {
@@ -377,8 +408,99 @@ $googleMapsApiKey = getGoogleMapsApiKey();
             }
         }
 
+        async function aplicarCupon() {
+            const codigoCupon = document.getElementById('codigo-cupon').value.trim().toUpperCase();
+            const btnAplicar = document.getElementById('btn-aplicar-cupon');
+            const mensajeDiv = document.getElementById('cupon-mensaje');
+
+            if (!codigoCupon) {
+                mensajeDiv.innerHTML = '<span style="color: #dc3545;"><i class="bi bi-exclamation-circle"></i> Ingresa un código de cupón</span>';
+                return;
+            }
+
+            // Deshabilitar botón mientras se valida
+            btnAplicar.disabled = true;
+            btnAplicar.textContent = 'Validando...';
+            mensajeDiv.innerHTML = '<span style="color: #666;"><i class="bi bi-hourglass-split"></i> Validando cupón...</span>';
+
+            try {
+                const response = await fetch('api/validar_cupon.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ codigo: codigoCupon })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    // Cupón válido
+                    cuponAplicado = {
+                        codigo: data.codigo,
+                        cupon_id: data.cupon_id,
+                        descuento: data.descuento
+                    };
+                    descuentoPorcentaje = data.descuento;
+
+                    mensajeDiv.innerHTML = `<span style="color: #28a745;"><i class="bi bi-check-circle-fill"></i> Cupón aplicado: <strong>${data.descuento}% de descuento</strong></span>`;
+
+                    // Deshabilitar campo y cambiar botón a "Quitar"
+                    document.getElementById('codigo-cupon').disabled = true;
+                    btnAplicar.textContent = 'Quitar';
+                    btnAplicar.onclick = quitarCupon;
+                    btnAplicar.classList.remove('btn-primary');
+                    btnAplicar.classList.add('btn-danger');
+
+                    actualizarTotales();
+                } else {
+                    // Cupón inválido
+                    mensajeDiv.innerHTML = `<span style="color: #dc3545;"><i class="bi bi-exclamation-triangle"></i> ${data.error}</span>`;
+                    btnAplicar.disabled = false;
+                    btnAplicar.textContent = 'Aplicar';
+                }
+
+            } catch (error) {
+                console.error('Error al validar cupón:', error);
+                mensajeDiv.innerHTML = '<span style="color: #dc3545;"><i class="bi bi-exclamation-triangle"></i> Error al validar el cupón</span>';
+                btnAplicar.disabled = false;
+                btnAplicar.textContent = 'Aplicar';
+            }
+        }
+
+        function quitarCupon() {
+            cuponAplicado = null;
+            descuentoPorcentaje = 0;
+            montoDescuento = 0;
+
+            document.getElementById('codigo-cupon').value = '';
+            document.getElementById('codigo-cupon').disabled = false;
+            document.getElementById('cupon-mensaje').innerHTML = '';
+
+            const btnAplicar = document.getElementById('btn-aplicar-cupon');
+            btnAplicar.textContent = 'Aplicar';
+            btnAplicar.onclick = aplicarCupon;
+            btnAplicar.classList.remove('btn-danger');
+            btnAplicar.classList.add('btn-primary');
+            btnAplicar.disabled = false;
+
+            actualizarTotales();
+        }
+
         function actualizarTotales() {
             document.getElementById('resumen-subtotal').textContent = '$' + formatearPrecio(subtotal);
+
+            // Mostrar descuento si hay cupón aplicado
+            const descuentoItem = document.getElementById('descuento-item');
+            if (cuponAplicado && descuentoPorcentaje > 0) {
+                montoDescuento = Math.round(subtotal * (descuentoPorcentaje / 100));
+                descuentoItem.style.display = 'flex';
+                document.getElementById('descuento-porcentaje').textContent = descuentoPorcentaje;
+                document.getElementById('resumen-descuento').textContent = '-$' + formatearPrecio(montoDescuento);
+            } else {
+                descuentoItem.style.display = 'none';
+                montoDescuento = 0;
+            }
 
             const costoEnvioItem = document.getElementById('costo-envio-item');
             if (tipoEntrega === 'domicilio' && costoEnvio > 0) {
@@ -388,7 +510,7 @@ $googleMapsApiKey = getGoogleMapsApiKey();
                 costoEnvioItem.style.display = 'none';
             }
 
-            const total = subtotal + costoEnvio;
+            const total = subtotal - montoDescuento + costoEnvio;
             document.getElementById('resumen-total').textContent = '$' + formatearPrecio(total);
         }
 
@@ -433,7 +555,13 @@ $googleMapsApiKey = getGoogleMapsApiKey();
                     notas: document.getElementById('notas').value,
                     costo_envio: costoEnvio,
                     subtotal: subtotal,
-                    metodo_pago: metodoPago
+                    metodo_pago: metodoPago,
+                    cupon: cuponAplicado ? {
+                        cupon_id: cuponAplicado.cupon_id,
+                        codigo: cuponAplicado.codigo,
+                        descuento: descuentoPorcentaje,
+                        monto_descuento: montoDescuento
+                    } : null
                 };
 
                 const response = await fetch('api/procesar_pedido.php', {
