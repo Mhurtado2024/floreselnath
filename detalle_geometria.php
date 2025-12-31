@@ -1,7 +1,7 @@
 <?php
 // Iniciar sesión al principio del archivo para evitar warnings
 if (session_status() === PHP_SESSION_NONE) {
-    session_start();
+    require_once 'config/session.php';
 }
 ?>
 <!DOCTYPE html>
@@ -13,6 +13,7 @@ if (session_status() === PHP_SESSION_NONE) {
     <meta name="description" content="La Geometría Sagrada utiliza figuras y patrones geométricos para conectar con energías universales.">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/global/header.css">
     <link href="css/styles.css" rel="stylesheet">
     <style>
         main h1 {

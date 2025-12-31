@@ -1,7 +1,7 @@
 <?php
 // Iniciar sesión al principio del archivo para evitar warnings
 if (session_status() === PHP_SESSION_NONE) {
-    session_start();
+    require_once 'config/session.php';
 }
 
 require_once 'config/database.php';
@@ -28,6 +28,7 @@ try {
     <link rel="icon" type="image/png" href="img/logo3.png"/>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/global/header.css">
     <link href="css/styles.css" rel="stylesheet">
     <link href="css/pages/talleres.css" rel="stylesheet">
 </head>

@@ -3,7 +3,7 @@ require_once 'config/session.php';
 
 // Si ya está logueado, redirigir al inicio
 if (isset($_SESSION['user_logged_in']) && $_SESSION['user_logged_in']) {
-    header('Location: index.php');
+    header('Location: index');
     exit;
 }
 
@@ -41,7 +41,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['register'])) {
             $stmt->execute([$email]);
 
             if ($stmt->fetch()) {
-                $error = 'Este email ya está registrado. <a href="login.php">Inicia sesión aquí</a>.';
+                $error = 'Este email ya está registrado. <a href="login">Inicia sesión aquí</a>.';
             } else {
                 // Crear usuario
                 $password_hash = password_hash($password, PASSWORD_BCRYPT);
@@ -61,7 +61,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['register'])) {
                     $_SESSION['user_email'] = $email;
 
                     // Redirigir al inicio con mensaje de bienvenida
-                    header('Location: index.php?registro=exitoso');
+                    header('Location: index?registro=exitoso');
                     exit;
                 } else {
                     $error = 'Error al crear la cuenta. Por favor, intenta nuevamente.';
@@ -79,8 +79,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['register'])) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= $page_title ?></title>
+    <link rel="icon" type="image/png" href="img/logo3.png"/>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/global/header.css">
     <link rel="stylesheet" href="css/global/styles.css">
     <style>
         .register-container {
@@ -182,7 +184,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['register'])) {
                                     <i class="bi bi-person"></i> Nombre Completo <span class="text-danger">*</span>
                                 </label>
                                 <input type="text" class="form-control" id="nombre" name="nombre"
-                                       placeholder="Tu nombre completo" required
+                                       placeholder="Tu nombre" required
                                        value="<?= htmlspecialchars($_POST['nombre'] ?? '') ?>">
                             </div>
 

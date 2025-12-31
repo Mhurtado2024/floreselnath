@@ -38,8 +38,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['login'])) {
                 $stmt = $pdo->prepare("UPDATE usuarios SET ultimo_acceso = NOW() WHERE id = ?");
                 $stmt->execute([$user['id']]);
 
-                // Redirigir a la página anterior o al inicio
-                $redirect = $_GET['redirect'] ?? 'index.php';
+                // Redirigir a la página anterior o al inicio con mensaje de éxito
+                $redirect = $_GET['redirect'] ?? 'index';
+                // Limpiar la extensión .php si viene en el redirect
+                $redirect = str_replace('.php', '', $redirect);
+                if (strpos($redirect, '?') !== false) {
+                    $redirect .= '&login=exitoso';
+                } else {
+                    $redirect .= '?login=exitoso';
+                }
                 header('Location: ' . $redirect);
                 exit;
             } else {
@@ -57,8 +64,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['login'])) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= $page_title ?></title>
+    <link rel="icon" type="image/png" href="img/logo3.png"/>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/global/header.css">
     <link rel="stylesheet" href="css/global/styles.css">
     <style>
         .login-container {

@@ -1,8 +1,6 @@
 <?php
-// Iniciar sesión si no está iniciada
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
+// Usar configuración centralizada de sesiones
+require_once __DIR__ . '/config/session.php';
 
 // Calcular cantidad de items en el carrito
 $cantidadCarrito = 0;
@@ -25,7 +23,7 @@ if (isset($_SESSION['carrito']) && is_array($_SESSION['carrito'])) {
       <div class="row align-items-center">
         <!-- Logo -->
         <div class="col-6 col-md-3">
-          <a class="navbar-brand d-flex align-items-center" href="index.php">
+          <a class="navbar-brand d-flex align-items-center" href="index">
             <img src="img/logo3.png" alt="Terapias Elnath Logo" class="header-logo me-2">
             <span class="brand-text d-none d-md-inline">TERAPIAS ELNATH</span>
           </a>
@@ -33,7 +31,7 @@ if (isset($_SESSION['carrito']) && is_array($_SESSION['carrito'])) {
 
         <!-- Buscador -->
         <div class="col-12 col-md-5 order-3 order-md-2 mt-2 mt-md-0">
-          <form action="busqueda.php" method="GET" class="search-form">
+          <form action="busqueda" method="GET" class="search-form">
             <div class="input-group">
               <input type="text" name="q" class="form-control search-input" placeholder="Buscar productos, terapias, talleres..." required>
               <button class="btn btn-search" type="submit">
@@ -49,31 +47,31 @@ if (isset($_SESSION['carrito']) && is_array($_SESSION['carrito'])) {
             <?php if (isset($_SESSION['user_logged_in']) && $_SESSION['user_logged_in']): ?>
               <!-- Usuario logueado -->
               <div class="dropdown">
-                <button class="btn btn-user dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                <button class="btn btn-user dropdown-toggle" type="button" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
                   <i class="bi bi-person-circle"></i>
                   <span class="d-none d-md-inline"><?= htmlspecialchars($_SESSION['user_name'] ?? 'Usuario') ?></span>
                 </button>
-                <ul class="dropdown-menu dropdown-menu-end">
-                  <li><a class="dropdown-item" href="mi-cuenta.php"><i class="bi bi-person"></i> Mi Cuenta</a></li>
-                  <li><a class="dropdown-item" href="mis-pedidos.php"><i class="bi bi-box"></i> Mis Pedidos</a></li>
+                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                  <li><a class="dropdown-item" href="mi-cuenta"><i class="bi bi-person"></i> Mi Cuenta</a></li>
+                  <li><a class="dropdown-item" href="mis-pedidos"><i class="bi bi-box"></i> Mis Pedidos</a></li>
                   <li><hr class="dropdown-divider"></li>
-                  <li><a class="dropdown-item" href="logout.php"><i class="bi bi-box-arrow-right"></i> Cerrar Sesión</a></li>
+                  <li><a class="dropdown-item text-danger" href="logout"><i class="bi bi-box-arrow-right"></i> Cerrar Sesión</a></li>
                 </ul>
               </div>
             <?php else: ?>
               <!-- No logueado -->
-              <a href="login.php" class="btn btn-outline-light btn-sm">
+              <a href="login" class="btn btn-outline-light btn-sm">
                 <i class="bi bi-box-arrow-in-right"></i>
                 <span class="d-none d-md-inline">Iniciar Sesión</span>
               </a>
-              <a href="registro.php" class="btn btn-light btn-sm">
+              <a href="registro" class="btn btn-light btn-sm">
                 <i class="bi bi-person-plus"></i>
                 <span class="d-none d-md-inline">Registrarse</span>
               </a>
             <?php endif; ?>
 
             <!-- Carrito -->
-            <a class="btn btn-cart position-relative" href="carrito.php">
+            <a class="btn btn-cart position-relative" href="carrito">
               <i class="bi bi-cart3"></i>
               <?php if ($cantidadCarrito > 0): ?>
                 <span class="cart-badge-new"><?php echo $cantidadCarrito; ?></span>
@@ -112,27 +110,27 @@ if (isset($_SESSION['carrito']) && is_array($_SESSION['carrito'])) {
     <div class="collapse navbar-collapse" id="mainMenu">
       <ul class="nav-menu">
         <li class="nav-item">
-          <a class="nav-link" href="index.php">
+          <a class="nav-link" href="index">
             <i class="bi bi-house-door"></i> Inicio
           </a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" href="tienda.php">
+          <a class="nav-link" href="tienda">
             <i class="bi bi-shop"></i> Tienda
           </a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" href="terapias.php">
+          <a class="nav-link" href="terapias">
             <i class="bi bi-calendar-check"></i> Terapias
           </a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" href="talleres.php">
+          <a class="nav-link" href="talleres">
             <i class="bi bi-book"></i> Talleres
           </a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" href="contacto.php">
+          <a class="nav-link" href="contacto">
             <i class="bi bi-envelope"></i> Contacto
           </a>
         </li>
@@ -140,6 +138,3 @@ if (isset($_SESSION['carrito']) && is_array($_SESSION['carrito'])) {
     </div>
   </div>
 </nav>
-
-<!-- Header Styles -->
-<link rel="stylesheet" href="css/global/header.css">

@@ -74,7 +74,9 @@
       "Bash(C:\\xampp\\php\\php.exe:*)",
       "Bash(/c/xampp/php/php.exe:*)",
       "Bash(C:xamppphpphp.exe -r \"require ''C:\\xampp\\htdocs\\FloresElnath\\config\\database.php''; $pdo = getDBConnection(); $result = $pdo->query(''SHOW TABLES LIKE \"\"talleres\"\"''); echo ($result->rowCount() > 0) ? ''La tabla talleres existe'' : ''La tabla talleres NO existe'';\")",
-      "Bash(ls:*)"
+      "Bash(ls:*)",
+      "Bash(python fix_header_css.py:*)",
+      "Bash(python3:*)"
     ]
   }
 }

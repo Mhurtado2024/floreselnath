@@ -75,5 +75,44 @@
 
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// Inicializar todos los dropdowns de Bootstrap
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('Inicializando dropdowns...');
+
+    // Método 1: Inicialización automática de Bootstrap
+    var dropdownElementList = [].slice.call(document.querySelectorAll('[data-bs-toggle="dropdown"]'));
+    console.log('Dropdowns encontrados:', dropdownElementList.length);
+
+    var dropdownList = dropdownElementList.map(function(dropdownToggleEl) {
+        return new bootstrap.Dropdown(dropdownToggleEl);
+    });
+
+    // Método 2: Forzar click manual en el dropdown del usuario
+    const userDropdown = document.getElementById('userDropdown');
+    if (userDropdown) {
+        console.log('User dropdown encontrado, agregando listener manual');
+        userDropdown.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            const menu = this.nextElementSibling;
+            if (menu && menu.classList.contains('dropdown-menu')) {
+                menu.classList.toggle('show');
+                console.log('Toggled dropdown menu, show:', menu.classList.contains('show'));
+            }
+        });
+
+        // Cerrar al hacer click fuera
+        document.addEventListener('click', function(e) {
+            if (!userDropdown.contains(e.target)) {
+                const menu = userDropdown.nextElementSibling;
+                if (menu && menu.classList.contains('show')) {
+                    menu.classList.remove('show');
+                }
+            }
+        });
+    }
+});
+</script>
 </body>
 </html>

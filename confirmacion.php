@@ -1,7 +1,7 @@
 <?php
 // Iniciar sesión al principio del archivo para evitar warnings
 if (session_status() === PHP_SESSION_NONE) {
-    session_start();
+    require_once 'config/session.php';
 }
 ?>
 <!DOCTYPE html>
@@ -12,6 +12,7 @@ if (session_status() === PHP_SESSION_NONE) {
     <title>Pedido Confirmado - Terapias Elnath</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/global/header.css">
     <style>
         body {
             background: url('img/flores/fondo.jpg') no-repeat center center fixed;

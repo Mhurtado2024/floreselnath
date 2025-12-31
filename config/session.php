@@ -29,7 +29,25 @@ if (!session_id()) {
     ini_set('session.cookie_httponly', 1); // Seguridad
     ini_set('session.use_only_cookies', 1); // Solo usar cookies
 
+    // IMPORTANTE: Configurar cookie path y domain para que funcione en todas las páginas
+    ini_set('session.cookie_path', '/');
+    ini_set('session.cookie_domain', ''); // Dejar vacío para localhost
+    ini_set('session.cookie_samesite', 'Lax'); // Permitir cookies en navegación normal
+
+    // Configurar nombre de sesión único
+    session_name('FLORESELNATH_SESSION');
+
     // Iniciar sesión
     session_start();
+
+    // Regenerar ID de sesión periódicamente por seguridad (solo si ya hay sesión activa)
+    if (isset($_SESSION['last_regeneration'])) {
+        if (time() - $_SESSION['last_regeneration'] > 1800) { // Cada 30 minutos
+            session_regenerate_id(true);
+            $_SESSION['last_regeneration'] = time();
+        }
+    } else {
+        $_SESSION['last_regeneration'] = time();
+    }
 }
 ?>

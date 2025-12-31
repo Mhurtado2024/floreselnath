@@ -9,8 +9,9 @@
 <!-- Favicon -->
 <link rel="icon" type="image/png" href="img/logo3.png"/>
 <!-- Bootstrap CSS -->
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"/>
+<link href="css/global/header.css" rel="stylesheet"/>
 <link href="css/styles.css" rel="stylesheet"/>
 <link href="css/index-custom.css" rel="stylesheet"/>
 </head>
@@ -24,6 +25,57 @@ registrarVisita('index');
 ?>
 
 <main class="container mt-5 text-center">
+
+  <?php if (isset($_GET['logout']) && $_GET['logout'] === 'exitoso'): ?>
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+      <i class="bi bi-check-circle-fill"></i> Has cerrado sesión exitosamente.
+      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+  <?php endif; ?>
+
+  <?php if (isset($_GET['login']) && $_GET['login'] === 'exitoso'): ?>
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+      <i class="bi bi-check-circle-fill"></i> ¡Bienvenido de vuelta, <?= htmlspecialchars($_SESSION['user_name'] ?? 'Usuario') ?>!
+      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+  <?php endif; ?>
+
+  <?php if (isset($_GET['registro']) && $_GET['registro'] === 'exitoso'): ?>
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+      <i class="bi bi-check-circle-fill"></i> ¡Cuenta creada exitosamente! Bienvenido/a, <?= htmlspecialchars($_SESSION['user_name'] ?? 'Usuario') ?>!
+      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+  <?php endif; ?>
+
+  <?php if (isset($_GET['password_reset']) && $_GET['password_reset'] === 'exitoso'): ?>
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+      <i class="bi bi-check-circle-fill"></i> ¡Contraseña restablecida exitosamente! Bienvenido/a de vuelta, <?= htmlspecialchars($_SESSION['user_name'] ?? 'Usuario') ?>!
+      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+  <?php endif; ?>
+
+  <!-- Banner de Registro con Cupón de Descuento -->
+  <?php if (!isset($_SESSION['user_logged_in']) || !$_SESSION['user_logged_in']): ?>
+    <div class="mb-4" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 25px 30px; border-radius: 20px; box-shadow: 0 8px 30px rgba(102, 126, 234, 0.3); position: relative; overflow: hidden;">
+      <div style="position: absolute; top: -20px; right: -20px; font-size: 120px; opacity: 0.1;">🎁</div>
+      <div class="row align-items-center">
+        <div class="col-md-8 text-white text-md-start text-center mb-3 mb-md-0">
+          <h3 style="font-weight: 700; margin-bottom: 10px; font-size: 1.5rem;">
+            <i class="bi bi-gift-fill"></i> ¡REGISTRATE Y OBTÉN 10% DE DESCUENTO!
+          </h3>
+          <p style="margin-bottom: 0; font-size: 1.1rem; opacity: 0.95;">
+            Al crear tu cuenta, recibirás un <strong>cupón del 10%</strong> válido en todos los productos de nuestra tienda y terapias. ¡No te lo pierdas!
+          </p>
+        </div>
+        <div class="col-md-4 text-center">
+          <a href="registro" class="btn btn-light btn-lg" style="font-weight: 700; padding: 12px 30px; border-radius: 50px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); transition: all 0.3s ease;">
+            <i class="bi bi-person-plus-fill"></i> Registrarme Ahora
+          </a>
+        </div>
+      </div>
+    </div>
+  <?php endif; ?>
+
   <!-- Logo -->
   <div class="logo-container">
     <img src="img/logo3.png" alt="Logo Terapias Elnath" class="logo-main">

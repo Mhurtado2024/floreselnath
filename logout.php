@@ -20,6 +20,6 @@ if (!empty($carrito)) {
 }
 
 // Redirigir al inicio
-header('Location: index.php?logout=exitoso');
+header('Location: index?logout=exitoso');
 exit;
 ?>
