@@ -29,10 +29,12 @@ try {
                 echo json_encode(['success' => false, 'message' => 'Producto no encontrado']);
             }
         } else {
-            // Obtener todos los productos
+            // Obtener todos los productos con tipo de producto
             $stmt = $pdo->query("
-                SELECT * FROM productos
-                ORDER BY activo DESC, categoria ASC, nombre ASC
+                SELECT p.*, tp.nombre as tipo_producto_nombre
+                FROM productos p
+                LEFT JOIN tipos_producto tp ON p.tipo_producto_id = tp.id
+                ORDER BY tp.orden ASC, p.activo DESC, p.nombre ASC
             ");
             $productos = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
@@ -44,6 +46,7 @@ try {
     elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $id = $_POST['id'] ?? null;
         $nombre = $_POST['nombre'] ?? '';
+        $tipo_producto_id = !empty($_POST['tipo_producto_id']) ? intval($_POST['tipo_producto_id']) : null;
         $categoria = $_POST['categoria'] ?? '';
         $descripcion = $_POST['descripcion'] ?? '';
         $precio_1 = floatval($_POST['precio_1'] ?? 0);
@@ -112,14 +115,14 @@ try {
             if ($imagenPath) {
                 $stmt = $pdo->prepare("
                     UPDATE productos
-                    SET nombre = ?, descripcion = ?, imagen = ?, categoria = ?,
+                    SET nombre = ?, descripcion = ?, imagen = ?, tipo_producto_id = ?, categoria = ?,
                         precio_1 = ?, precio_2 = ?, precio_3 = ?,
                         cantidad_1 = ?, cantidad_2 = ?, cantidad_3 = ?,
                         stock = ?, activo = ?
                     WHERE id = ?
                 ");
                 $stmt->execute([
-                    $nombre, $descripcion, $imagenPath, $categoria,
+                    $nombre, $descripcion, $imagenPath, $tipo_producto_id, $categoria,
                     $precio_1, $precio_2, $precio_3,
                     $cantidad_1, $cantidad_2, $cantidad_3,
                     $stock, $activo, $id
@@ -127,14 +130,14 @@ try {
             } else {
                 $stmt = $pdo->prepare("
                     UPDATE productos
-                    SET nombre = ?, descripcion = ?, categoria = ?,
+                    SET nombre = ?, descripcion = ?, tipo_producto_id = ?, categoria = ?,
                         precio_1 = ?, precio_2 = ?, precio_3 = ?,
                         cantidad_1 = ?, cantidad_2 = ?, cantidad_3 = ?,
                         stock = ?, activo = ?
                     WHERE id = ?
                 ");
                 $stmt->execute([
-                    $nombre, $descripcion, $categoria,
+                    $nombre, $descripcion, $tipo_producto_id, $categoria,
                     $precio_1, $precio_2, $precio_3,
                     $cantidad_1, $cantidad_2, $cantidad_3,
                     $stock, $activo, $id
@@ -146,12 +149,12 @@ try {
             // Crear nuevo producto
             $stmt = $pdo->prepare("
                 INSERT INTO productos
-                (nombre, descripcion, imagen, categoria, precio_1, precio_2, precio_3,
+                (nombre, descripcion, imagen, tipo_producto_id, categoria, precio_1, precio_2, precio_3,
                  cantidad_1, cantidad_2, cantidad_3, stock, activo)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             ");
             $stmt->execute([
-                $nombre, $descripcion, $imagenPath, $categoria,
+                $nombre, $descripcion, $imagenPath, $tipo_producto_id, $categoria,
                 $precio_1, $precio_2, $precio_3,
                 $cantidad_1, $cantidad_2, $cantidad_3,
                 $stock, $activo

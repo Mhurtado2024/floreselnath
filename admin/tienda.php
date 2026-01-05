@@ -92,10 +92,13 @@ include 'admin_header.php';
         <h1><i class="bi bi-shop"></i> Gestión de Productos - Tienda</h1>
     </div>
 </div>
-        <!-- Botón para crear nuevo producto -->
-        <div class="mb-4">
+        <!-- Botones de acción -->
+        <div class="mb-4 d-flex gap-3">
             <button class="btn btn-primary btn-lg" onclick="mostrarFormularioCrear()">
                 <i class="bi bi-plus-circle"></i> Agregar Nuevo Producto
+            </button>
+            <button class="btn btn-outline-primary btn-lg" onclick="mostrarModalTiposProducto()">
+                <i class="bi bi-tags"></i> Gestionar Tipos de Producto
             </button>
         </div>
 
@@ -113,14 +116,17 @@ include 'admin_header.php';
                         </div>
 
                         <div class="mb-3">
-                            <label for="categoria" class="form-label">Categoría *</label>
-                            <select class="form-select" id="categoria" required>
-                                <option value="">Seleccionar categoría</option>
-                                <option value="Flores de Bach">Flores de Bach</option>
-                                <option value="Cremas">Cremas</option>
-                                <option value="Elíxires">Elíxires</option>
-                                <option value="Otros">Otros</option>
+                            <label for="tipo_producto_id" class="form-label">Tipo de Producto *</label>
+                            <select class="form-select" id="tipo_producto_id" required>
+                                <option value="">Seleccionar tipo de producto</option>
+                                <!-- Se cargará dinámicamente -->
                             </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="categoria" class="form-label">Categoría</label>
+                            <input type="text" class="form-control" id="categoria" placeholder="Opcional: subcategoría o etiqueta adicional">
+                            <small class="form-text text-muted">Ejemplo: "Spray", "Gel", "Sérum", etc.</small>
                         </div>
 
                         <div class="mb-3">
@@ -205,12 +211,83 @@ include 'admin_header.php';
         </div>
     </div>
 
+    <!-- Modal de Gestión de Tipos de Producto -->
+    <div class="modal fade" id="modalTiposProducto" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="bi bi-tags"></i> Gestionar Tipos de Producto</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- Formulario para crear/editar tipo -->
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h6 class="card-title" id="form-tipo-titulo">Nuevo Tipo de Producto</h6>
+                            <form id="form-tipo-producto">
+                                <input type="hidden" id="tipo-id">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label for="tipo-nombre" class="form-label">Nombre *</label>
+                                            <input type="text" class="form-control" id="tipo-nombre" required maxlength="100">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="mb-3">
+                                            <label for="tipo-orden" class="form-label">Orden</label>
+                                            <input type="number" class="form-control" id="tipo-orden" value="0" min="0">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="mb-3">
+                                            <label class="form-label d-block">Estado</label>
+                                            <div class="form-check form-switch mt-2">
+                                                <input class="form-check-input" type="checkbox" id="tipo-activo" checked>
+                                                <label class="form-check-label" for="tipo-activo">Activo</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="tipo-descripcion" class="form-label">Descripción</label>
+                                    <textarea class="form-control" id="tipo-descripcion" rows="2"></textarea>
+                                </div>
+                                <div class="d-flex gap-2">
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="bi bi-save"></i> Guardar
+                                    </button>
+                                    <button type="button" class="btn btn-secondary" onclick="cancelarFormularioTipo()">
+                                        Cancelar
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Lista de tipos -->
+                    <div class="card">
+                        <div class="card-body">
+                            <h6 class="card-title">Tipos de Producto Registrados</h6>
+                            <div id="lista-tipos-producto">
+                                <div class="text-center py-3">
+                                    <div class="spinner-border spinner-border-sm" role="status"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
 <?php
 $extra_scripts = <<<'EOT'
 <script>
         // Cargar productos al cargar la página
         document.addEventListener("DOMContentLoaded", function() {
             cargarProductos();
+            cargarTiposProductoSelect();
         });
 
         // Mostrar formulario de creación
@@ -263,6 +340,7 @@ $extra_scripts = <<<'EOT'
 
             formData.append('id', productoId);
             formData.append('nombre', document.getElementById('nombre').value);
+            formData.append('tipo_producto_id', document.getElementById('tipo_producto_id').value);
             formData.append('categoria', document.getElementById('categoria').value);
             formData.append('descripcion', document.getElementById('descripcion').value);
             formData.append('precio_1', document.getElementById('precio_1').value);
@@ -335,12 +413,16 @@ $extra_scripts = <<<'EOT'
                     ? '<span class="badge-activo">Activo</span>'
                     : '<span class="badge-inactivo">Inactivo</span>';
 
+                const tipoBadge = producto.tipo_producto_nombre
+                    ? `<span class="badge bg-info">${producto.tipo_producto_nombre}</span>`
+                    : '';
+
                 html += `
                     <div class="producto-item">
                         <img src="${imagenUrl}" alt="${producto.nombre}" class="producto-imagen">
                         <div class="producto-info">
-                            <h5>${producto.nombre} ${badgeEstado}</h5>
-                            <p class="mb-2"><strong>Categoría:</strong> ${producto.categoria}</p>
+                            <h5>${producto.nombre} ${badgeEstado} ${tipoBadge}</h5>
+                            <p class="mb-2"><strong>Categoría:</strong> ${producto.categoria || 'Sin categoría'}</p>
                             <p class="mb-2">${producto.descripcion}</p>
                             <div class="mb-2">
                                 <strong>Precios:</strong><br>
@@ -386,6 +468,7 @@ $extra_scripts = <<<'EOT'
                         document.getElementById('form-titulo').textContent = 'Editar Producto';
                         document.getElementById('producto-id').value = p.id;
                         document.getElementById('nombre').value = p.nombre;
+                        document.getElementById('tipo_producto_id').value = p.tipo_producto_id || '';
                         document.getElementById('categoria').value = p.categoria;
                         document.getElementById('descripcion').value = p.descripcion;
                         document.getElementById('precio_1').value = p.precio_1;
@@ -456,6 +539,181 @@ $extra_scripts = <<<'EOT'
                     }
                 })
                 .catch(error => console.error('Error:', error));
+            }
+        }
+
+        // ==========================================
+        // FUNCIONES PARA GESTIÓN DE TIPOS DE PRODUCTO
+        // ==========================================
+
+        // Cargar tipos de producto en el select del formulario
+        function cargarTiposProductoSelect() {
+            fetch('api/tipos_producto.php?accion=listar')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        const select = document.getElementById('tipo_producto_id');
+                        select.innerHTML = '<option value="">Seleccionar tipo de producto</option>';
+                        data.tipos.forEach(tipo => {
+                            if (tipo.activo == 1) {
+                                select.innerHTML += `<option value="${tipo.id}">${tipo.nombre}</option>`;
+                            }
+                        });
+                    }
+                })
+                .catch(error => console.error('Error al cargar tipos:', error));
+        }
+
+        // Mostrar modal de gestión de tipos
+        function mostrarModalTiposProducto() {
+            const modal = new bootstrap.Modal(document.getElementById('modalTiposProducto'));
+            modal.show();
+            cargarTiposProductoLista();
+            cancelarFormularioTipo();
+        }
+
+        // Cargar lista de tipos en el modal
+        function cargarTiposProductoLista() {
+            fetch('api/tipos_producto.php?accion=listar')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        mostrarTiposProducto(data.tipos);
+                    }
+                })
+                .catch(error => console.error('Error:', error));
+        }
+
+        // Mostrar tipos de producto en la lista del modal
+        function mostrarTiposProducto(tipos) {
+            const container = document.getElementById('lista-tipos-producto');
+
+            if (tipos.length === 0) {
+                container.innerHTML = '<div class="alert alert-info">No hay tipos de producto registrados</div>';
+                return;
+            }
+
+            let html = '<div class="table-responsive"><table class="table table-hover"><thead><tr>';
+            html += '<th>Nombre</th><th>Descripción</th><th>Productos</th><th>Orden</th><th>Estado</th><th>Acciones</th>';
+            html += '</tr></thead><tbody>';
+
+            tipos.forEach(tipo => {
+                const estadoBadge = tipo.activo == 1
+                    ? '<span class="badge bg-success">Activo</span>'
+                    : '<span class="badge bg-secondary">Inactivo</span>';
+
+                html += `
+                    <tr>
+                        <td><strong>${tipo.nombre}</strong></td>
+                        <td><small>${tipo.descripcion || '-'}</small></td>
+                        <td><span class="badge bg-primary">${tipo.total_productos}</span></td>
+                        <td>${tipo.orden}</td>
+                        <td>${estadoBadge}</td>
+                        <td>
+                            <button class="btn btn-sm btn-warning" onclick="editarTipoProducto(${tipo.id})" title="Editar">
+                                <i class="bi bi-pencil"></i>
+                            </button>
+                            <button class="btn btn-sm btn-danger" onclick="eliminarTipoProducto(${tipo.id})" title="Eliminar">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            html += '</tbody></table></div>';
+            container.innerHTML = html;
+        }
+
+        // Guardar tipo de producto (crear o actualizar)
+        document.getElementById('form-tipo-producto').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const tipoId = document.getElementById('tipo-id').value;
+            const accion = tipoId ? 'actualizar' : 'crear';
+
+            const datos = {
+                accion: accion,
+                nombre: document.getElementById('tipo-nombre').value.trim(),
+                descripcion: document.getElementById('tipo-descripcion').value.trim(),
+                orden: parseInt(document.getElementById('tipo-orden').value),
+                activo: document.getElementById('tipo-activo').checked ? 1 : 0
+            };
+
+            if (tipoId) {
+                datos.id = parseInt(tipoId);
+            }
+
+            fetch('api/tipos_producto.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(datos)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert(data.message);
+                    cargarTiposProductoLista();
+                    cargarTiposProductoSelect(); // Actualizar el select del formulario de productos
+                    cancelarFormularioTipo();
+                } else {
+                    alert('Error: ' + data.error);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Error al guardar el tipo de producto');
+            });
+        });
+
+        // Editar tipo de producto
+        function editarTipoProducto(id) {
+            fetch(`api/tipos_producto.php?accion=obtener&id=${id}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        const tipo = data.tipo;
+                        document.getElementById('form-tipo-titulo').textContent = 'Editar Tipo de Producto';
+                        document.getElementById('tipo-id').value = tipo.id;
+                        document.getElementById('tipo-nombre').value = tipo.nombre;
+                        document.getElementById('tipo-descripcion').value = tipo.descripcion || '';
+                        document.getElementById('tipo-orden').value = tipo.orden;
+                        document.getElementById('tipo-activo').checked = tipo.activo == 1;
+                    }
+                })
+                .catch(error => console.error('Error:', error));
+        }
+
+        // Cancelar formulario de tipo
+        function cancelarFormularioTipo() {
+            document.getElementById('form-tipo-titulo').textContent = 'Nuevo Tipo de Producto';
+            document.getElementById('form-tipo-producto').reset();
+            document.getElementById('tipo-id').value = '';
+            document.getElementById('tipo-activo').checked = true;
+        }
+
+        // Eliminar tipo de producto
+        function eliminarTipoProducto(id) {
+            if (confirm('¿Estás seguro de que deseas eliminar este tipo de producto? Solo se puede eliminar si no tiene productos asociados.')) {
+                fetch('api/tipos_producto.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ accion: 'eliminar', id: id })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert(data.message);
+                        cargarTiposProductoLista();
+                        cargarTiposProductoSelect();
+                    } else {
+                        alert('Error: ' + data.error);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Error al eliminar el tipo de producto');
+                });
             }
         }
 </script>
