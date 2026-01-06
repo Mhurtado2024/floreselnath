@@ -140,11 +140,6 @@ $current_page = basename($_SERVER['PHP_SELF']);
             </a>
         </li>
         <li class="nav-item">
-            <a class="nav-link <?= $current_page == 'productos.php' ? 'active' : '' ?>" href="productos.php">
-                <i class="bi bi-box"></i> Productos
-            </a>
-        </li>
-        <li class="nav-item">
             <a class="nav-link <?= $current_page == 'tienda.php' ? 'active' : '' ?>" href="tienda.php">
                 <i class="bi bi-shop"></i> Tienda
             </a>
@@ -177,11 +172,6 @@ $current_page = basename($_SERVER['PHP_SELF']);
         <li class="nav-item">
             <a class="nav-link <?= $current_page == 'videos.php' ? 'active' : '' ?>" href="videos.php">
                 <i class="bi bi-play-circle"></i> Videos
-            </a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link <?= $current_page == 'usuarios.php' ? 'active' : '' ?>" href="usuarios.php">
-                <i class="bi bi-person-gear"></i> Usuarios
             </a>
         </li>
         <li class="nav-item">

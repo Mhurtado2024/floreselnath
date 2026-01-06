@@ -88,7 +88,7 @@ include 'admin_header.php';
 </div>
 
 <?php
-$extra_scripts = '
+$extra_scripts = <<<'EOD'
 <script>
 // Cargar pedidos al iniciar
 document.addEventListener("DOMContentLoaded", function() {
@@ -108,20 +108,20 @@ function cargarPedidos() {
                 tbody.innerHTML = data.pedidos.map(pedido => `
                     <tr>
                         <td><strong>#${pedido.id}</strong></td>
-                        <td>${pedido.fecha}</td>
+                        <td>${pedido.fecha_pedido || "N/A"}</td>
                         <td>${pedido.nombre_cliente}</td>
                         <td>
-                            ${pedido.email}<br>
-                            ${pedido.telefono || ""}
+                            ${pedido.email_cliente || "N/A"}<br>
+                            <small>${pedido.telefono_cliente || ""}</small>
                         </td>
-                        <td><strong>$${Number(pedido.total).toLocaleString()}</strong></td>
+                        <td><strong>$${Number(pedido.total).toLocaleString("es-CL")}</strong></td>
                         <td>${pedido.tipo_entrega}</td>
                         <td><span class="badge bg-${getBadgeColor(pedido.estado)}">${pedido.estado}</span></td>
                         <td>
-                            <button class="btn btn-sm btn-info" onclick="verDetalle(${pedido.id})">
+                            <button class="btn btn-sm btn-info" onclick="verDetalle(${pedido.id})" title="Ver detalles">
                                 <i class="bi bi-eye"></i>
                             </button>
-                            <button class="btn btn-sm btn-warning" onclick="cambiarEstado(${pedido.id})">
+                            <button class="btn btn-sm btn-warning" onclick="cambiarEstado(${pedido.id}, '${pedido.estado}')" title="Cambiar estado">
                                 <i class="bi bi-pencil"></i>
                             </button>
                         </td>
@@ -204,12 +204,60 @@ function generarHTMLDetalle(pedido) {
     `;
 }
 
-function cambiarEstado(id) {
-    // Por implementar
-    alert("Función de cambio de estado por implementar");
+function cambiarEstado(id, estadoActual) {
+    // Mostrar opciones de estado
+    const estados = [
+        { value: 'pendiente', label: 'Pendiente', color: 'warning' },
+        { value: 'confirmado', label: 'Confirmado', color: 'info' },
+        { value: 'preparando', label: 'Preparando', color: 'primary' },
+        { value: 'enviado', label: 'Enviado', color: 'secondary' },
+        { value: 'entregado', label: 'Entregado', color: 'success' },
+        { value: 'cancelado', label: 'Cancelado', color: 'danger' }
+    ];
+
+    let opciones = estados.map(e =>
+        `<button class="btn btn-${e.color} btn-sm m-1" onclick="actualizarEstado(${id}, '${e.value}')">${e.label}</button>`
+    ).join('');
+
+    const contenido = `
+        <p><strong>Estado actual:</strong> <span class="badge bg-${getBadgeColor(estadoActual)}">${estadoActual}</span></p>
+        <p>Selecciona el nuevo estado:</p>
+        ${opciones}
+    `;
+
+    document.getElementById('contenido-detalle-pedido').innerHTML = contenido;
+    const modal = new bootstrap.Modal(document.getElementById('modalDetallePedido'));
+    document.querySelector('#modalDetallePedido .modal-title').textContent = 'Cambiar Estado del Pedido #' + id;
+    modal.show();
+}
+
+function actualizarEstado(id, nuevoEstado) {
+    if (!confirm(`¿Confirmar cambio de estado a "${nuevoEstado}"?`)) {
+        return;
+    }
+
+    fetch('../api/admin_actualizar_estado.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ pedido_id: id, nuevo_estado: nuevoEstado })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            alert('Estado actualizado correctamente');
+            bootstrap.Modal.getInstance(document.getElementById('modalDetallePedido')).hide();
+            cargarPedidos();
+        } else {
+            alert('Error: ' + data.message);
+        }
+    })
+    .catch(error => {
+        alert('Error al actualizar estado');
+        console.error(error);
+    });
 }
 </script>
-';
+EOD;
 
 include 'admin_footer.php';
 ?>

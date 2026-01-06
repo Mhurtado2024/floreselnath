@@ -148,8 +148,41 @@ class StoredProcedures {
     // =====================================================
 
     public function adminObtenerPedidos($estado = '', $busqueda = '') {
-        $stmt = $this->pdo->prepare("CALL sp_admin_obtener_pedidos(?, ?)");
-        $stmt->execute([$estado, $busqueda]);
+        // Usar query directa en lugar del procedimiento almacenado para evitar problemas de collation
+        $sql = "SELECT
+                    id,
+                    numero_pedido,
+                    nombre_cliente,
+                    email_cliente,
+                    telefono_cliente,
+                    tipo_entrega,
+                    total,
+                    estado,
+                    estado_pago,
+                    metodo_pago,
+                    DATE_FORMAT(fecha_pedido, '%d/%m/%Y %H:%i') as fecha_pedido
+                FROM pedidos
+                WHERE 1=1";
+
+        $params = [];
+
+        if (!empty($estado)) {
+            $sql .= " AND estado = ?";
+            $params[] = $estado;
+        }
+
+        if (!empty($busqueda)) {
+            $sql .= " AND (numero_pedido LIKE ? OR nombre_cliente LIKE ? OR email_cliente LIKE ?)";
+            $searchTerm = "%$busqueda%";
+            $params[] = $searchTerm;
+            $params[] = $searchTerm;
+            $params[] = $searchTerm;
+        }
+
+        $sql .= " ORDER BY fecha_pedido DESC LIMIT 100";
+
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute($params);
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
