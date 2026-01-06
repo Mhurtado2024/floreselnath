@@ -92,7 +92,9 @@
       "Bash(python -m json.tool:*)",
       "Bash(grep:*)",
       "Bash(dir C:xamppapachelogserror.log)",
-      "Bash(curl -s http://localhost/floreselnath/api/productos.php)"
+      "Bash(curl -s http://localhost/floreselnath/api/productos.php)",
+      "Bash(php verificar_cupones_db.php:*)",
+      "Bash(php:*)"
     ]
   }
 }
