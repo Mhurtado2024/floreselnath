@@ -184,6 +184,11 @@ $current_page = basename($_SERVER['PHP_SELF']);
                 <i class="bi bi-person-gear"></i> Usuarios
             </a>
         </li>
+        <li class="nav-item">
+            <a class="nav-link <?= $current_page == 'backup.php' ? 'active' : '' ?>" href="backup.php">
+                <i class="bi bi-database"></i> Backup
+            </a>
+        </li>
     </ul>
 
     <!-- Contenido de la página -->

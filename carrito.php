@@ -172,9 +172,14 @@ registrarVisita('carrito.php');
 
                 if (data.success) {
                     cargarCarrito();
+                } else {
+                    // Mostrar mensaje de error de stock
+                    alert(data.message || 'No se pudo actualizar la cantidad');
+                    cargarCarrito(); // Recargar para mostrar la cantidad correcta
                 }
             } catch (error) {
                 console.error('Error al actualizar cantidad:', error);
+                alert('Error al actualizar la cantidad');
             }
         }
 

@@ -1,0 +1,3 @@
+# Protección del directorio de backups
+Order Deny,Allow
+Deny from all

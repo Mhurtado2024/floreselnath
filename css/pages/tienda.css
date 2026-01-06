@@ -226,6 +226,59 @@ main h1 {
   opacity: 0.3;
 }
 
+/* Stock Indicators */
+.producto-sin-stock {
+  opacity: 0.7;
+}
+
+.overlay-sin-stock {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  z-index: 1;
+}
+
+.overlay-sin-stock span {
+  background: #dc3545;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 25px;
+  font-weight: bold;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  box-shadow: 0 5px 15px rgba(220, 53, 69, 0.4);
+}
+
+.btn-agregar:disabled {
+  background: #6c757d;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.btn-agregar:disabled:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+/* Stock Badge Customization */
+.badge {
+  font-size: 0.85rem;
+  padding: 8px 15px;
+  font-weight: 600;
+  border-radius: 20px;
+}
+
+.badge i {
+  margin-right: 5px;
+}
+
 /* Responsive Design */
 @media (max-width: 768px) {
   .page-title {

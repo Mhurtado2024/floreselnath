@@ -17,7 +17,15 @@ if (!isset($_SESSION['admin_logged_in']) || !$_SESSION['admin_logged_in']) {
 }
 
 $pdo = getDBConnection();
+
+// Leer acción de diferentes fuentes (GET, POST, o JSON body)
 $accion = $_GET['accion'] ?? $_POST['accion'] ?? '';
+
+// Si no hay acción en GET/POST, intentar leer del JSON body
+if (empty($accion)) {
+    $input = json_decode(file_get_contents('php://input'), true);
+    $accion = $input['accion'] ?? '';
+}
 
 try {
     switch ($accion) {

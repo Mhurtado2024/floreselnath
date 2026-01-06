@@ -286,9 +286,39 @@ $extra_scripts = <<<'EOT'
 <script>
         // Cargar productos al cargar la página
         document.addEventListener("DOMContentLoaded", function() {
-            cargarProductos();
-            cargarTiposProductoSelect();
+            // Ejecutar auto-instalación primero
+            autoInstall().then(() => {
+                cargarProductos();
+                cargarTiposProductoSelect();
+            }).catch(error => {
+                console.error('Error en auto-instalación:', error);
+                // Continuar aunque falle la instalación
+                cargarProductos();
+                cargarTiposProductoSelect();
+            });
         });
+
+        // Auto-instalación del sistema
+        async function autoInstall() {
+            try {
+                const response = await fetch('api/auto_install.php');
+                const data = await response.json();
+
+                if (data.success) {
+                    console.log('✓ Sistema instalado:', data.message);
+                    if (data.details && data.details.length > 0) {
+                        console.log('Detalles de instalación:', data.details);
+                    }
+                    if (data.summary) {
+                        console.log('Resumen:', data.summary);
+                    }
+                } else {
+                    console.warn('Instalación automática:', data.error);
+                }
+            } catch (error) {
+                console.error('Error en auto-instalación:', error);
+            }
+        }
 
         // Mostrar formulario de creación
         function mostrarFormularioCrear() {

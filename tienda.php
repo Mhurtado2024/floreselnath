@@ -63,42 +63,67 @@ registrarVisita('productos.php');
                 container.innerHTML = '';
 
                 productos.forEach(producto => {
+                    // Determinar estado de stock
+                    const stock = parseInt(producto.stock) || 0;
+                    const stockBajo = stock > 0 && stock <= 10;
+                    const sinStock = stock <= 0;
+
+                    let stockBadgeClass = 'bg-success';
+                    let stockTexto = `En stock: ${stock} unidades`;
+
+                    if (sinStock) {
+                        stockBadgeClass = 'bg-danger';
+                        stockTexto = 'Sin stock';
+                    } else if (stockBajo) {
+                        stockBadgeClass = 'bg-warning text-dark';
+                        stockTexto = `Stock bajo: ${stock} unidades`;
+                    }
+
                     const productoHTML = `
                         <div class="col-md-6 col-lg-6">
-                            <div class="producto-card">
+                            <div class="producto-card ${sinStock ? 'producto-sin-stock' : ''}">
                                 <div class="imagen-marco">
                                     <img src="${producto.imagen}" alt="${producto.nombre}" class="producto-imagen"
                                          onerror="this.src='img/flores/fondo.jpg'">
+                                    ${sinStock ? '<div class="overlay-sin-stock"><span>Agotado</span></div>' : ''}
                                 </div>
                                 <h3 class="producto-nombre">${producto.nombre}</h3>
                                 <p class="producto-descripcion">${producto.descripcion}</p>
 
+                                <!-- Indicador de Stock -->
+                                <div class="mb-3">
+                                    <span class="badge ${stockBadgeClass}">
+                                        <i class="bi bi-box-seam"></i> ${stockTexto}
+                                    </span>
+                                </div>
+
                                 <div class="precio-selector">
-                                    <div class="precio-opcion" onclick="seleccionarPrecio(this, ${producto.id}, 1, ${producto.precio_1})">
+                                    <div class="precio-opcion" onclick="seleccionarPrecio(this, ${producto.id}, 1, ${producto.precio_1}, ${producto.cantidad_1}, ${stock})">
                                         <label style="cursor: pointer; width: 100%;">
-                                            <input type="radio" name="precio_${producto.id}" value="1">
+                                            <input type="radio" name="precio_${producto.id}" value="1" data-cantidad="${producto.cantidad_1}">
                                             ${producto.cantidad_1} unidad${producto.cantidad_1 > 1 ? 'es' : ''}
                                         </label>
                                         <strong>$${formatearPrecio(producto.precio_1)}</strong>
                                     </div>
-                                    <div class="precio-opcion" onclick="seleccionarPrecio(this, ${producto.id}, 2, ${producto.precio_2})">
+                                    <div class="precio-opcion" onclick="seleccionarPrecio(this, ${producto.id}, 2, ${producto.precio_2}, ${producto.cantidad_2}, ${stock})">
                                         <label style="cursor: pointer; width: 100%;">
-                                            <input type="radio" name="precio_${producto.id}" value="2">
+                                            <input type="radio" name="precio_${producto.id}" value="2" data-cantidad="${producto.cantidad_2}">
                                             ${producto.cantidad_2} unidades
                                         </label>
                                         <strong>$${formatearPrecio(producto.precio_2)}</strong>
                                     </div>
-                                    <div class="precio-opcion" onclick="seleccionarPrecio(this, ${producto.id}, 3, ${producto.precio_3})">
+                                    <div class="precio-opcion" onclick="seleccionarPrecio(this, ${producto.id}, 3, ${producto.precio_3}, ${producto.cantidad_3}, ${stock})">
                                         <label style="cursor: pointer; width: 100%;">
-                                            <input type="radio" name="precio_${producto.id}" value="3">
+                                            <input type="radio" name="precio_${producto.id}" value="3" data-cantidad="${producto.cantidad_3}">
                                             ${producto.cantidad_3} unidades
                                         </label>
                                         <strong>$${formatearPrecio(producto.precio_3)}</strong>
                                     </div>
                                 </div>
 
-                                <button class="btn-agregar" onclick="agregarAlCarrito(${producto.id}, '${producto.nombre}')">
-                                    <i class="bi bi-cart-plus"></i> Agregar al Carrito
+                                <button class="btn-agregar" onclick="agregarAlCarrito(${producto.id}, '${producto.nombre}', ${stock})"
+                                        ${sinStock ? 'disabled' : ''}>
+                                    <i class="bi bi-cart-plus"></i> ${sinStock ? 'Sin Stock' : 'Agregar al Carrito'}
                                 </button>
                             </div>
                         </div>
@@ -122,7 +147,13 @@ registrarVisita('productos.php');
             }
         }
 
-        function seleccionarPrecio(elemento, productoId, opcion, precio) {
+        function seleccionarPrecio(elemento, productoId, opcion, precio, cantidad, stock) {
+            // Verificar si hay suficiente stock
+            if (cantidad > stock) {
+                alert(`No hay suficiente stock disponible. Stock actual: ${stock} unidades`);
+                return;
+            }
+
             // Remover selección de todas las opciones del producto
             const opciones = document.querySelectorAll(`input[name="precio_${productoId}"]`);
             opciones.forEach(opt => {
@@ -135,7 +166,13 @@ registrarVisita('productos.php');
             radio.checked = true;
         }
 
-        function agregarAlCarrito(productoId, nombreProducto) {
+        function agregarAlCarrito(productoId, nombreProducto, stock) {
+            // Verificar stock disponible
+            if (stock <= 0) {
+                alert('Este producto no tiene stock disponible');
+                return;
+            }
+
             // Obtener la opción de precio seleccionada
             const radioSeleccionado = document.querySelector(`input[name="precio_${productoId}"]:checked`);
 
@@ -145,6 +182,13 @@ registrarVisita('productos.php');
             }
 
             const opcion = radioSeleccionado.value;
+            const cantidadSeleccionada = parseInt(radioSeleccionado.dataset.cantidad) || 1;
+
+            // Validar que la cantidad no exceda el stock disponible
+            if (cantidadSeleccionada > stock) {
+                alert(`No hay suficiente stock disponible.\nStock actual: ${stock} unidades\nCantidad seleccionada: ${cantidadSeleccionada} unidades`);
+                return;
+            }
 
             // Enviar al carrito
             fetch('api/carrito.php', {

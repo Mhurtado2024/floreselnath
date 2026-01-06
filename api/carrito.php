@@ -85,12 +85,37 @@ try {
                     throw new Exception('Producto no encontrado');
                 }
 
+                // Verificar stock disponible
+                $stockDisponible = (int)$producto['stock'];
+                if ($stockDisponible <= 0) {
+                    throw new Exception('Producto sin stock disponible');
+                }
+
                 // Determinar precio y cantidad según la opción
                 $cantidad = $producto["cantidad_$opcion"];
                 $precio = $producto["precio_$opcion"];
 
+                // Verificar que la cantidad solicitada no exceda el stock
+                if ($cantidad > $stockDisponible) {
+                    throw new Exception("Stock insuficiente. Disponible: {$stockDisponible} unidades");
+                }
+
                 // Crear clave única para el carrito (producto + opción)
                 $claveCarrito = $productoId . '_' . $opcion;
+
+                // Calcular total de unidades de este producto ya en el carrito
+                $unidadesEnCarrito = 0;
+                foreach ($_SESSION['carrito'] as $key => $item) {
+                    if (isset($item['producto_id']) && $item['producto_id'] == $productoId) {
+                        $unidadesEnCarrito += $item['cantidad_unidades'] * $item['cantidad_items'];
+                    }
+                }
+
+                // Verificar que al agregar no exceda el stock total
+                $nuevasUnidades = $cantidad; // Unidades que se van a agregar
+                if (($unidadesEnCarrito + $nuevasUnidades) > $stockDisponible) {
+                    throw new Exception("Stock insuficiente. Ya tienes {$unidadesEnCarrito} unidades en el carrito. Stock disponible: {$stockDisponible}");
+                }
 
                 // Si ya existe en el carrito, incrementar cantidad
                 if (isset($_SESSION['carrito'][$claveCarrito])) {
@@ -156,6 +181,41 @@ try {
             if ($cantidad <= 0) {
                 unset($_SESSION['carrito'][$clave]);
             } else {
+                // Validar stock para productos
+                if ($tipo !== 'taller' && isset($_SESSION['carrito'][$clave])) {
+                    $item = $_SESSION['carrito'][$clave];
+                    $productoId = $item['producto_id'];
+
+                    // Obtener stock actual del producto
+                    $stmt = $pdo->prepare("SELECT stock FROM productos WHERE id = ?");
+                    $stmt->execute([$productoId]);
+                    $producto = $stmt->fetch();
+
+                    if (!$producto) {
+                        throw new Exception('Producto no encontrado');
+                    }
+
+                    $stockDisponible = (int)$producto['stock'];
+
+                    // Calcular total de unidades considerando la actualización
+                    $unidadesPorItem = $item['cantidad_unidades'];
+                    $totalUnidadesNuevas = $unidadesPorItem * $cantidad;
+
+                    // Calcular unidades de este producto en otras entradas del carrito
+                    $unidadesOtrasEntradas = 0;
+                    foreach ($_SESSION['carrito'] as $key => $otroItem) {
+                        if ($key !== $clave && isset($otroItem['producto_id']) && $otroItem['producto_id'] == $productoId) {
+                            $unidadesOtrasEntradas += $otroItem['cantidad_unidades'] * $otroItem['cantidad_items'];
+                        }
+                    }
+
+                    $totalUnidadesRequeridas = $totalUnidadesNuevas + $unidadesOtrasEntradas;
+
+                    if ($totalUnidadesRequeridas > $stockDisponible) {
+                        throw new Exception("Stock insuficiente. Disponible: {$stockDisponible} unidades. Solicitado: {$totalUnidadesRequeridas} unidades");
+                    }
+                }
+
                 // Actualizar según el tipo
                 if ($tipo === 'taller') {
                     $_SESSION['carrito'][$clave]['cantidad'] = $cantidad;
