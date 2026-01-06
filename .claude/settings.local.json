@@ -89,7 +89,9 @@
       "Bash(if [ -d \"img/productos\" ])",
       "Bash(then ls -la img/productos/)",
       "Bash(else echo \"Directorio img/productos no existe\")",
-      "Bash(python -m json.tool:*)"
+      "Bash(python -m json.tool:*)",
+      "Bash(grep:*)",
+      "Bash(dir C:xamppapachelogserror.log)"
     ]
   }
 }

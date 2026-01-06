@@ -28,6 +28,10 @@ function getDBConnection() {
         ];
 
         $pdo = new PDO($dsn, DB_USER, DB_PASS, $options);
+
+        // Establecer collation para evitar conflictos
+        $pdo->exec("SET NAMES utf8mb4 COLLATE utf8mb4_0900_ai_ci");
+
         return $pdo;
     } catch (PDOException $e) {
         error_log("Error de conexión a base de datos: " . $e->getMessage());

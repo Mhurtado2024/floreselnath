@@ -9,6 +9,11 @@ try {
     // Leer datos del pedido
     $input = json_decode(file_get_contents('php://input'), true);
 
+    // Log para debugging
+    error_log("=== PROCESAR PEDIDO ===");
+    error_log("Input recibido: " . json_encode($input));
+    error_log("Sesión carrito: " . json_encode($_SESSION['carrito'] ?? []));
+
     // Validar que haya items en el carrito
     if (!isset($_SESSION['carrito']) || empty($_SESSION['carrito'])) {
         throw new Exception('El carrito está vacío');
@@ -20,11 +25,23 @@ try {
     }
 
     // Validar dirección si es envío a domicilio
-    if ($input['tipo_entrega'] === 'domicilio') {
+    if (isset($input['tipo_entrega']) && $input['tipo_entrega'] === 'domicilio') {
         if (empty($input['region_id']) || empty($input['comuna_id']) || empty($input['direccion'])) {
             throw new Exception('Faltan datos de envío (región, comuna o dirección)');
         }
     }
+
+    // Asegurar que region_id y comuna_id sean null o numéricos válidos
+    $regionId = null;
+    $comunaId = null;
+
+    if ($input['tipo_entrega'] === 'domicilio') {
+        $regionId = !empty($input['region_id']) ? intval($input['region_id']) : null;
+        $comunaId = !empty($input['comuna_id']) ? intval($input['comuna_id']) : null;
+    }
+
+    error_log("Region ID procesado: " . ($regionId ?? 'NULL'));
+    error_log("Comuna ID procesado: " . ($comunaId ?? 'NULL'));
 
     $sp = new StoredProcedures();
 
@@ -50,8 +67,10 @@ try {
         error_log("Cupón aplicado en pedido: $codigoCupon - Descuento: $descuentoCupon");
     }
 
-    $costoEnvio = $input['tipo_entrega'] === 'domicilio' ? floatval($input['costo_envio']) : 0;
+    $costoEnvio = $input['tipo_entrega'] === 'domicilio' ? floatval($input['costo_envio'] ?? 0) : 0;
     $total = $subtotal - $descuentoCupon + $costoEnvio;
+
+    error_log("Subtotal: $subtotal, Descuento: $descuentoCupon, Costo envío: $costoEnvio, Total: $total");
 
     // Determinar método de pago
     $metodoPago = $input['metodo_pago'] ?? 'mercadopago';
@@ -63,8 +82,8 @@ try {
         'email_cliente' => $input['email'],
         'telefono_cliente' => $input['telefono'],
         'tipo_entrega' => $input['tipo_entrega'],
-        'region_id' => $input['region_id'] ?? null,
-        'comuna_id' => $input['comuna_id'] ?? null,
+        'region_id' => $regionId,
+        'comuna_id' => $comunaId,
         'direccion_entrega' => $input['direccion'] ?? '',
         'ciudad' => $input['ciudad'] ?? '',
         'codigo_postal' => $input['codigo_postal'] ?? '',
@@ -184,10 +203,17 @@ try {
         $pdo->rollBack();
     }
 
+    // Log detallado del error
+    error_log("=== ERROR EN PROCESAR PEDIDO ===");
+    error_log("Mensaje: " . $e->getMessage());
+    error_log("Archivo: " . $e->getFile() . ":" . $e->getLine());
+    error_log("Stack trace: " . $e->getTraceAsString());
+
     http_response_code(400);
     echo json_encode([
         'success' => false,
-        'message' => $e->getMessage()
+        'message' => $e->getMessage(),
+        'error_detail' => $e->getFile() . ':' . $e->getLine() // Solo para debugging, remover en producción
     ]);
 }
 

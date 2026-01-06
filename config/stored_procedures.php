@@ -50,12 +50,20 @@ class StoredProcedures {
     // =====================================================
 
     public function crearPedido($datos) {
-        // Preparar la llamada con OUT parameter
+        // SOLUCIÓN: Usar INSERT directo en lugar del procedimiento almacenado
+        // Esto evita problemas de collation entre PHP y MySQL
+
         $stmt = $this->pdo->prepare("
-            CALL sp_crear_pedido(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, @pedido_id)
+            INSERT INTO pedidos (
+                numero_pedido, nombre_cliente, email_cliente, telefono_cliente,
+                tipo_entrega, region_id, comuna_id, direccion_entrega, ciudad, codigo_postal,
+                costo_envio, subtotal, total, estado, estado_pago, notas, metodo_pago
+            ) VALUES (
+                ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pendiente', 'pendiente', ?, ?
+            )
         ");
 
-        $stmt->execute([
+        $success = $stmt->execute([
             $datos['numero_pedido'],
             $datos['nombre_cliente'],
             $datos['email_cliente'],
@@ -73,13 +81,24 @@ class StoredProcedures {
             $datos['metodo_pago']
         ]);
 
+        if (!$success) {
+            throw new Exception('Error al crear el pedido');
+        }
+
         // Obtener el ID del pedido creado
-        $result = $this->pdo->query("SELECT @pedido_id as pedido_id")->fetch(PDO::FETCH_ASSOC);
-        return $result['pedido_id'];
+        return $this->pdo->lastInsertId();
     }
 
     public function agregarItemPedido($pedidoId, $item) {
-        $stmt = $this->pdo->prepare("CALL sp_agregar_item_pedido(?, ?, ?, ?, ?, ?)");
+        // Usar INSERT directo para evitar problemas de collation
+        $stmt = $this->pdo->prepare("
+            INSERT INTO detalle_pedidos (
+                pedido_id, producto_id, nombre_producto, cantidad, precio_unitario, subtotal
+            ) VALUES (
+                ?, ?, ?, ?, ?, ?
+            )
+        ");
+
         $stmt->execute([
             $pedidoId,
             $item['producto_id'],
@@ -87,6 +106,18 @@ class StoredProcedures {
             $item['cantidad'],
             $item['precio_unitario'],
             $item['subtotal']
+        ]);
+
+        // Actualizar stock del producto (replicar lógica del trigger)
+        $stmtStock = $this->pdo->prepare("
+            UPDATE productos
+            SET stock = stock - ?
+            WHERE id = ?
+        ");
+
+        $stmtStock->execute([
+            $item['cantidad'],
+            $item['producto_id']
         ]);
     }
 
