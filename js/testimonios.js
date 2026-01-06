@@ -143,19 +143,72 @@ function mostrarTestimonios(testimonios) {
         return;
     }
 
+    // Mostrar solo los 3 primeros testimonios inicialmente
+    const testimoniosIniciales = 3;
     let html = '';
-    testimonios.forEach(testimonio => {
-        html += crearCardTestimonio(testimonio);
+
+    testimonios.forEach((testimonio, index) => {
+        const claseOcultar = index >= testimoniosIniciales ? 'testimonio-oculto d-none' : '';
+        html += crearCardTestimonio(testimonio, claseOcultar);
     });
 
     listaDiv.innerHTML = html;
+
+    // Agregar botón "Mostrar más" si hay más de 3 testimonios
+    if (testimonios.length > testimoniosIniciales) {
+        const btnMostrarMas = `
+            <div class="col-12 text-center mt-4">
+                <button id="btn-mostrar-mas" class="btn btn-primary btn-lg" style="border-radius: 15px; padding: 12px 40px; font-weight: 600;">
+                    <i class="bi bi-chevron-down"></i> Mostrar más testimonios
+                </button>
+            </div>
+        `;
+        listaDiv.innerHTML += btnMostrarMas;
+
+        // Agregar evento al botón
+        const btnElement = document.getElementById('btn-mostrar-mas');
+        if (btnElement) {
+            btnElement.addEventListener('click', function() {
+                const testimoniosOcultos = document.querySelectorAll('.testimonio-oculto');
+
+                // Remover la clase d-none primero para hacer visible el elemento
+                testimoniosOcultos.forEach(testimonio => {
+                    testimonio.classList.remove('d-none');
+                });
+
+                // Usar setTimeout para permitir que el navegador procese el cambio de display
+                setTimeout(() => {
+                    testimoniosOcultos.forEach((testimonio, index) => {
+                        // Agregar delay progresivo para cada testimonio
+                        setTimeout(() => {
+                            testimonio.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                            testimonio.style.opacity = '1';
+                            testimonio.style.transform = 'translateY(0)';
+                            testimonio.classList.remove('testimonio-oculto');
+                        }, index * 100);
+                    });
+                }, 10);
+
+                // Remover el botón con animación
+                this.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+                this.style.opacity = '0';
+                this.style.transform = 'scale(0.9)';
+                setTimeout(() => {
+                    this.parentElement.remove();
+                }, 300);
+
+                agregarEfectosHover();
+            });
+        }
+    }
+
     agregarEfectosHover();
 }
 
 /**
  * Crea el HTML de una card de testimonio
  */
-function crearCardTestimonio(testimonio) {
+function crearCardTestimonio(testimonio, claseAdicional = '') {
     const fecha = new Date(testimonio.fecha);
     const fechaFormateada = fecha.toLocaleDateString('es-CL', {
         year: 'numeric',
@@ -169,7 +222,7 @@ function crearCardTestimonio(testimonio) {
     const iconoAvatar = tieneVideo ? 'camera-video' : 'person';
 
     return `
-        <div class="col-lg-4 col-md-6 mb-4">
+        <div class="col-lg-4 col-md-6 mb-4 ${claseAdicional}">
             <div class="card card-testimonio h-100 shadow-sm">
                 <div class="card-body">
                     <div class="d-flex align-items-center mb-3">

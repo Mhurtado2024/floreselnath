@@ -174,7 +174,7 @@ registrarVisita('index');
   <!-- Sección de Testimonios -->
   <section class="testimonios-section mt-5">
     <h2 class="section-title">TESTIMONIOS</h2>
-    <p class="text-muted mb-4">Experiencias de nuestros clientes con las terapias</p>
+    <p class="text-muted mb-4">Últimas experiencias de nuestros clientes con las terapias</p>
 
     <!-- Formulario para agregar testimonio -->
     <div class="row justify-content-center mb-5">

@@ -279,6 +279,31 @@ main h1 {
   justify-content: center;
 }
 
+/* Botón Mostrar Más Testimonios */
+#btn-mostrar-mas {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);
+  transition: all 0.3s ease;
+}
+
+#btn-mostrar-mas:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 30px rgba(102, 126, 234, 0.4);
+}
+
+/* Animación para testimonios ocultos */
+.testimonio-oculto {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.testimonio-oculto.d-none {
+  display: none !important;
+  transition: none;
+}
+
 /* ==========================================
    RESPONSIVE
    ========================================== */
