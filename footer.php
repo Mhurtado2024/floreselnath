@@ -69,6 +69,12 @@
   </div>
 </footer>
 
+<!-- Botón de WhatsApp Flotante -->
+<a href="https://wa.me/56946894771?text=Hola%2C%20quiero%20más%20información" target="_blank" class="whatsapp-float-btn">
+  <i class="bi bi-whatsapp"></i>
+</a>
+
+<!-- Botón Volver Arriba -->
 <a href="#" class="back-to-top d-flex justify-content-center align-items-center">
   <i class="bi bi-arrow-up-short fs-3 text-white"></i>
 </a>
