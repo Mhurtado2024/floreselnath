@@ -279,6 +279,77 @@ main h1 {
   margin-right: 5px;
 }
 
+/* Filter Buttons */
+.btn-filter {
+  background: white;
+  border: 2px solid #e0e0e0;
+  color: #666;
+  padding: 10px 20px;
+  border-radius: 25px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.btn-filter:hover {
+  background: #f5f5f5;
+  border-color: #667eea;
+  color: #667eea;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+}
+
+.btn-filter.active {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-color: transparent;
+  color: white;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.btn-filter i {
+  margin-right: 5px;
+}
+
+/* Type Section */
+.tipo-seccion {
+  margin-bottom: 50px;
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tipo-titulo {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 30px;
+  padding-bottom: 15px;
+  border-bottom: 3px solid;
+  border-image: linear-gradient(135deg, #667eea 0%, #764ba2 100%) 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tipo-titulo i {
+  color: #667eea;
+  font-size: 1.8rem;
+}
+
+.tipo-titulo .badge {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
 /* Responsive Design */
 @media (max-width: 768px) {
   .page-title {
@@ -289,5 +360,16 @@ main h1 {
     right: 15px;
     width: 60px;
     height: 60px;
+  }
+
+  .btn-filter {
+    font-size: 0.85rem;
+    padding: 8px 15px;
+  }
+
+  .tipo-titulo {
+    font-size: 1.5rem;
+    flex-direction: column;
+    align-items: flex-start;
   }
 }

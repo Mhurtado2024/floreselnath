@@ -91,7 +91,8 @@
       "Bash(else echo \"Directorio img/productos no existe\")",
       "Bash(python -m json.tool:*)",
       "Bash(grep:*)",
-      "Bash(dir C:xamppapachelogserror.log)"
+      "Bash(dir C:xamppapachelogserror.log)",
+      "Bash(curl -s http://localhost/floreselnath/api/productos.php)"
     ]
   }
 }
