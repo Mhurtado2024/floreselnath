@@ -170,6 +170,7 @@ function mostrarTestimonios(testimonios) {
         if (btnElement) {
             btnElement.addEventListener('click', function() {
                 const testimoniosOcultos = document.querySelectorAll('.testimonio-oculto');
+                const btnContainer = this.parentElement;
 
                 // Remover la clase d-none primero para hacer visible el elemento
                 testimoniosOcultos.forEach(testimonio => {
@@ -185,16 +186,71 @@ function mostrarTestimonios(testimonios) {
                             testimonio.style.opacity = '1';
                             testimonio.style.transform = 'translateY(0)';
                             testimonio.classList.remove('testimonio-oculto');
+                            testimonio.classList.add('testimonio-expandido');
                         }, index * 100);
                     });
                 }, 10);
 
-                // Remover el botón con animación
-                this.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+                // Cambiar el botón a "Mostrar menos"
+                this.style.transition = 'opacity 0.3s ease';
                 this.style.opacity = '0';
-                this.style.transform = 'scale(0.9)';
                 setTimeout(() => {
-                    this.parentElement.remove();
+                    btnContainer.innerHTML = `
+                        <button id="btn-mostrar-menos" class="btn btn-primary btn-lg" style="border-radius: 15px; padding: 12px 40px; font-weight: 600;">
+                            <i class="bi bi-chevron-up"></i> Mostrar menos testimonios
+                        </button>
+                    `;
+
+                    const btnMenos = document.getElementById('btn-mostrar-menos');
+                    btnMenos.style.opacity = '0';
+                    setTimeout(() => {
+                        btnMenos.style.transition = 'opacity 0.3s ease';
+                        btnMenos.style.opacity = '1';
+                    }, 10);
+
+                    // Evento para el botón "Mostrar menos"
+                    btnMenos.addEventListener('click', function() {
+                        const testimoniosExpandidos = document.querySelectorAll('.testimonio-expandido');
+
+                        // Ocultar testimonios con animación
+                        testimoniosExpandidos.forEach((testimonio, index) => {
+                            setTimeout(() => {
+                                testimonio.style.opacity = '0';
+                                testimonio.style.transform = 'translateY(20px)';
+                            }, index * 50);
+                        });
+
+                        setTimeout(() => {
+                            testimoniosExpandidos.forEach(testimonio => {
+                                testimonio.classList.add('d-none');
+                                testimonio.classList.remove('testimonio-expandido');
+                                testimonio.classList.add('testimonio-oculto');
+                            });
+
+                            // Volver al botón "Mostrar más"
+                            this.style.opacity = '0';
+                            setTimeout(() => {
+                                btnContainer.innerHTML = `
+                                    <button id="btn-mostrar-mas" class="btn btn-primary btn-lg" style="border-radius: 15px; padding: 12px 40px; font-weight: 600;">
+                                        <i class="bi bi-chevron-down"></i> Mostrar más testimonios
+                                    </button>
+                                `;
+
+                                const nuevoBtn = document.getElementById('btn-mostrar-mas');
+                                nuevoBtn.style.opacity = '0';
+                                setTimeout(() => {
+                                    nuevoBtn.style.transition = 'opacity 0.3s ease';
+                                    nuevoBtn.style.opacity = '1';
+                                }, 10);
+
+                                // Re-asignar el evento click llamando a la función original
+                                nuevoBtn.addEventListener('click', arguments.callee);
+
+                                // Hacer scroll hacia la sección de testimonios
+                                document.querySelector('.testimonios-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                            }, 300);
+                        }, testimoniosExpandidos.length * 50 + 200);
+                    });
                 }, 300);
 
                 agregarEfectosHover();
@@ -238,7 +294,7 @@ function crearCardTestimonio(testimonio, claseAdicional = '') {
                     ${videoHTML}
 
                     ${tieneTexto ? `
-                        <p class="card-text text-muted" style="line-height: 1.6; font-size: 1.1rem;">
+                        <p class="card-text text-muted" style="line-height: 1.6; font-size: 1.3rem;">
                             <i class="bi bi-quote text-primary"></i>
                             ${escapeHtml(testimonio.testimonio)}
                             <i class="bi bi-quote text-primary"></i>

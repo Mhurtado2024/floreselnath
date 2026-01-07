@@ -325,7 +325,7 @@ if (session_status() === PHP_SESSION_NONE) {
         mostrarCarruselDinamico('detalle_reiki');
         ?>
     </div>
-
+<!--
     <h2 class="section-title">Niveles de Reiki</h2>
 
     <div class="row mb-4">
@@ -366,7 +366,7 @@ if (session_status() === PHP_SESSION_NONE) {
             </div>
         </div>
     </div>
-
+    -->
     <h2 class="section-title">Beneficios del Reiki</h2>
 
     <div class="benefits-grid">

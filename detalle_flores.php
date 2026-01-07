@@ -523,9 +523,9 @@ if (session_status() === PHP_SESSION_NONE) {
         </div>
         <div class="col">
             <div class="product-card">
-                <img src="img/producto3.png" class="product-image" alt="Crema corporal 100ml a base de flores">
+                <img src="img/producto3.png" class="product-image" alt="Crema corporal 240 ml a base de Flores de Bach">
                 <h5 class="product-title">
-                    <a href="tienda.php">Crema corporal 100ml a base de flores</a>
+                    <a href="tienda.php">Crema corporal 240 ml a base de Flores de Bach</a>
                 </h5>
                 <div class="product-price">
                     <strong>Valor x unidad:</strong> $10.000<br>
@@ -536,9 +536,9 @@ if (session_status() === PHP_SESSION_NONE) {
         </div>
         <div class="col">
             <div class="product-card">
-                <img src="img/producto4.png" class="product-image" alt="Crema facial 50ml a base de flores">
+                <img src="img/producto4.png" class="product-image" alt="Crema facial 50 ml a Flores de Bach">
                 <h5 class="product-title">
-                    <a href="tienda.php">Crema facial 50ml a base de flores</a>
+                    <a href="tienda.php">Crema facial 50 ml a base de Flores de Bach</a>
                 </h5>
                 <div class="product-price">
                     <strong>Valor x unidad:</strong> $10.000<br>

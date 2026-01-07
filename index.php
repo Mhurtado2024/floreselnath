@@ -177,7 +177,7 @@ registrarVisita('index');
   <!-- Sección de Testimonios -->
   <section class="testimonios-section mt-5">
     <h2 class="section-title">TESTIMONIOS</h2>
-    <p class="text-muted mb-4" style="font-size: 1.35rem; font-weight: 500;">Últimas experiencias de nuestros clientes con las terapias</p>
+    <p class="text-muted mb-4" style="font-size: 1.35rem; font-weight: 500;">Últimas experiencias de nuestros consultantes con las terapias</p>
 
     <!-- Formulario para agregar testimonio -->
     <div class="row justify-content-center mb-5">
@@ -344,14 +344,18 @@ function convertirVideoURL(url) {
 
 function mostrarVideos(videos) {
     const container = document.getElementById('videos-container');
+
+    // Mostrar solo los 3 primeros videos inicialmente
+    const videosIniciales = 3;
     let html = '';
 
-    videos.forEach(video => {
+    videos.forEach((video, index) => {
         const embedUrl = convertirVideoURL(video.video_url);
         const descripcion = video.descripcion ? `<p class="video-descripcion">${video.descripcion}</p>` : '';
+        const claseOcultar = index >= videosIniciales ? 'video-oculto d-none' : '';
 
         html += `
-            <div class="col-lg-4 col-md-6 mb-4">
+            <div class="col-lg-4 col-md-6 mb-4 ${claseOcultar}">
                 <div class="video-card">
                     <div class="video-embed-container">
                         <iframe
@@ -375,6 +379,108 @@ function mostrarVideos(videos) {
     });
 
     container.innerHTML = html;
+
+    // Agregar botón "Mostrar más" si hay más de 3 videos
+    if (videos.length > videosIniciales) {
+        const btnMostrarMas = `
+            <div class="col-12 text-center mt-4">
+                <button id="btn-mostrar-mas-videos" class="btn btn-primary btn-lg" style="border-radius: 15px; padding: 12px 40px; font-weight: 600; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none; box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);">
+                    <i class="bi bi-chevron-down"></i> Mostrar más videos
+                </button>
+            </div>
+        `;
+        container.innerHTML += btnMostrarMas;
+
+        // Agregar evento al botón
+        const btnElement = document.getElementById('btn-mostrar-mas-videos');
+        if (btnElement) {
+            btnElement.addEventListener('click', function() {
+                const videosOcultos = document.querySelectorAll('.video-oculto');
+                const btnContainer = this.parentElement;
+
+                // Remover la clase d-none primero para hacer visible el elemento
+                videosOcultos.forEach(video => {
+                    video.classList.remove('d-none');
+                });
+
+                // Usar setTimeout para permitir que el navegador procese el cambio de display
+                setTimeout(() => {
+                    videosOcultos.forEach((video, index) => {
+                        // Agregar delay progresivo para cada video
+                        setTimeout(() => {
+                            video.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                            video.style.opacity = '1';
+                            video.style.transform = 'translateY(0)';
+                            video.classList.remove('video-oculto');
+                            video.classList.add('video-expandido');
+                        }, index * 100);
+                    });
+                }, 10);
+
+                // Cambiar el botón a "Mostrar menos"
+                this.style.transition = 'opacity 0.3s ease';
+                this.style.opacity = '0';
+                setTimeout(() => {
+                    btnContainer.innerHTML = `
+                        <button id="btn-mostrar-menos-videos" class="btn btn-primary btn-lg" style="border-radius: 15px; padding: 12px 40px; font-weight: 600; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none; box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);">
+                            <i class="bi bi-chevron-up"></i> Mostrar menos videos
+                        </button>
+                    `;
+
+                    const btnMenos = document.getElementById('btn-mostrar-menos-videos');
+                    btnMenos.style.opacity = '0';
+                    setTimeout(() => {
+                        btnMenos.style.transition = 'opacity 0.3s ease';
+                        btnMenos.style.opacity = '1';
+                    }, 10);
+
+                    // Evento para el botón "Mostrar menos"
+                    btnMenos.addEventListener('click', function() {
+                        const videosExpandidos = document.querySelectorAll('.video-expandido');
+
+                        // Ocultar videos con animación
+                        videosExpandidos.forEach((video, index) => {
+                            setTimeout(() => {
+                                video.style.opacity = '0';
+                                video.style.transform = 'translateY(20px)';
+                            }, index * 50);
+                        });
+
+                        setTimeout(() => {
+                            videosExpandidos.forEach(video => {
+                                video.classList.add('d-none');
+                                video.classList.remove('video-expandido');
+                                video.classList.add('video-oculto');
+                            });
+
+                            // Volver al botón "Mostrar más"
+                            this.style.opacity = '0';
+                            setTimeout(() => {
+                                btnContainer.innerHTML = `
+                                    <button id="btn-mostrar-mas-videos" class="btn btn-primary btn-lg" style="border-radius: 15px; padding: 12px 40px; font-weight: 600; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none; box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);">
+                                        <i class="bi bi-chevron-down"></i> Mostrar más videos
+                                    </button>
+                                `;
+
+                                const nuevoBtn = document.getElementById('btn-mostrar-mas-videos');
+                                nuevoBtn.style.opacity = '0';
+                                setTimeout(() => {
+                                    nuevoBtn.style.transition = 'opacity 0.3s ease';
+                                    nuevoBtn.style.opacity = '1';
+                                }, 10);
+
+                                // Re-asignar el evento click
+                                nuevoBtn.addEventListener('click', arguments.callee.bind(btnElement));
+
+                                // Hacer scroll hacia la sección de videos
+                                document.getElementById('videos-informativos').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                            }, 300);
+                        }, videosExpandidos.length * 50 + 200);
+                    });
+                }, 300);
+            });
+        }
+    }
 }
 
 // Cargar videos al cargar la página

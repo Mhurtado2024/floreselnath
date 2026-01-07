@@ -29,7 +29,7 @@ registrarVisita('productos.php');
 
     <main class="container mt-5">
         <h1 class="page-title text-center">TIENDA</h1>
-        <p class="page-subtitle text-center">Descubre nuestros productos de Flores de Bach</p>
+        <p class="page-subtitle text-center">Descubre nuestros productos</p>
 
         <!-- Banner de Envíos -->
         <div class="alert alert-info mb-4">

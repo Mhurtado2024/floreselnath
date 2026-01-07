@@ -292,6 +292,19 @@ main h1 {
   box-shadow: 0 8px 30px rgba(102, 126, 234, 0.4);
 }
 
+/* Botón Mostrar Menos Testimonios */
+#btn-mostrar-menos {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);
+  transition: all 0.3s ease;
+}
+
+#btn-mostrar-menos:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 30px rgba(102, 126, 234, 0.4);
+}
+
 /* Animación para testimonios ocultos */
 .testimonio-oculto {
   opacity: 0;
@@ -302,6 +315,38 @@ main h1 {
 .testimonio-oculto.d-none {
   display: none !important;
   transition: none;
+}
+
+/* Animación para videos ocultos */
+.video-oculto {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.video-oculto.d-none {
+  display: none !important;
+  transition: none;
+}
+
+/* Botón Mostrar Más Videos */
+#btn-mostrar-mas-videos {
+  transition: all 0.3s ease;
+}
+
+#btn-mostrar-mas-videos:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 30px rgba(102, 126, 234, 0.4) !important;
+}
+
+/* Botón Mostrar Menos Videos */
+#btn-mostrar-menos-videos {
+  transition: all 0.3s ease;
+}
+
+#btn-mostrar-menos-videos:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 30px rgba(102, 126, 234, 0.4) !important;
 }
 
 /* ==========================================
@@ -411,7 +456,7 @@ main h1 {
 }
 
 .video-descripcion {
-  font-size: 1.1rem;
+  font-size: 1.3rem;
   color: #666;
   margin-bottom: 10px;
   flex-grow: 1;
