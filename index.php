@@ -60,10 +60,10 @@ registrarVisita('index');
       <div style="position: absolute; top: -20px; right: -20px; font-size: 120px; opacity: 0.1;">🎁</div>
       <div class="row align-items-center">
         <div class="col-md-8 text-white text-md-start text-center mb-3 mb-md-0">
-          <h3 style="font-weight: 700; margin-bottom: 10px; font-size: 1.5rem;">
+          <h3 style="font-weight: 700; margin-bottom: 10px; font-size: 1.75rem;">
             <i class="bi bi-gift-fill"></i> ¡REGISTRATE Y OBTÉN 10% DE DESCUENTO!
           </h3>
-          <p style="margin-bottom: 0; font-size: 1.1rem; opacity: 0.95;">
+          <p style="margin-bottom: 0; font-size: 1.3rem; opacity: 0.95;">
             Al crear tu cuenta, recibirás un <strong>cupón del 10%</strong> válido en todos los productos de nuestra tienda y terapias. ¡No te lo pierdas!
           </p>
         </div>
@@ -88,18 +88,18 @@ registrarVisita('index');
       ELNATH
     </h1>
     <p class="subtitulo-principal" style="font-size: 1.3rem; color: #2e7d32; font-weight: 600; margin-bottom: 0;">
-      ✨ Terapias enfocadas en mejorar tu bienestar físico, mental,<br>
-      emocional y espiritual de forma integral ✨
+        Terapias enfocadas en mejorar tu bienestar físico, mental,<br>
+      emocional y espiritual de forma integral
     </p>
   </div>
-
-  <!-- Tarjetas de Información -->
+  
+  <!-- Tarjetas de Información
   <div class="row mb-5 g-3">
     <div class="col-md-4">
       <div style="background: white; padding: 25px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); height: 100%; border-top: 4px solid #667eea;">
         <div style="font-size: 2.5rem; text-align: center; margin-bottom: 15px;">🌸</div>
         <h5 style="color: #667eea; font-weight: 700; text-align: center; margin-bottom: 10px;">Bienestar Integral</h5>
-        <p style="text-align: center; color: #555; margin-bottom: 0; font-size: 0.95rem;">
+        <p style="text-align: center; color: #555; margin-bottom: 0; font-size: 1.25rem; font-weight: 500;">
           Tratamientos holísticos que equilibran cuerpo, mente y espíritu
         </p>
       </div>
@@ -108,7 +108,7 @@ registrarVisita('index');
       <div style="background: white; padding: 25px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); height: 100%; border-top: 4px solid #4caf50;">
         <div style="font-size: 2.5rem; text-align: center; margin-bottom: 15px;">🙏</div>
         <h5 style="color: #4caf50; font-weight: 700; text-align: center; margin-bottom: 10px;">Terapias Naturales</h5>
-        <p style="text-align: center; color: #555; margin-bottom: 0; font-size: 0.95rem;">
+        <p style="text-align: center; color: #555; margin-bottom: 0; font-size: 1.25rem; font-weight: 500;">
           Métodos reconocidos y respaldados para tu sanación
         </p>
       </div>
@@ -117,18 +117,21 @@ registrarVisita('index');
       <div style="background: white; padding: 25px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); height: 100%; border-top: 4px solid #ff9800;">
         <div style="font-size: 2.5rem; text-align: center; margin-bottom: 15px;">💖</div>
         <h5 style="color: #ff9800; font-weight: 700; text-align: center; margin-bottom: 10px;">Atención Personalizada</h5>
-        <p style="text-align: center; color: #555; margin-bottom: 0; font-size: 0.95rem;">
+        <p style="text-align: center; color: #555; margin-bottom: 0; font-size: 1.25rem; font-weight: 500;">
           Cada sesión adaptada a tus necesidades específicas
         </p>
       </div>
     </div>
-  </div>  
+  </div> 
+  --> 
 
   <!-- Sección Terapias -->
   <h2 class="section-title">TERAPIAS</h2>
+  <!--
   <p class="location-text text-center">
     <i class="bi bi-geo-alt-fill"></i> Quilpué, Región de Valparaíso
   </p>
+  -->
 
   <?php
   // Mostrar carrusel de terapias desde base de datos
@@ -139,7 +142,7 @@ registrarVisita('index');
     <!-- Sección Videos Informativos -->
   <section id="videos-informativos" class="mb-5">
     <h2 class="section-title">VIDEOS INFORMATIVOS</h2>
-    <p class="text-center text-muted mb-4">Conoce más sobre nuestras terapias y tratamientos</p>
+    <p class="text-center text-muted mb-4" style="font-size: 1.35rem; font-weight: 500;">Conoce más sobre nuestras terapias y tratamientos</p>
 
     <div id="videos-container" class="row justify-content-center">
       <!-- Los videos se cargarán aquí dinámicamente -->
@@ -158,8 +161,8 @@ registrarVisita('index');
             <i class="bi bi-truck" style="font-size: 4rem;"></i>
           </div>
           <div class="col-md-7">
-            <h4 class="mb-2"><strong>Productos con Envío a Todo Chile</strong></h4>
-            <p class="mb-0" style="font-size: 1.1rem;">Lleva nuestras Flores de Bach y productos a cualquier región del país. Entregas en 2-7 días hábiles.</p>
+            <h4 class="mb-2" style="font-size: 1.65rem;"><strong>Productos con Envío a Todo Chile</strong></h4>
+            <p class="mb-0" style="font-size: 1.3rem;">Lleva nuestras Flores de Bach y productos a cualquier región del país. Entregas en 2-7 días hábiles.</p>
           </div>
           <div class="col-md-3 text-center">
             <a href="tienda.php" class="btn btn-light btn-lg" style="border-radius: 15px; font-weight: bold; padding: 12px 30px;">
@@ -174,7 +177,7 @@ registrarVisita('index');
   <!-- Sección de Testimonios -->
   <section class="testimonios-section mt-5">
     <h2 class="section-title">TESTIMONIOS</h2>
-    <p class="text-muted mb-4">Últimas experiencias de nuestros clientes con las terapias</p>
+    <p class="text-muted mb-4" style="font-size: 1.35rem; font-weight: 500;">Últimas experiencias de nuestros clientes con las terapias</p>
 
     <!-- Formulario para agregar testimonio -->
     <div class="row justify-content-center mb-5">

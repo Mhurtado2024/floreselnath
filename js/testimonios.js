@@ -230,15 +230,15 @@ function crearCardTestimonio(testimonio, claseAdicional = '') {
                             <i class="bi bi-${iconoAvatar}-fill text-white fs-4"></i>
                         </div>
                         <div class="ms-3">
-                            <h6 class="mb-0 fw-bold">${escapeHtml(testimonio.nombre)}</h6>
-                            <small class="text-muted">${fechaFormateada}</small>
+                            <h6 class="mb-0 fw-bold" style="font-size: 1.15rem;">${escapeHtml(testimonio.nombre)}</h6>
+                            <small class="text-muted" style="font-size: 0.95rem;">${fechaFormateada}</small>
                         </div>
                     </div>
 
                     ${videoHTML}
 
                     ${tieneTexto ? `
-                        <p class="card-text text-muted" style="line-height: 1.6;">
+                        <p class="card-text text-muted" style="line-height: 1.6; font-size: 1.1rem;">
                             <i class="bi bi-quote text-primary"></i>
                             ${escapeHtml(testimonio.testimonio)}
                             <i class="bi bi-quote text-primary"></i>

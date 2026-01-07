@@ -279,8 +279,8 @@ if (!isset($_SESSION['admin_logged_in'])) {
                 </button>
             </li>
             <li class="nav-item">
-                <a class="nav-link" href="productos.php">
-                    <i class="bi bi-box"></i> Productos
+                <a class="nav-link" href="tienda.php">
+                    <i class="bi bi-shop"></i> Tienda
                 </a>
             </li>
             <li class="nav-item">
@@ -314,8 +314,8 @@ if (!isset($_SESSION['admin_logged_in'])) {
                 </a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" href="usuarios.php">
-                    <i class="bi bi-person-gear"></i> Usuarios
+                <a class="nav-link" href="backup.php">
+                    <i class="bi bi-download"></i> Backup
                 </a>
             </li>
         </ul>
