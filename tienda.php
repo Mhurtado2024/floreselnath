@@ -28,8 +28,10 @@ registrarVisita('productos.php');
     </div>
 
     <main class="container mt-5">
-        <h1 class="page-title text-center">TIENDA</h1>
-        <p class="page-subtitle text-center">Descubre nuestros productos</p>
+        <div class="text-center">
+            <h1 class="page-title">TIENDA</h1>
+            <p class="page-subtitle">Descubre nuestros productos</p>
+        </div>
 
         <!-- Banner de Envíos -->
         <div class="alert alert-info mb-4">

@@ -90,6 +90,55 @@ if (session_status() === PHP_SESSION_NONE) {
             margin-bottom: 12px;
         }
 
+        /* Colores para cada símbolo de geometría sagrada */
+        .icon-estrella {
+            color: #FFD700;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.8), 0 0 20px rgba(255, 215, 0, 0.5);
+        }
+
+        .icon-espiral {
+            color: #1E90FF;
+            text-shadow: 0 0 10px rgba(30, 144, 255, 0.8), 0 0 20px rgba(30, 144, 255, 0.5);
+        }
+
+        .icon-tetraedro {
+            color: #FF6347;
+            text-shadow: 0 0 10px rgba(255, 99, 71, 0.8), 0 0 20px rgba(255, 99, 71, 0.5);
+        }
+
+        .icon-hexaedro {
+            color: #9370DB;
+            text-shadow: 0 0 10px rgba(147, 112, 219, 0.8), 0 0 20px rgba(147, 112, 219, 0.5);
+        }
+
+        .icon-octaedro {
+            color: #FF1493;
+            text-shadow: 0 0 10px rgba(255, 20, 147, 0.8), 0 0 20px rgba(255, 20, 147, 0.5);
+        }
+
+        .icon-dodecaedro {
+            color: #00CED1;
+            text-shadow: 0 0 10px rgba(0, 206, 209, 0.8), 0 0 20px rgba(0, 206, 209, 0.5);
+        }
+
+        .icon-icosaedro {
+            color: #FF8C00;
+            text-shadow: 0 0 10px rgba(255, 140, 0, 0.8), 0 0 20px rgba(255, 140, 0, 0.5);
+        }
+
+        .icon-esfera {
+            color: #32CD32;
+            text-shadow: 0 0 10px rgba(50, 205, 50, 0.8), 0 0 20px rgba(50, 205, 50, 0.5);
+        }
+
+        .icon-metatron {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 15px rgba(102, 126, 234, 0.6);
+        }
+
         .benefit-text {
             font-size: 1rem;
             font-weight: 600;
@@ -346,36 +395,40 @@ if (session_status() === PHP_SESSION_NONE) {
 
     <div class="benefits-grid">
         <div class="benefit-card">
-            <div class="benefit-icon">⭕</div>
-            <div class="benefit-text">Flor de la Vida</div>
+            <div class="benefit-icon icon-estrella">✦</div>
+            <div class="benefit-text">Estrella</div>
         </div>
         <div class="benefit-card">
-            <div class="benefit-icon">🔺</div>
-            <div class="benefit-text">Merkaba</div>
+            <div class="benefit-icon icon-espiral">◉</div>
+            <div class="benefit-text">Espiral</div>
         </div>
         <div class="benefit-card">
-            <div class="benefit-icon">🌀</div>
-            <div class="benefit-text">Espiral Áurea</div>
+            <div class="benefit-icon icon-tetraedro">▲</div>
+            <div class="benefit-text">Tetraedro</div>
         </div>
         <div class="benefit-card">
-            <div class="benefit-icon">🔷</div>
-            <div class="benefit-text">Cubo de Metatrón</div>
+            <div class="benefit-icon icon-hexaedro">◼</div>
+            <div class="benefit-text">Hexaedro</div>
         </div>
         <div class="benefit-card">
-            <div class="benefit-icon">🕉️</div>
-            <div class="benefit-text">Sri Yantra</div>
+            <div class="benefit-icon icon-octaedro">◆</div>
+            <div class="benefit-text">Octaedro</div>
         </div>
         <div class="benefit-card">
-            <div class="benefit-icon">⬡</div>
-            <div class="benefit-text">Semilla de la Vida</div>
+            <div class="benefit-icon icon-dodecaedro">⬢</div>
+            <div class="benefit-text">Dodecaedro</div>
         </div>
         <div class="benefit-card">
-            <div class="benefit-icon">🔶</div>
-            <div class="benefit-text">Vesica Piscis</div>
+            <div class="benefit-icon icon-icosaedro">◇</div>
+            <div class="benefit-text">Icosaedro</div>
         </div>
         <div class="benefit-card">
-            <div class="benefit-icon">⚛️</div>
-            <div class="benefit-text">Sólidos Platónicos</div>
+            <div class="benefit-icon icon-esfera">●</div>
+            <div class="benefit-text">Esfera</div>
+        </div>
+        <div class="benefit-card">
+            <div class="benefit-icon icon-metatron">✧</div>
+            <div class="benefit-text">Metatrón Blend</div>
         </div>
     </div>
 

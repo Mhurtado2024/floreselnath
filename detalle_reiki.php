@@ -301,7 +301,7 @@ if (session_status() === PHP_SESSION_NONE) {
                     <div style="font-size: 2.5rem; text-align: center; margin-bottom: 15px;">✋</div>
                     <h4 style="color: #764ba2; font-weight: 700; text-align: center; margin-bottom: 15px;">Canalización de Energía</h4>
                     <p style="margin-bottom: 0; font-size: 1rem; line-height: 1.6; color: #555;">
-                        Esta terapia <strong>canaliza la energía universal</strong> a través de las manos del practicante hacia el receptor, promoviendo el equilibrio y la sanación a nivel físico, emocional, mental y espiritual.
+                        Esta terapia <strong>canaliza la energía universal</strong> a través de la imposición de manos el practicante hacia el receptor, promoviendo el equilibrio y la sanación a nivel físico, emocional, mental y espiritual.
                     </p>
                 </div>
             </div>
