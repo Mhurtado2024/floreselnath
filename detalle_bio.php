@@ -438,12 +438,12 @@ if (session_status() === PHP_SESSION_NONE) {
         </div>
     </div>
 
-    <!-- Otras Terapias -->
+    <!-- Otras Terapias --
     <h2 class="section-title">OTRAS TERAPIAS</h2>
 
     <div id="terapiasCarousel" class="carousel slide mt-5 mb-5" data-bs-interval="4000" data-bs-ride="carousel">
         <div class="carousel-inner">
-            <!-- Slide 1 -->
+            <!-- Slide 1 --
             <div class="carousel-item active">
                 <div class="row justify-content-center">
                     <div class="col-lg-4 col-md-6">
@@ -479,7 +479,7 @@ if (session_status() === PHP_SESSION_NONE) {
                 </div>
             </div>
 
-            <!-- Slide 2 -->
+            <!-- Slide 2 --
             <div class="carousel-item">
                 <div class="row justify-content-center">
                     <div class="col-lg-4 col-md-6">
@@ -516,8 +516,14 @@ if (session_status() === PHP_SESSION_NONE) {
             <span class="visually-hidden">Siguiente</span>
         </button>
     </div>
+    -->
 
     <div class="text-center mb-5">
+        <a href="terapias.php" class="btn btn-primary btn-lg mb-3" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none; padding: 15px 50px; font-size: 1.3rem; font-weight: 700; border-radius: 15px; box-shadow: 0 8px 30px rgba(102, 126, 234, 0.4); transition: all 0.3s ease; display: inline-block;">
+            <i class="bi bi-calendar-check"></i> Agendar Terapia
+        </a>
+        <br>
+        <br>
         <a href="index.php" class="btn-volver">
             <i class="bi bi-arrow-left"></i> Volver al inicio
         </a>
