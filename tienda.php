@@ -46,13 +46,34 @@ registrarVisita('productos.php');
             </div>
         </div>
 
-        <!-- Filtros por Tipo de Producto -->
+        <!-- Filtro Dropdown Elegante -->
         <div class="mb-4">
-            <div class="d-flex justify-content-center flex-wrap gap-2" id="filtros-container">
-                <button class="btn btn-filter active" data-tipo="todos" onclick="filtrarPorTipo('todos')">
-                    <i class="bi bi-grid-fill"></i> Todos
-                </button>
-                <!-- Los filtros se cargarán dinámicamente aquí -->
+            <div class="filtro-dropdown-container">
+                <label class="filtro-label">
+                    <i class="bi bi-funnel-fill"></i> Filtrar por Categoría
+                </label>
+                <div class="filtro-dropdown" id="filtro-dropdown">
+                    <button class="filtro-dropdown-btn" id="filtro-dropdown-btn" type="button">
+                        <span class="filtro-seleccionado">
+                            <i class="bi bi-grid-fill"></i> Todos los Productos
+                        </span>
+                        <i class="bi bi-chevron-down dropdown-arrow"></i>
+                    </button>
+                    <div class="filtro-dropdown-menu" id="filtro-dropdown-menu">
+                        <div class="filtro-search">
+                            <i class="bi bi-search"></i>
+                            <input type="text" id="filtro-search-input" placeholder="Buscar categoría..." />
+                        </div>
+                        <div class="filtro-opciones" id="filtro-opciones">
+                            <div class="filtro-opcion active" data-tipo="todos" onclick="seleccionarFiltro('todos', 'Todos los Productos', 'grid-fill')">
+                                <i class="bi bi-grid-fill"></i>
+                                <span>Todos los Productos</span>
+                                <i class="bi bi-check2 check-icon"></i>
+                            </div>
+                            <!-- Las categorías se cargarán dinámicamente aquí -->
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
 
@@ -111,16 +132,21 @@ registrarVisita('productos.php');
             // Ordenar alfabéticamente
             categorias.sort();
 
-            const filtrosContainer = document.getElementById('filtros-container');
+            const filtroOpciones = document.getElementById('filtro-opciones');
 
-            // Generar botones para cada categoría
+            // Generar opciones para cada categoría
             categorias.forEach(categoria => {
-                const button = document.createElement('button');
-                button.className = 'btn btn-filter';
-                button.setAttribute('data-tipo', categoria);
-                button.onclick = () => filtrarPorTipo(categoria);
-                button.innerHTML = `<i class="bi bi-${obtenerIconoTipo(categoria)}"></i> ${categoria}`;
-                filtrosContainer.appendChild(button);
+                const icono = obtenerIconoTipo(categoria);
+                const opcion = document.createElement('div');
+                opcion.className = 'filtro-opcion';
+                opcion.setAttribute('data-tipo', categoria);
+                opcion.onclick = () => seleccionarFiltro(categoria, categoria, icono);
+                opcion.innerHTML = `
+                    <i class="bi bi-${icono}"></i>
+                    <span>${categoria}</span>
+                    <i class="bi bi-check2 check-icon"></i>
+                `;
+                filtroOpciones.appendChild(opcion);
             });
         }
 
@@ -192,6 +218,65 @@ registrarVisita('productos.php');
                 stockTexto = `Stock bajo: ${stock} unidades`;
             }
 
+            // Generar selector de colores si el producto tiene colores
+            let selectorColores = '';
+            if (producto.colores && producto.colores.length > 0) {
+                selectorColores = `
+                    <div class="color-selector mb-3">
+                        <label class="color-label">
+                            <i class="bi bi-palette-fill"></i> Selecciona un color:
+                        </label>
+                        <div class="color-carousel-container" id="carousel-${producto.id}">
+                            <button class="carousel-btn carousel-btn-prev"
+                                    onclick="navegarCarrusel(${producto.id}, -1)"
+                                    aria-label="Color anterior">
+                                <i class="bi bi-chevron-left"></i>
+                            </button>
+
+                            <div class="color-carousel-wrapper">
+                                <div class="color-carousel" id="carousel-track-${producto.id}">
+                                    ${producto.colores.map((color, index) => {
+                                        const colorDisponible = parseInt(color.stock) > 0;
+                                        const colorClass = colorDisponible ? '' : 'color-disabled';
+                                        const checkedAttr = index === 0 && colorDisponible ? 'checked' : '';
+
+                                        return `
+                                            <div class="color-opcion ${colorClass} ${index === 0 && colorDisponible ? 'selected' : ''}"
+                                                 onclick="seleccionarColor(this, ${producto.id}, ${color.id}, ${color.stock})"
+                                                 title="${color.color_nombre}${!colorDisponible ? ' - Sin stock' : ' - Stock: ' + color.stock}">
+                                                <input type="radio"
+                                                       name="color_${producto.id}"
+                                                       value="${color.id}"
+                                                       data-stock="${color.stock}"
+                                                       data-nombre="${color.color_nombre}"
+                                                       ${checkedAttr}
+                                                       ${!colorDisponible ? 'disabled' : ''}>
+                                                <div class="color-circulo" style="background-color: ${color.color_hex};">
+                                                    ${!colorDisponible ? '<i class="bi bi-x-lg"></i>' : ''}
+                                                </div>
+                                                <span class="color-nombre">${color.color_nombre}</span>
+                                                <span class="color-stock">${colorDisponible ? color.stock + ' unid.' : 'Agotado'}</span>
+                                            </div>
+                                        `;
+                                    }).join('')}
+                                </div>
+                            </div>
+
+                            <button class="carousel-btn carousel-btn-next"
+                                    onclick="navegarCarrusel(${producto.id}, 1)"
+                                    aria-label="Siguiente color">
+                                <i class="bi bi-chevron-right"></i>
+                            </button>
+                        </div>
+                        <div class="carousel-indicators" id="indicators-${producto.id}">
+                            ${producto.colores.map((_, index) =>
+                                `<div class="indicator ${index === 0 ? 'active' : ''}" data-index="${index}"></div>`
+                            ).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
             return `
                 <div class="col-md-6 col-lg-4">
                     <div class="producto-card ${sinStock ? 'producto-sin-stock' : ''}">
@@ -209,6 +294,8 @@ registrarVisita('productos.php');
                                 <i class="bi bi-box-seam"></i> ${stockTexto}
                             </span>
                         </div>
+
+                        ${selectorColores}
 
                         <div class="precio-selector">
                             <div class="precio-opcion" onclick="seleccionarPrecio(this, ${producto.id}, 1, ${producto.precio_1}, ${producto.cantidad_1}, ${stock})">
@@ -262,15 +349,28 @@ registrarVisita('productos.php');
             return iconos[tipo] || 'box-seam';
         }
 
-        function filtrarPorTipo(tipo) {
+        function seleccionarFiltro(tipo, nombre, icono) {
             tipoActual = tipo;
 
-            // Actualizar botones activos
-            document.querySelectorAll('.btn-filter').forEach(btn => {
-                btn.classList.remove('active');
+            // Actualizar opciones activas
+            document.querySelectorAll('.filtro-opcion').forEach(opt => {
+                opt.classList.remove('active');
             });
-            document.querySelector(`[data-tipo="${tipo}"]`).classList.add('active');
+            document.querySelector(`.filtro-opcion[data-tipo="${tipo}"]`).classList.add('active');
 
+            // Actualizar el texto del botón
+            const btnTexto = document.querySelector('.filtro-seleccionado');
+            btnTexto.innerHTML = `<i class="bi bi-${icono}"></i> ${nombre}`;
+
+            // Cerrar el dropdown
+            document.getElementById('filtro-dropdown-menu').classList.remove('show');
+            document.querySelector('.dropdown-arrow').classList.remove('rotated');
+
+            // Filtrar productos
+            filtrarPorTipo(tipo);
+        }
+
+        function filtrarPorTipo(tipo) {
             if (tipo === 'todos') {
                 // Mostrar todos los productos sin agrupar
                 mostrarProductos(todosLosProductos, false);
@@ -279,6 +379,88 @@ registrarVisita('productos.php');
                 const productosFiltrados = todosLosProductos.filter(p => p.categoria === tipo);
                 mostrarProductos(productosFiltrados, true);
             }
+        }
+
+        // Estado de los carruseles (índice actual por producto)
+        const carruselesEstado = {};
+
+        function navegarCarrusel(productoId, direccion) {
+            const track = document.getElementById(`carousel-track-${productoId}`);
+            const items = track.querySelectorAll('.color-opcion');
+            const totalItems = items.length;
+
+            // Inicializar estado si no existe
+            if (!carruselesEstado[productoId]) {
+                carruselesEstado[productoId] = { indiceActual: 0, itemsPorVista: 3 };
+            }
+
+            const estado = carruselesEstado[productoId];
+
+            // Calcular cuántos items mostrar por vista (responsive)
+            const anchoContenedor = track.parentElement.offsetWidth;
+            estado.itemsPorVista = anchoContenedor < 400 ? 2 : 3;
+
+            // Calcular nuevo índice
+            const maxIndice = Math.max(0, totalItems - estado.itemsPorVista);
+            estado.indiceActual = Math.max(0, Math.min(maxIndice, estado.indiceActual + direccion));
+
+            // Calcular desplazamiento
+            const itemWidth = items[0].offsetWidth + 10; // 10px de gap
+            const desplazamiento = -(estado.indiceActual * itemWidth);
+
+            // Aplicar transformación
+            track.style.transform = `translateX(${desplazamiento}px)`;
+
+            // Actualizar indicadores
+            actualizarIndicadores(productoId, estado.indiceActual, totalItems);
+
+            // Actualizar visibilidad de botones
+            actualizarBotonesCarrusel(productoId, estado.indiceActual, maxIndice);
+        }
+
+        function actualizarIndicadores(productoId, indiceActual, totalItems) {
+            const indicatorsContainer = document.getElementById(`indicators-${productoId}`);
+            if (!indicatorsContainer) return;
+
+            const indicators = indicatorsContainer.querySelectorAll('.indicator');
+            indicators.forEach((indicator, index) => {
+                indicator.classList.toggle('active', index === indiceActual);
+            });
+        }
+
+        function actualizarBotonesCarrusel(productoId, indiceActual, maxIndice) {
+            const container = document.getElementById(`carousel-${productoId}`);
+            const btnPrev = container.querySelector('.carousel-btn-prev');
+            const btnNext = container.querySelector('.carousel-btn-next');
+
+            // Deshabilitar botón anterior si estamos al inicio
+            btnPrev.style.opacity = indiceActual === 0 ? '0.3' : '1';
+            btnPrev.style.cursor = indiceActual === 0 ? 'not-allowed' : 'pointer';
+            btnPrev.disabled = indiceActual === 0;
+
+            // Deshabilitar botón siguiente si estamos al final
+            btnNext.style.opacity = indiceActual >= maxIndice ? '0.3' : '1';
+            btnNext.style.cursor = indiceActual >= maxIndice ? 'not-allowed' : 'pointer';
+            btnNext.disabled = indiceActual >= maxIndice;
+        }
+
+        function seleccionarColor(elemento, productoId, colorId, stockColor) {
+            // Si el color está deshabilitado, no hacer nada
+            if (parseInt(stockColor) <= 0) {
+                alert('Este color no tiene stock disponible. Por favor, selecciona otro color.');
+                return;
+            }
+
+            // Remover selección de todos los colores del producto
+            const colores = document.querySelectorAll(`input[name="color_${productoId}"]`);
+            colores.forEach(color => {
+                color.closest('.color-opcion').classList.remove('selected');
+            });
+
+            // Marcar el color seleccionado
+            elemento.classList.add('selected');
+            const radio = elemento.querySelector('input[type="radio"]');
+            radio.checked = true;
         }
 
         function seleccionarPrecio(elemento, productoId, opcion, precio, cantidad, stock) {
@@ -318,10 +500,39 @@ registrarVisita('productos.php');
             const opcion = radioSeleccionado.value;
             const cantidadSeleccionada = parseInt(radioSeleccionado.dataset.cantidad) || 1;
 
-            // Validar que la cantidad no exceda el stock disponible
-            if (cantidadSeleccionada > stock) {
-                alert(`No hay suficiente stock disponible.\nStock actual: ${stock} unidades\nCantidad seleccionada: ${cantidadSeleccionada} unidades`);
-                return;
+            // Verificar si el producto tiene colores
+            const colorSeleccionado = document.querySelector(`input[name="color_${productoId}"]:checked`);
+            let colorId = null;
+            let colorNombre = null;
+
+            if (colorSeleccionado) {
+                colorId = parseInt(colorSeleccionado.value);
+                colorNombre = colorSeleccionado.dataset.nombre;
+                const stockColor = parseInt(colorSeleccionado.dataset.stock);
+
+                // Validar stock del color seleccionado
+                if (cantidadSeleccionada > stockColor) {
+                    alert(`No hay suficiente stock del color ${colorNombre}.\nStock disponible: ${stockColor} unidades\nCantidad seleccionada: ${cantidadSeleccionada} unidades`);
+                    return;
+                }
+            } else {
+                // Validar que la cantidad no exceda el stock disponible general
+                if (cantidadSeleccionada > stock) {
+                    alert(`No hay suficiente stock disponible.\nStock actual: ${stock} unidades\nCantidad seleccionada: ${cantidadSeleccionada} unidades`);
+                    return;
+                }
+            }
+
+            // Preparar datos para enviar
+            const datosCarrito = {
+                accion: 'agregar',
+                producto_id: productoId,
+                opcion: opcion
+            };
+
+            // Agregar color si fue seleccionado
+            if (colorId) {
+                datosCarrito.color_id = colorId;
             }
 
             // Enviar al carrito
@@ -330,17 +541,16 @@ registrarVisita('productos.php');
                 headers: {
                     'Content-Type': 'application/json',
                 },
-                body: JSON.stringify({
-                    accion: 'agregar',
-                    producto_id: productoId,
-                    opcion: opcion
-                })
+                body: JSON.stringify(datosCarrito)
             })
             .then(response => response.json())
             .then(data => {
                 if (data.success) {
                     actualizarContadorCarrito();
-                    mostrarNotificacion(`${nombreProducto} agregado al carrito`);
+                    const mensaje = colorNombre
+                        ? `${nombreProducto} (${colorNombre}) agregado al carrito`
+                        : `${nombreProducto} agregado al carrito`;
+                    mostrarNotificacion(mensaje);
                 } else {
                     alert('Error al agregar al carrito: ' + (data.message || 'Error desconocido'));
                 }
@@ -385,10 +595,49 @@ registrarVisita('productos.php');
             modal.show();
         }
 
+        // Toggle dropdown
+        function toggleDropdown() {
+            const menu = document.getElementById('filtro-dropdown-menu');
+            const arrow = document.querySelector('.dropdown-arrow');
+            menu.classList.toggle('show');
+            arrow.classList.toggle('rotated');
+        }
+
+        // Buscar en el dropdown
+        function buscarEnFiltro() {
+            const input = document.getElementById('filtro-search-input');
+            const filter = input.value.toLowerCase();
+            const opciones = document.querySelectorAll('.filtro-opcion');
+
+            opciones.forEach(opcion => {
+                const texto = opcion.querySelector('span').textContent.toLowerCase();
+                if (texto.includes(filter)) {
+                    opcion.style.display = 'flex';
+                } else {
+                    opcion.style.display = 'none';
+                }
+            });
+        }
+
         // Cargar productos al cargar la página
         document.addEventListener('DOMContentLoaded', () => {
             cargarProductos();
             actualizarContadorCarrito();
+
+            // Event listeners para el dropdown
+            document.getElementById('filtro-dropdown-btn').addEventListener('click', toggleDropdown);
+
+            // Event listener para búsqueda
+            document.getElementById('filtro-search-input').addEventListener('input', buscarEnFiltro);
+
+            // Cerrar dropdown al hacer clic fuera
+            document.addEventListener('click', (e) => {
+                const dropdown = document.getElementById('filtro-dropdown');
+                if (!dropdown.contains(e.target)) {
+                    document.getElementById('filtro-dropdown-menu').classList.remove('show');
+                    document.querySelector('.dropdown-arrow').classList.remove('rotated');
+                }
+            });
         });
     </script>
 </body>

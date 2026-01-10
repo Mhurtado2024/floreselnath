@@ -67,6 +67,25 @@ body {
   font-size: 0.9rem;
 }
 
+/* Color Badge in Cart */
+.item-color {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.color-badge {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px #ddd, 0 2px 4px rgba(0, 0, 0, 0.1);
+  display: inline-block;
+}
+
 /* Quantity Controls */
 .cantidad-control {
   display: flex;

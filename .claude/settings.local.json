@@ -94,7 +94,9 @@
       "Bash(dir C:xamppapachelogserror.log)",
       "Bash(curl -s http://localhost/floreselnath/api/productos.php)",
       "Bash(php verificar_cupones_db.php:*)",
-      "Bash(php:*)"
+      "Bash(php:*)",
+      "Bash(del temp_check_db.php db_add_colors.php)",
+      "Bash(C:xamppphpphp.exe -r \"\nrequire_once ''C:/xampp/htdocs/FloresElnath/config/database.php'';\n$pdo = getDBConnection\\(\\);\n$stmt = $pdo->query\\(''SELECT id, nombre FROM productos ORDER BY id DESC LIMIT 10''\\);\n$productos = $stmt->fetchAll\\(PDO::FETCH_ASSOC\\);\necho json_encode\\($productos, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE\\);\n\")"
     ]
   }
 }

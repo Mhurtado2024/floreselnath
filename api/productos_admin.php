@@ -24,6 +24,16 @@ try {
             $producto = $stmt->fetch(PDO::FETCH_ASSOC);
 
             if ($producto) {
+                // Obtener colores del producto
+                $stmtColores = $pdo->prepare("
+                    SELECT id, color_nombre, color_hex, stock, activo
+                    FROM producto_colores
+                    WHERE producto_id = ?
+                    ORDER BY color_nombre
+                ");
+                $stmtColores->execute([$_GET['id']]);
+                $producto['colores'] = $stmtColores->fetchAll(PDO::FETCH_ASSOC);
+
                 echo json_encode(['success' => true, 'producto' => $producto]);
             } else {
                 echo json_encode(['success' => false, 'message' => 'Producto no encontrado']);
@@ -57,6 +67,7 @@ try {
         $cantidad_3 = intval($_POST['cantidad_3'] ?? 3);
         $stock = intval($_POST['stock'] ?? 100);
         $activo = intval($_POST['activo'] ?? 1);
+        $colores = isset($_POST['colores']) ? json_decode($_POST['colores'], true) : [];
 
         // Validaciones
         if (empty($nombre) || empty($categoria) || empty($descripcion) || $precio_1 <= 0) {
@@ -110,6 +121,60 @@ try {
             }
         }
 
+        // Función auxiliar para guardar colores
+        $guardarColores = function($productoId, $colores) use ($pdo) {
+            // Obtener IDs de colores existentes
+            $stmtExistentes = $pdo->prepare("SELECT id FROM producto_colores WHERE producto_id = ?");
+            $stmtExistentes->execute([$productoId]);
+            $coloresExistentes = $stmtExistentes->fetchAll(PDO::FETCH_COLUMN);
+
+            // Obtener IDs de colores en el array recibido
+            $idsRecibidos = array_filter(array_column($colores, 'id'));
+
+            // Eliminar colores que no están en el array recibido
+            $idsAEliminar = array_diff($coloresExistentes, $idsRecibidos);
+            if (!empty($idsAEliminar)) {
+                // Convertir a array con índices consecutivos para evitar error HY093
+                $idsAEliminar = array_values($idsAEliminar);
+                $placeholders = implode(',', array_fill(0, count($idsAEliminar), '?'));
+                $stmtDelete = $pdo->prepare("DELETE FROM producto_colores WHERE id IN ($placeholders)");
+                $stmtDelete->execute($idsAEliminar);
+            }
+
+            // Actualizar o insertar colores
+            foreach ($colores as $color) {
+                if (!empty($color['id'])) {
+                    // Actualizar color existente
+                    $stmtUpdate = $pdo->prepare("
+                        UPDATE producto_colores
+                        SET color_nombre = ?, color_hex = ?, stock = ?, activo = ?
+                        WHERE id = ? AND producto_id = ?
+                    ");
+                    $stmtUpdate->execute([
+                        $color['color_nombre'],
+                        $color['color_hex'],
+                        $color['stock'],
+                        $color['activo'],
+                        $color['id'],
+                        $productoId
+                    ]);
+                } else {
+                    // Insertar nuevo color
+                    $stmtInsert = $pdo->prepare("
+                        INSERT INTO producto_colores (producto_id, color_nombre, color_hex, stock, activo)
+                        VALUES (?, ?, ?, ?, ?)
+                    ");
+                    $stmtInsert->execute([
+                        $productoId,
+                        $color['color_nombre'],
+                        $color['color_hex'],
+                        $color['stock'],
+                        $color['activo']
+                    ]);
+                }
+            }
+        };
+
         if ($id) {
             // Actualizar producto existente
             if ($imagenPath) {
@@ -144,6 +209,9 @@ try {
                 ]);
             }
 
+            // Guardar colores (ejecutar siempre, incluso si el array está vacío para eliminar colores)
+            $guardarColores($id, $colores);
+
             echo json_encode(['success' => true, 'message' => 'Producto actualizado correctamente']);
         } else {
             // Crear nuevo producto
@@ -160,7 +228,12 @@ try {
                 $stock, $activo
             ]);
 
-            echo json_encode(['success' => true, 'message' => 'Producto creado correctamente', 'id' => $pdo->lastInsertId()]);
+            $nuevoId = $pdo->lastInsertId();
+
+            // Guardar colores (ejecutar siempre, incluso si el array está vacío)
+            $guardarColores($nuevoId, $colores);
+
+            echo json_encode(['success' => true, 'message' => 'Producto creado correctamente', 'id' => $nuevoId]);
         }
     }
 

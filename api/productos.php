@@ -8,6 +8,11 @@ try {
     $sp = new StoredProcedures();
     $productos = $sp->obtenerProductos();
 
+    // Obtener colores para cada producto
+    foreach ($productos as &$producto) {
+        $producto['colores'] = $sp->obtenerColoresProducto($producto['id']);
+    }
+
     // Log para debugging
     error_log("Productos encontrados: " . count($productos));
 

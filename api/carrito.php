@@ -71,6 +71,7 @@ try {
                 // Agregar producto al carrito (código existente)
                 $productoId = $input['producto_id'] ?? null;
                 $opcion = $input['opcion'] ?? null;
+                $colorId = $input['color_id'] ?? null;
 
                 if (!$productoId || !$opcion) {
                     throw new Exception('Datos incompletos');
@@ -85,10 +86,31 @@ try {
                     throw new Exception('Producto no encontrado');
                 }
 
-                // Verificar stock disponible
+                // Información del color si fue seleccionado
+                $colorInfo = null;
                 $stockDisponible = (int)$producto['stock'];
-                if ($stockDisponible <= 0) {
-                    throw new Exception('Producto sin stock disponible');
+
+                if ($colorId) {
+                    // Obtener información del color
+                    $stmtColor = $pdo->prepare("SELECT * FROM producto_colores WHERE id = ? AND producto_id = ? AND activo = 1");
+                    $stmtColor->execute([$colorId, $productoId]);
+                    $colorInfo = $stmtColor->fetch();
+
+                    if (!$colorInfo) {
+                        throw new Exception('Color no encontrado o no disponible');
+                    }
+
+                    // Usar stock del color en lugar del stock general
+                    $stockDisponible = (int)$colorInfo['stock'];
+
+                    if ($stockDisponible <= 0) {
+                        throw new Exception('Color sin stock disponible');
+                    }
+                } else {
+                    // Verificar stock general disponible
+                    if ($stockDisponible <= 0) {
+                        throw new Exception('Producto sin stock disponible');
+                    }
                 }
 
                 // Determinar precio y cantidad según la opción
@@ -100,21 +122,31 @@ try {
                     throw new Exception("Stock insuficiente. Disponible: {$stockDisponible} unidades");
                 }
 
-                // Crear clave única para el carrito (producto + opción)
+                // Crear clave única para el carrito (producto + opción + color)
                 $claveCarrito = $productoId . '_' . $opcion;
+                if ($colorId) {
+                    $claveCarrito .= '_color_' . $colorId;
+                }
 
-                // Calcular total de unidades de este producto ya en el carrito
+                // Calcular total de unidades de este producto/color ya en el carrito
                 $unidadesEnCarrito = 0;
                 foreach ($_SESSION['carrito'] as $key => $item) {
                     if (isset($item['producto_id']) && $item['producto_id'] == $productoId) {
-                        $unidadesEnCarrito += $item['cantidad_unidades'] * $item['cantidad_items'];
+                        // Si tiene color, solo contar items del mismo color
+                        if ($colorId && isset($item['color_id']) && $item['color_id'] == $colorId) {
+                            $unidadesEnCarrito += $item['cantidad_unidades'] * $item['cantidad_items'];
+                        } elseif (!$colorId && !isset($item['color_id'])) {
+                            // Si no tiene color, solo contar items sin color
+                            $unidadesEnCarrito += $item['cantidad_unidades'] * $item['cantidad_items'];
+                        }
                     }
                 }
 
                 // Verificar que al agregar no exceda el stock total
                 $nuevasUnidades = $cantidad; // Unidades que se van a agregar
                 if (($unidadesEnCarrito + $nuevasUnidades) > $stockDisponible) {
-                    throw new Exception("Stock insuficiente. Ya tienes {$unidadesEnCarrito} unidades en el carrito. Stock disponible: {$stockDisponible}");
+                    $mensajeColor = $colorId ? " del color {$colorInfo['color_nombre']}" : "";
+                    throw new Exception("Stock insuficiente{$mensajeColor}. Ya tienes {$unidadesEnCarrito} unidades en el carrito. Stock disponible: {$stockDisponible}");
                 }
 
                 // Si ya existe en el carrito, incrementar cantidad
@@ -122,7 +154,7 @@ try {
                     $_SESSION['carrito'][$claveCarrito]['cantidad_items']++;
                 } else {
                     // Agregar nuevo item al carrito
-                    $_SESSION['carrito'][$claveCarrito] = [
+                    $itemCarrito = [
                         'tipo' => 'producto',
                         'producto_id' => $productoId,
                         'nombre' => $producto['nombre'],
@@ -132,6 +164,15 @@ try {
                         'precio_unitario' => $precio,
                         'cantidad_items' => 1 // Cuántos packs de este tipo
                     ];
+
+                    // Agregar información del color si existe
+                    if ($colorId && $colorInfo) {
+                        $itemCarrito['color_id'] = $colorId;
+                        $itemCarrito['color_nombre'] = $colorInfo['color_nombre'];
+                        $itemCarrito['color_hex'] = $colorInfo['color_hex'];
+                    }
+
+                    $_SESSION['carrito'][$claveCarrito] = $itemCarrito;
                 }
 
                 echo json_encode([

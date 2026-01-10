@@ -80,6 +80,67 @@ $extra_styles = '
         .precio-label {
             min-width: 80px;
         }
+
+        /* Estilos para gestión de colores */
+        .color-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            background: white;
+        }
+
+        .color-preview {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 3px solid #fff;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15), inset 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .color-info {
+            flex: 1;
+        }
+
+        .color-nombre-display {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #333;
+        }
+
+        .color-hex-display {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .color-stock-display {
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .stock-disponible {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .stock-bajo {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .stock-agotado {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        #color-hex-text {
+            max-width: 100px;
+        }
 </style>
 ';
 
@@ -187,6 +248,51 @@ include 'admin_header.php';
                     </div>
                 </div>
 
+                <!-- Sección de Gestión de Colores -->
+                <div class="row mt-4">
+                    <div class="col-12">
+                        <div class="card border-primary">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0"><i class="bi bi-palette-fill"></i> Gestión de Colores del Producto</h5>
+                            </div>
+                            <div class="card-body">
+                                <p class="text-muted">Agrega los colores disponibles para este producto. Puedes gestionar el stock individualmente por cada color.</p>
+
+                                <!-- Formulario para agregar color -->
+                                <div class="row mb-3">
+                                    <div class="col-md-4">
+                                        <label for="color-nombre" class="form-label">Nombre del Color</label>
+                                        <input type="text" class="form-control" id="color-nombre" placeholder="Ej: Blanco, Rosa, Azul">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label for="color-hex" class="form-label">Color (Hex)</label>
+                                        <div class="input-group">
+                                            <input type="color" class="form-control form-control-color" id="color-hex" value="#FFFFFF">
+                                            <input type="text" class="form-control" id="color-hex-text" value="#FFFFFF" maxlength="7">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <label for="color-stock" class="form-label">Stock</label>
+                                        <input type="number" class="form-control" id="color-stock" value="0" min="0">
+                                    </div>
+                                    <div class="col-md-3 d-flex align-items-end">
+                                        <button type="button" class="btn btn-success w-100" onclick="agregarColor()">
+                                            <i class="bi bi-plus-circle"></i> Agregar Color
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Lista de colores agregados -->
+                                <div id="lista-colores-producto">
+                                    <p class="text-muted text-center py-3">
+                                        <i class="bi bi-info-circle"></i> No hay colores agregados aún
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="d-flex gap-2">
                     <button type="submit" class="btn btn-success">
                         <i class="bi bi-check-circle"></i> Guardar Producto
@@ -284,6 +390,9 @@ include 'admin_header.php';
 <?php
 $extra_scripts = <<<'EOT'
 <script>
+        // Array temporal para almacenar colores del producto
+        let coloresTemporales = [];
+
         // Cargar productos al cargar la página
         document.addEventListener("DOMContentLoaded", function() {
             // Ejecutar auto-instalación primero
@@ -295,6 +404,18 @@ $extra_scripts = <<<'EOT'
                 // Continuar aunque falle la instalación
                 cargarProductos();
                 cargarTiposProductoSelect();
+            });
+
+            // Sincronizar input de color con texto hex
+            document.getElementById('color-hex').addEventListener('input', function(e) {
+                document.getElementById('color-hex-text').value = e.target.value.toUpperCase();
+            });
+
+            document.getElementById('color-hex-text').addEventListener('input', function(e) {
+                const hex = e.target.value;
+                if (/^#[0-9A-F]{6}$/i.test(hex)) {
+                    document.getElementById('color-hex').value = hex;
+                }
             });
         });
 
@@ -335,6 +456,120 @@ $extra_scripts = <<<'EOT'
             document.getElementById('formulario-producto').style.display = 'none';
             document.getElementById('form-producto').reset();
             document.getElementById('preview-container').innerHTML = '';
+            coloresTemporales = [];
+            renderizarListaColores();
+        }
+
+        // ========== GESTIÓN DE COLORES ==========
+
+        // Agregar color al array temporal
+        function agregarColor() {
+            const nombre = document.getElementById('color-nombre').value.trim();
+            const hex = document.getElementById('color-hex-text').value.trim();
+            const stock = parseInt(document.getElementById('color-stock').value) || 0;
+
+            if (!nombre) {
+                alert('Por favor, ingresa un nombre para el color');
+                return;
+            }
+
+            if (!/^#[0-9A-F]{6}$/i.test(hex)) {
+                alert('Por favor, ingresa un código hexadecimal válido (ej: #FFFFFF)');
+                return;
+            }
+
+            // Verificar si el color ya existe
+            if (coloresTemporales.some(c => c.color_nombre.toLowerCase() === nombre.toLowerCase())) {
+                alert('Ya existe un color con ese nombre');
+                return;
+            }
+
+            // Agregar color al array temporal
+            coloresTemporales.push({
+                id: null, // null para colores nuevos
+                color_nombre: nombre,
+                color_hex: hex.toUpperCase(),
+                stock: stock,
+                activo: 1
+            });
+
+            // Limpiar formulario de color
+            document.getElementById('color-nombre').value = '';
+            document.getElementById('color-hex').value = '#FFFFFF';
+            document.getElementById('color-hex-text').value = '#FFFFFF';
+            document.getElementById('color-stock').value = '0';
+
+            // Renderizar lista
+            renderizarListaColores();
+        }
+
+        // Renderizar lista de colores
+        function renderizarListaColores() {
+            const container = document.getElementById('lista-colores-producto');
+
+            if (coloresTemporales.length === 0) {
+                container.innerHTML = `
+                    <p class="text-muted text-center py-3">
+                        <i class="bi bi-info-circle"></i> No hay colores agregados aún
+                    </p>
+                `;
+                return;
+            }
+
+            let html = '';
+            coloresTemporales.forEach((color, index) => {
+                let stockClass = 'stock-agotado';
+                let stockText = 'Agotado';
+
+                if (color.stock > 10) {
+                    stockClass = 'stock-disponible';
+                    stockText = `${color.stock} unidades`;
+                } else if (color.stock > 0) {
+                    stockClass = 'stock-bajo';
+                    stockText = `${color.stock} unidades`;
+                }
+
+                html += `
+                    <div class="color-item">
+                        <div class="color-preview" style="background-color: ${color.color_hex}"></div>
+                        <div class="color-info">
+                            <div class="color-nombre-display">${color.color_nombre}</div>
+                            <div class="color-hex-display">${color.color_hex}</div>
+                        </div>
+                        <span class="color-stock-display ${stockClass}">${stockText}</span>
+                        <button type="button" class="btn btn-sm btn-warning" onclick="editarColor(${index})">
+                            <i class="bi bi-pencil"></i> Editar
+                        </button>
+                        <button type="button" class="btn btn-sm btn-danger" onclick="eliminarColor(${index})">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        // Editar color
+        function editarColor(index) {
+            const color = coloresTemporales[index];
+
+            // Llenar formulario con datos del color
+            document.getElementById('color-nombre').value = color.color_nombre;
+            document.getElementById('color-hex').value = color.color_hex;
+            document.getElementById('color-hex-text').value = color.color_hex;
+            document.getElementById('color-stock').value = color.stock;
+
+            // Eliminar el color del array
+            eliminarColor(index);
+        }
+
+        // Eliminar color
+        function eliminarColor(index) {
+            if (confirm('¿Estás seguro de eliminar este color?')) {
+                coloresTemporales.splice(index, 1);
+                renderizarListaColores();
+            }
         }
 
         // Previsualizar imagen
@@ -381,6 +616,9 @@ $extra_scripts = <<<'EOT'
             formData.append('cantidad_3', document.getElementById('cantidad_3').value);
             formData.append('stock', document.getElementById('stock').value);
             formData.append('activo', document.getElementById('activo').checked ? 1 : 0);
+
+            // Agregar colores como JSON
+            formData.append('colores', JSON.stringify(coloresTemporales));
 
             // Agregar imagen si existe
             const imagenInput = document.getElementById('imagen');
@@ -515,6 +753,21 @@ $extra_scripts = <<<'EOT'
                             document.getElementById('preview-container').innerHTML =
                                 `<img src="../${p.imagen}" class="preview-imagen" alt="Imagen actual">
                                  <small class="d-block mt-1 text-muted">Imagen actual (sube una nueva para reemplazarla)</small>`;
+                        }
+
+                        // Cargar colores existentes
+                        if (p.colores && p.colores.length > 0) {
+                            coloresTemporales = p.colores.map(color => ({
+                                id: color.id,
+                                color_nombre: color.color_nombre,
+                                color_hex: color.color_hex,
+                                stock: color.stock,
+                                activo: color.activo
+                            }));
+                            renderizarListaColores();
+                        } else {
+                            coloresTemporales = [];
+                            renderizarListaColores();
                         }
 
                         document.getElementById('formulario-producto').style.display = 'block';

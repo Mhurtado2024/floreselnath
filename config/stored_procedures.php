@@ -29,6 +29,17 @@ class StoredProcedures {
         return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 
+    public function obtenerColoresProducto($productoId) {
+        $stmt = $this->pdo->prepare("
+            SELECT id, color_nombre, color_hex, stock, activo
+            FROM producto_colores
+            WHERE producto_id = ? AND activo = 1
+            ORDER BY color_nombre
+        ");
+        $stmt->execute([$productoId]);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
     // =====================================================
     // REGIONES Y COMUNAS
     // =====================================================

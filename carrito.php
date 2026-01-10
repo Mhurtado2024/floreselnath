@@ -104,6 +104,17 @@ registrarVisita('carrito.php');
                         imagen = item.imagen;
                     }
 
+                    // Generar indicador de color si existe
+                    let indicadorColor = '';
+                    if (item.color_id && item.color_nombre) {
+                        indicadorColor = `
+                            <div class="item-color">
+                                <div class="color-badge" style="background-color: ${item.color_hex};" title="${item.color_nombre}"></div>
+                                <span>Color: ${item.color_nombre}</span>
+                            </div>
+                        `;
+                    }
+
                     html += `
                         <div class="carrito-item">
                             <img src="${imagen}" alt="${item.nombre}" class="item-imagen"
@@ -113,6 +124,7 @@ registrarVisita('carrito.php');
                                 <div class="item-detalles">
                                     ${detalles}
                                 </div>
+                                ${indicadorColor}
                             </div>
                             <div class="d-flex align-items-center gap-3">
                                 <div class="cantidad-control">
