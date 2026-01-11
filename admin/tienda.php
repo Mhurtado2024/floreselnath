@@ -204,9 +204,9 @@ include 'admin_header.php';
 
                     <div class="col-md-6">
                         <div class="mb-3">
-                            <label for="imagen" class="form-label">Imagen del Producto</label>
+                            <label for="imagen" class="form-label">Imagen del Producto <span class="text-danger">*</span></label>
                             <input type="file" class="form-control" id="imagen" accept="image/*" onchange="previsualizarImagen(event)">
-                            <small class="form-text text-muted">Formatos permitidos: JPG, PNG, WebP (máx. 2MB)</small>
+                            <small class="form-text text-muted">Formatos permitidos: JPG, PNG, WebP (máx. 4MB). <strong>Obligatoria para productos nuevos.</strong></small>
                             <div id="preview-container"></div>
                         </div>
 
@@ -578,9 +578,9 @@ $extra_scripts = <<<'EOT'
             const previewContainer = document.getElementById('preview-container');
 
             if (file) {
-                // Validar tamaño (2MB máximo)
-                if (file.size > 2 * 1024 * 1024) {
-                    alert('La imagen es muy grande. El tamaño máximo es 2MB.');
+                // Validar tamaño (4MB máximo)
+                if (file.size > 4 * 1024 * 1024) {
+                    alert('La imagen es muy grande. El tamaño máximo es 4MB.');
                     event.target.value = '';
                     previewContainer.innerHTML = '';
                     return;

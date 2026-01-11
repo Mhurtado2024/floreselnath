@@ -75,6 +75,12 @@ try {
             exit;
         }
 
+        // Validar que los productos nuevos tengan imagen
+        if (!$id && (!isset($_FILES['imagen']) || $_FILES['imagen']['error'] !== UPLOAD_ERR_OK)) {
+            echo json_encode(['success' => false, 'message' => 'La imagen es obligatoria para productos nuevos']);
+            exit;
+        }
+
         // Procesar imagen si existe
         $imagenPath = null;
         if (isset($_FILES['imagen']) && $_FILES['imagen']['error'] === UPLOAD_ERR_OK) {
@@ -87,9 +93,9 @@ try {
                 exit;
             }
 
-            // Validar tamaño (2MB máximo)
-            if ($_FILES['imagen']['size'] > 2 * 1024 * 1024) {
-                echo json_encode(['success' => false, 'message' => 'La imagen es muy grande (máximo 2MB)']);
+            // Validar tamaño (4MB máximo)
+            if ($_FILES['imagen']['size'] > 4 * 1024 * 1024) {
+                echo json_encode(['success' => false, 'message' => 'La imagen es muy grande (máximo 4MB)']);
                 exit;
             }
 
