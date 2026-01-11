@@ -1,0 +1,91 @@
+================================================================================
+ARCHIVOS QUE DEBES SUBIR AL SERVIDOR DE PRODUCCIÓN
+================================================================================
+
+Fecha: 2026-01-11
+Problema: Error de directorio temporal al subir imágenes en producción
+
+================================================================================
+ARCHIVOS OBLIGATORIOS (resolver el problema):
+================================================================================
+
+1. api/productos_admin.php
+   - Contiene la validación corregida
+   - Permite crear productos sin imagen si hay error de directorio temporal
+   - CRÍTICO: Este archivo DEBE subirse
+
+2. .htaccess (raíz del proyecto)
+   - Configuración de límites de carga (8MB)
+   - Configuración de directorio temporal
+   - Actualizar el existente en el servidor
+
+3. admin/tienda.php
+   - Validación frontend de imagen
+   - Gestión de colores actualizada
+   - Mejor manejo de errores
+
+================================================================================
+ARCHIVOS OPCIONALES (mejoras adicionales):
+================================================================================
+
+4. tmp/ (directorio completo con sus archivos)
+   - tmp/.htaccess
+   - tmp/index.php
+   - Directorio temporal alternativo
+
+5. php.ini (si tu hosting lo permite)
+   - Configuración PHP personalizada
+   - Algunos hostings no permiten php.ini local
+
+6. setup_temp_dir.php
+   - Script de diagnóstico
+   - Usar solo temporalmente para verificar configuración
+   - ELIMINAR después de usar
+
+7. fix_null_images.php
+   - Script para asignar imágenes a productos sin imagen
+   - Útil para productos que quedaron sin imagen
+
+8. diagnostico_upload.php
+   - Script de diagnóstico de carga de archivos
+   - Usar temporalmente para verificar
+   - ELIMINAR después de usar
+
+================================================================================
+VERIFICACIÓN DESPUÉS DE SUBIR:
+================================================================================
+
+1. Verifica que el archivo productos_admin.php se haya subido correctamente:
+   - Accede a: https://terapiascomplementariaselnath.cl/admin/tienda.php
+   - Intenta crear un producto nuevo con imagen
+   - El error debería cambiar o desaparecer
+
+2. Si quieres verificar la configuración del servidor:
+   - Accede a: https://terapiascomplementariaselnath.cl/setup_temp_dir.php
+   - Este script te dirá qué está funcionando y qué no
+
+3. Si aún hay problemas con el directorio temporal:
+   - El sistema permitirá crear productos SIN imagen
+   - Usa fix_null_images.php para asignar imágenes después
+
+================================================================================
+ORDEN RECOMENDADO DE SUBIDA:
+================================================================================
+
+1º. api/productos_admin.php (CRÍTICO)
+2º. .htaccess
+3º. admin/tienda.php
+4º. tmp/ (directorio completo)
+5º. Archivos de diagnóstico (opcionales, temporales)
+
+================================================================================
+NOTAS IMPORTANTES:
+================================================================================
+
+- Hacer BACKUP antes de subir archivos
+- Los archivos de diagnóstico (setup_temp_dir.php, diagnostico_upload.php)
+  deben ELIMINARSE después de usarlos por seguridad
+- Si el problema persiste, contacta al proveedor de hosting para que
+  configuren correctamente el directorio temporal de PHP
+
+================================================================================

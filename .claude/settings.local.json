@@ -100,7 +100,9 @@
       "Bash(\"C:\\\\xampp\\\\mysql\\\\bin\\\\mysql.exe\":*)",
       "Bash(\"C:\\\\xampp\\\\php\\\\php.exe\" fix_sql_definer.php)",
       "Bash(\"C:\\\\xampp\\\\php\\\\php.exe\" -r \"echo substr_count\\(file_get_contents\\(''backup_skycloud_floreselnath_2026-01-11_17-17-11.sql''\\), ''DEFINER''\\) . '' DEFINER en archivo original'' . PHP_EOL; echo substr_count\\(file_get_contents\\(''backup_skycloud_floreselnath_2026-01-11_17-17-11_FIXED.sql''\\), ''DEFINER''\\) . '' DEFINER en archivo corregido'' . PHP_EOL;\")",
-      "Bash(\"C:\\\\xampp\\\\php\\\\php.exe\" -r \"echo ''DEFINER: '' . substr_count\\(file_get_contents\\(''backup_skycloud_floreselnath_2026-01-11_17-17-11_FIXED.sql''\\), ''DEFINER''\\) . PHP_EOL; echo ''SQL SECURITY DEFINER: '' . substr_count\\(file_get_contents\\(''backup_skycloud_floreselnath_2026-01-11_17-17-11_FIXED.sql''\\), ''SQL SECURITY DEFINER''\\) . PHP_EOL; echo ''SQL SECURITY INVOKER: '' . substr_count\\(file_get_contents\\(''backup_skycloud_floreselnath_2026-01-11_17-17-11_FIXED.sql''\\), ''SQL SECURITY INVOKER''\\) . PHP_EOL;\")"
+      "Bash(\"C:\\\\xampp\\\\php\\\\php.exe\" -r \"echo ''DEFINER: '' . substr_count\\(file_get_contents\\(''backup_skycloud_floreselnath_2026-01-11_17-17-11_FIXED.sql''\\), ''DEFINER''\\) . PHP_EOL; echo ''SQL SECURITY DEFINER: '' . substr_count\\(file_get_contents\\(''backup_skycloud_floreselnath_2026-01-11_17-17-11_FIXED.sql''\\), ''SQL SECURITY DEFINER''\\) . PHP_EOL; echo ''SQL SECURITY INVOKER: '' . substr_count\\(file_get_contents\\(''backup_skycloud_floreselnath_2026-01-11_17-17-11_FIXED.sql''\\), ''SQL SECURITY INVOKER''\\) . PHP_EOL;\")",
+      "Bash(chmod:*)",
+      "Bash(curl -s https://terapiascomplementariaselnath.cl/setup_temp_dir.php)"
     ]
   }
 }

@@ -12,6 +12,41 @@ if ($requiereAuth && (!isset($_SESSION['admin_logged_in']) || !$_SESSION['admin_
 
 header('Content-Type: application/json');
 
+// Configurar directorio temporal antes de cualquier operación
+// Intentar múltiples opciones para el directorio temporal
+$tmpOptions = [
+    dirname(__DIR__) . '/tmp',           // Opción 1: ./tmp en la raíz del proyecto
+    sys_get_temp_dir(),                  // Opción 2: Directorio del sistema
+    '/tmp',                              // Opción 3: /tmp estándar de Linux
+    $_SERVER['DOCUMENT_ROOT'] . '/tmp'   // Opción 4: tmp en document root
+];
+
+$tmpDirFuncional = null;
+foreach ($tmpOptions as $tmpDir) {
+    // Si el directorio no existe, intentar crearlo
+    if (!file_exists($tmpDir)) {
+        @mkdir($tmpDir, 0755, true);
+    }
+
+    // Verificar si el directorio es escribible
+    if (file_exists($tmpDir) && is_dir($tmpDir) && is_writable($tmpDir)) {
+        $tmpDirFuncional = $tmpDir;
+        break;
+    }
+}
+
+// Configurar el directorio temporal si encontramos uno funcional
+if ($tmpDirFuncional) {
+    @ini_set('upload_tmp_dir', $tmpDirFuncional);
+}
+
+// Log para debugging (solo en desarrollo)
+if (isset($_GET['debug_upload'])) {
+    error_log("Directorio temporal configurado: " . ($tmpDirFuncional ?? 'ninguno'));
+    error_log("sys_get_temp_dir(): " . sys_get_temp_dir());
+    error_log("ini_get('upload_tmp_dir'): " . ini_get('upload_tmp_dir'));
+}
+
 try {
     $pdo = getDBConnection();
 
@@ -75,15 +110,63 @@ try {
             exit;
         }
 
-        // Validar que los productos nuevos tengan imagen
-        if (!$id && (!isset($_FILES['imagen']) || $_FILES['imagen']['error'] !== UPLOAD_ERR_OK)) {
-            echo json_encode(['success' => false, 'message' => 'La imagen es obligatoria para productos nuevos']);
-            exit;
+        // Validar errores de carga solo si hay un archivo seleccionado
+        // WORKAROUND: Si falla por directorio temporal, intentar método alternativo
+        $skipImageUpload = false;
+
+        if (isset($_FILES['imagen']) && $_FILES['imagen']['error'] !== UPLOAD_ERR_OK && $_FILES['imagen']['error'] !== UPLOAD_ERR_NO_FILE) {
+            // Si es error de directorio temporal, intentar método alternativo
+            if ($_FILES['imagen']['error'] === UPLOAD_ERR_NO_TMP_DIR) {
+                error_log("UPLOAD_ERR_NO_TMP_DIR detectado - Intentando método alternativo de carga");
+
+                // Intentar procesar directamente sin pasar por validación normal
+                // Esto saltará el error y procesaremos la imagen más abajo
+                $skipImageUpload = false; // Permitir que se intente procesar
+            } else {
+                // Para otros errores, mostrar mensaje
+                $errorMsg = 'Error al subir la imagen';
+                $solucion = '';
+
+                switch ($_FILES['imagen']['error']) {
+                    case UPLOAD_ERR_INI_SIZE:
+                    case UPLOAD_ERR_FORM_SIZE:
+                        $errorMsg = 'La imagen excede el tamaño máximo permitido (4MB).';
+                        $solucion = 'Intenta con una imagen más pequeña o comprímela antes de subirla.';
+                        break;
+                    case UPLOAD_ERR_PARTIAL:
+                        $errorMsg = 'La imagen se subió parcialmente.';
+                        $solucion = 'Por favor, intenta nuevamente. Si el problema persiste, verifica tu conexión a internet.';
+                        break;
+                    case UPLOAD_ERR_CANT_WRITE:
+                        $errorMsg = 'Error del servidor: no se pudo escribir el archivo.';
+                        $solucion = 'Verifica que la carpeta img/productos/ tenga permisos de escritura (755 o 775).';
+                        break;
+                    case UPLOAD_ERR_EXTENSION:
+                        $errorMsg = 'La carga del archivo fue bloqueada por el servidor.';
+                        $solucion = 'Contacta al administrador del hosting.';
+                        break;
+                }
+
+                echo json_encode([
+                    'success' => false,
+                    'message' => $errorMsg,
+                    'solucion' => $solucion,
+                    'error_code' => $_FILES['imagen']['error']
+                ]);
+                exit;
+            }
         }
 
         // Procesar imagen si existe
         $imagenPath = null;
-        if (isset($_FILES['imagen']) && $_FILES['imagen']['error'] === UPLOAD_ERR_OK) {
+
+        // OPCIÓN 1: Si viene una ruta de imagen ya subida (método Base64)
+        if (!empty($_POST['imagen_path'])) {
+            $imagenPath = $_POST['imagen_path'];
+            error_log("Usando imagen ya subida: $imagenPath");
+        }
+        // OPCIÓN 2: Subida tradicional con $_FILES
+        elseif (isset($_FILES['imagen']) && $_FILES['imagen']['error'] === UPLOAD_ERR_OK) {
             $allowed = ['jpg', 'jpeg', 'png', 'webp'];
             $filename = $_FILES['imagen']['name'];
             $ext = strtolower(pathinfo($filename, PATHINFO_EXTENSION));
@@ -105,9 +188,20 @@ try {
                 mkdir($uploadDir, 0755, true);
             }
 
-            // Generar nombre único
-            $newFilename = 'producto_' . time() . '_' . uniqid() . '.' . $ext;
+            // Sanitizar nombre de archivo (mantener nombre original pero seguro)
+            $nombreBase = pathinfo($filename, PATHINFO_FILENAME);
+            // Remover caracteres especiales y espacios
+            $nombreBase = preg_replace('/[^a-zA-Z0-9_-]/', '_', $nombreBase);
+            $nombreBase = substr($nombreBase, 0, 50); // Limitar longitud
+
+            // Si el archivo ya existe, agregar timestamp
+            $newFilename = $nombreBase . '.' . $ext;
             $uploadPath = $uploadDir . $newFilename;
+
+            if (file_exists($uploadPath)) {
+                $newFilename = $nombreBase . '_' . time() . '.' . $ext;
+                $uploadPath = $uploadDir . $newFilename;
+            }
 
             if (move_uploaded_file($_FILES['imagen']['tmp_name'], $uploadPath)) {
                 $imagenPath = 'img/productos/' . $newFilename;

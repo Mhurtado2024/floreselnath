@@ -51,6 +51,23 @@ Options -Indexes
 # Límite de tamaño de petición (10MB)
 LimitRequestBody 10485760
 
+# Límites PHP para carga de archivos
+<IfModule mod_php.c>
+    php_value upload_max_filesize 8M
+    php_value post_max_size 10M
+    php_value max_execution_time 300
+    php_value max_input_time 300
+    php_value memory_limit 128M
+    php_flag file_uploads On
+    php_value upload_tmp_dir "tmp"
+</IfModule>
+
+# Para LiteSpeed/PHP-FPM usar directorio temporal relativo
+<IfModule litespeed>
+    php_value upload_tmp_dir "tmp"
+    php_flag file_uploads On
+</IfModule>
+
 # ==============================================================================
 # REWRITE RULES
 # ==============================================================================
