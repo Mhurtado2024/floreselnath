@@ -283,7 +283,10 @@ function backupViews($pdo, $dbName) {
         $row = $stmt->fetch(PDO::FETCH_NUM);
 
         if ($row && isset($row[1])) {
-            $sql .= $row[1] . ";\n\n";
+            $createView = $row[1];
+            // Remover DEFINER para evitar problemas de permisos al restaurar
+            $createView = preg_replace('/DEFINER=`[^`]+`@`[^`]+`\s+/', '', $createView);
+            $sql .= $createView . ";\n\n";
         }
     }
 
@@ -318,7 +321,10 @@ function backupTriggers($pdo, $dbName) {
             $row = $stmt->fetch(PDO::FETCH_NUM);
 
             if ($row && isset($row[2])) {
-                $sql .= $row[2] . "$$\n\n";
+                $createTrigger = $row[2];
+                // Remover DEFINER para evitar problemas de permisos al restaurar
+                $createTrigger = preg_replace('/DEFINER=`[^`]+`@`[^`]+`\s+/', '', $createTrigger);
+                $sql .= $createTrigger . "$$\n\n";
             }
         }
 

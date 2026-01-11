@@ -96,7 +96,11 @@
       "Bash(php verificar_cupones_db.php:*)",
       "Bash(php:*)",
       "Bash(del temp_check_db.php db_add_colors.php)",
-      "Bash(C:xamppphpphp.exe -r \"\nrequire_once ''C:/xampp/htdocs/FloresElnath/config/database.php'';\n$pdo = getDBConnection\\(\\);\n$stmt = $pdo->query\\(''SELECT id, nombre FROM productos ORDER BY id DESC LIMIT 10''\\);\n$productos = $stmt->fetchAll\\(PDO::FETCH_ASSOC\\);\necho json_encode\\($productos, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE\\);\n\")"
+      "Bash(C:xamppphpphp.exe -r \"\nrequire_once ''C:/xampp/htdocs/FloresElnath/config/database.php'';\n$pdo = getDBConnection\\(\\);\n$stmt = $pdo->query\\(''SELECT id, nombre FROM productos ORDER BY id DESC LIMIT 10''\\);\n$productos = $stmt->fetchAll\\(PDO::FETCH_ASSOC\\);\necho json_encode\\($productos, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE\\);\n\")",
+      "Bash(\"C:\\\\xampp\\\\mysql\\\\bin\\\\mysql.exe\":*)",
+      "Bash(\"C:\\\\xampp\\\\php\\\\php.exe\" fix_sql_definer.php)",
+      "Bash(\"C:\\\\xampp\\\\php\\\\php.exe\" -r \"echo substr_count\\(file_get_contents\\(''backup_skycloud_floreselnath_2026-01-11_17-17-11.sql''\\), ''DEFINER''\\) . '' DEFINER en archivo original'' . PHP_EOL; echo substr_count\\(file_get_contents\\(''backup_skycloud_floreselnath_2026-01-11_17-17-11_FIXED.sql''\\), ''DEFINER''\\) . '' DEFINER en archivo corregido'' . PHP_EOL;\")",
+      "Bash(\"C:\\\\xampp\\\\php\\\\php.exe\" -r \"echo ''DEFINER: '' . substr_count\\(file_get_contents\\(''backup_skycloud_floreselnath_2026-01-11_17-17-11_FIXED.sql''\\), ''DEFINER''\\) . PHP_EOL; echo ''SQL SECURITY DEFINER: '' . substr_count\\(file_get_contents\\(''backup_skycloud_floreselnath_2026-01-11_17-17-11_FIXED.sql''\\), ''SQL SECURITY DEFINER''\\) . PHP_EOL; echo ''SQL SECURITY INVOKER: '' . substr_count\\(file_get_contents\\(''backup_skycloud_floreselnath_2026-01-11_17-17-11_FIXED.sql''\\), ''SQL SECURITY INVOKER''\\) . PHP_EOL;\")"
     ]
   }
 }
