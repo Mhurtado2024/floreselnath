@@ -23,13 +23,33 @@ try {
 
 $mensaje = '';
 $error = '';
+$debug = '';
+
+// Debug: Mostrar datos POST recibidos
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $debug = '<div class="alert alert-info">';
+    $debug .= '<strong>Debug - Datos recibidos:</strong><br>';
+    $debug .= 'Método: ' . $_SERVER['REQUEST_METHOD'] . '<br>';
+    $debug .= 'POST keys: ' . implode(', ', array_keys($_POST)) . '<br>';
+    $debug .= 'imagen_base64 existe: ' . (isset($_POST['imagen_base64']) ? 'SÍ' : 'NO') . '<br>';
+    if (isset($_POST['imagen_base64'])) {
+        $debug .= 'imagen_base64 length: ' . strlen($_POST['imagen_base64']) . '<br>';
+    }
+    $debug .= '</div>';
+}
 
 // Procesar subida Base64
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['imagen_base64'])) {
     try {
+        error_log("test_upload_base64.php: Iniciando procesamiento");
+        error_log("test_upload_base64.php: POST data: " . print_r(array_keys($_POST), true));
+
         $imagenBase64 = $_POST['imagen_base64'];
         $nombreOriginal = $_POST['nombre_original'];
         $tipoMime = $_POST['tipo_mime'];
+
+        error_log("test_upload_base64.php: Nombre: $nombreOriginal, Tipo: $tipoMime");
+        error_log("test_upload_base64.php: Base64 length: " . strlen($imagenBase64));
 
         // Remover prefijo data:image/...;base64,
         if (strpos($imagenBase64, 'base64,') !== false) {
@@ -113,6 +133,10 @@ try {
         <h1 class="mb-4">🎨 Test de Upload con Base64</h1>
         <p class="text-muted">Este método NO usa upload_tmp_dir y debería funcionar siempre</p>
 
+        <?php if ($debug): ?>
+            <?php echo $debug; ?>
+        <?php endif; ?>
+
         <?php if ($mensaje): ?>
             <div class="alert alert-success"><?php echo $mensaje; ?></div>
         <?php endif; ?>
@@ -195,15 +219,37 @@ try {
                 return;
             }
 
+            // Mostrar mensaje de espera
+            previewContainer.innerHTML += '<p class="text-info">⏳ Convirtiendo a Base64 y enviando...</p>';
+
             // Convertir a Base64
             const reader = new FileReader();
             reader.onload = function(e) {
-                document.getElementById('imagen_base64').value = e.target.result;
+                const base64 = e.target.result;
+                const base64Size = base64.length;
+                const fileSizeKB = (file.size / 1024).toFixed(2);
+                const base64SizeKB = (base64Size / 1024).toFixed(2);
+
+                console.log('Archivo original:', fileSizeKB, 'KB');
+                console.log('Base64:', base64SizeKB, 'KB');
+
+                // Verificar tamaño del POST (10MB por defecto en el servidor)
+                if (base64Size > 10 * 1024 * 1024) {
+                    alert('La imagen es muy grande incluso en Base64. Intenta con una imagen más pequeña.');
+                    return;
+                }
+
+                document.getElementById('imagen_base64').value = base64;
                 document.getElementById('nombre_original').value = file.name;
                 document.getElementById('tipo_mime').value = file.type;
 
+                console.log('Enviando formulario...');
                 // Enviar formulario
                 form.submit();
+            };
+            reader.onerror = function(error) {
+                alert('Error al leer el archivo: ' + error);
+                console.error('Error:', error);
             };
             reader.readAsDataURL(file);
         });
