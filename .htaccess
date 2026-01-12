@@ -64,12 +64,12 @@ LimitRequestBody 10485760
     php_value max_input_time 300
     php_value memory_limit 128M
     php_flag file_uploads On
-    php_value upload_tmp_dir "/home/skycloud/public_html/tmp"
+    php_value upload_tmp_dir "/home/skycloud/terapiascomplementariaselnath.cl/tmp"
 </IfModule>
 
 # Para LiteSpeed/PHP-FPM usar directorio temporal absoluto
 <IfModule litespeed>
-    php_value upload_tmp_dir "/home/skycloud/public_html/tmp"
+    php_value upload_tmp_dir "/home/skycloud/terapiascomplementariaselnath.cl/tmp"
     php_flag file_uploads On
 </IfModule>
 
