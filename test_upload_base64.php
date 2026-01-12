@@ -267,8 +267,8 @@ try {
                 console.log('Enviando con fetch...');
                 previewContainer.innerHTML += '<p class="text-info">📤 Enviando al servidor...</p>';
 
-                // Enviar con fetch (JSON)
-                const response = await fetch('api/upload_imagen_base64.php', {
+                // Enviar con fetch (JSON) - usando API de test sin autenticación
+                const response = await fetch('api/upload_imagen_test.php', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json'
