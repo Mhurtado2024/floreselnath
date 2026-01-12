@@ -82,7 +82,8 @@ try {
         // IMPORTANTE: Aceptar UPLOAD_ERR_NO_TMP_DIR porque aunque verificar_config.php
         // dice que está configurado, este script específico todavía recibe error 6
         $erroresAceptables = [UPLOAD_ERR_OK, UPLOAD_ERR_NO_TMP_DIR];
-        if (!$id && (!isset($_FILES['imagen']) || !in_array($_FILES['imagen']['error'], $erroresAceptables))) {
+        $tieneImagenRuta = isset($_POST['imagen_ruta']) && !empty($_POST['imagen_ruta']);
+        if (!$id && !$tieneImagenRuta && (!isset($_FILES['imagen']) || !in_array($_FILES['imagen']['error'], $erroresAceptables))) {
             $errorMsg = 'La imagen es obligatoria para productos nuevos';
             if (isset($_FILES['imagen']['error'])) {
                 $errores = [
@@ -104,7 +105,14 @@ try {
 
         // Procesar imagen si existe
         $imagenPath = null;
-        if (isset($_FILES['imagen']) && in_array($_FILES['imagen']['error'], $erroresAceptables)) {
+
+        // Si la imagen ya fue subida por el método Base64, usar esa ruta
+        if (isset($_POST['imagen_ruta']) && !empty($_POST['imagen_ruta'])) {
+            $imagenPath = $_POST['imagen_ruta'];
+            error_log("productos_admin.php: Usando imagen ya subida: $imagenPath");
+        }
+        // Si no, intentar subir la imagen desde $_FILES
+        elseif (isset($_FILES['imagen']) && in_array($_FILES['imagen']['error'], $erroresAceptables)) {
             $allowed = ['jpg', 'jpeg', 'png', 'webp'];
             $filename = $_FILES['imagen']['name'];
             $ext = strtolower(pathinfo($filename, PATHINFO_EXTENSION));

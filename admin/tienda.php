@@ -597,12 +597,15 @@ $extra_scripts = <<<'EOT'
         }
 
         // Guardar producto
-        document.getElementById('form-producto').addEventListener('submit', function(e) {
+        document.getElementById('form-producto').addEventListener('submit', async function(e) {
             e.preventDefault();
 
-            const formData = new FormData();
             const productoId = document.getElementById('producto-id').value;
+            const imagenInput = document.getElementById('imagen');
+            const tieneImagen = imagenInput.files.length > 0;
 
+            // Método 1: Intentar subir con FormData tradicional
+            const formData = new FormData();
             formData.append('id', productoId);
             formData.append('nombre', document.getElementById('nombre').value);
             formData.append('tipo_producto_id', document.getElementById('tipo_producto_id').value);
@@ -616,34 +619,76 @@ $extra_scripts = <<<'EOT'
             formData.append('cantidad_3', document.getElementById('cantidad_3').value);
             formData.append('stock', document.getElementById('stock').value);
             formData.append('activo', document.getElementById('activo').checked ? 1 : 0);
-
-            // Agregar colores como JSON
             formData.append('colores', JSON.stringify(coloresTemporales));
 
-            // Agregar imagen si existe
-            const imagenInput = document.getElementById('imagen');
-            if (imagenInput.files.length > 0) {
+            if (tieneImagen) {
                 formData.append('imagen', imagenInput.files[0]);
             }
 
-            fetch('../api/productos_admin.php', {
-                method: 'POST',
-                body: formData
-            })
-            .then(response => response.json())
-            .then(data => {
-                if (data.success) {
+            try {
+                const response = await fetch('../api/productos_admin.php', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                // Si falló por problema de imagen, intentar método Base64
+                if (!data.success && tieneImagen && data.message && data.message.includes('Error')) {
+                    console.log('Método tradicional falló, intentando con Base64...');
+
+                    // Subir imagen primero con Base64
+                    const file = imagenInput.files[0];
+                    const base64 = await fileToBase64(file);
+
+                    const imagenResponse = await fetch('../api/upload_imagen_base64.php', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            imagen: base64,
+                            nombre: file.name,
+                            tipo: file.type,
+                            producto_id: productoId
+                        })
+                    });
+
+                    const imagenData = await imagenResponse.json();
+
+                    if (!imagenData.success) {
+                        throw new Error('Error al subir imagen con Base64: ' + imagenData.message);
+                    }
+
+                    // Ahora guardar el producto con la ruta de la imagen
+                    formData.delete('imagen'); // Quitar imagen del FormData
+                    formData.append('imagen_ruta', imagenData.ruta); // Agregar ruta de imagen ya subida
+
+                    const retryResponse = await fetch('../api/productos_admin.php', {
+                        method: 'POST',
+                        body: formData
+                    });
+
+                    const retryData = await retryResponse.json();
+
+                    if (retryData.success) {
+                        alert(productoId ? 'Producto actualizado correctamente (imagen con Base64)' : 'Producto agregado correctamente (imagen con Base64)');
+                        cancelarFormulario();
+                        cargarProductos();
+                    } else {
+                        throw new Error(retryData.message);
+                    }
+                } else if (data.success) {
                     alert(productoId ? 'Producto actualizado correctamente' : 'Producto agregado correctamente');
                     cancelarFormulario();
                     cargarProductos();
                 } else {
-                    alert('Error: ' + data.message);
+                    throw new Error(data.message);
                 }
-            })
-            .catch(error => {
+            } catch (error) {
                 console.error('Error:', error);
-                alert('Error al guardar el producto');
-            });
+                alert('Error al guardar el producto: ' + error.message);
+            }
         });
 
         // Función helper para convertir File a Base64
