@@ -2,40 +2,8 @@
 require_once '../config/session.php';
 require_once '../config/database.php';
 
-// SOLUCIÓN: Configurar directorio temporal antes de cualquier upload
-// Intentar múltiples opciones para el directorio temporal
-$tmpDirs = [
-    dirname(__DIR__) . '/tmp',              // tmp del proyecto
-    sys_get_temp_dir(),                      // tmp del sistema (/tmp)
-    '/tmp',                                  // tmp estándar de Linux
-    ini_get('upload_tmp_dir'),              // configuración de PHP
-];
-
-$tmpDir = null;
-foreach ($tmpDirs as $dir) {
-    if (!empty($dir) && is_dir($dir) && is_writable($dir)) {
-        $tmpDir = $dir;
-        break;
-    }
-}
-
-// Si encontramos un directorio temporal válido, intentar configurarlo
-if ($tmpDir) {
-    @ini_set('upload_tmp_dir', $tmpDir);
-    @ini_set('sys_temp_dir', $tmpDir);
-    if (function_exists('putenv')) {
-        putenv('TMPDIR=' . $tmpDir);
-        putenv('TEMP=' . $tmpDir);
-        putenv('TMP=' . $tmpDir);
-    }
-    error_log("productos_admin.php: Configurado tmp_dir a: $tmpDir");
-}
-
-// Crear directorio tmp del proyecto si no existe (para futuros intentos)
-$projectTmpDir = dirname(__DIR__) . '/tmp';
-if (!file_exists($projectTmpDir)) {
-    @mkdir($projectTmpDir, 0755, true);
-}
+// El servidor ya tiene configurado upload_tmp_dir correctamente
+// Ya no es necesario configurarlo manualmente
 
 // Verificar autenticación para operaciones de modificación
 $requiereAuth = $_SERVER['REQUEST_METHOD'] !== 'GET';
@@ -111,9 +79,7 @@ try {
         }
 
         // Validar que los productos nuevos tengan imagen
-        // Aceptar UPLOAD_ERR_NO_TMP_DIR porque podemos procesarla de todos modos
-        $erroresAceptables = [UPLOAD_ERR_OK, UPLOAD_ERR_NO_TMP_DIR];
-        if (!$id && (!isset($_FILES['imagen']) || !in_array($_FILES['imagen']['error'], $erroresAceptables))) {
+        if (!$id && (!isset($_FILES['imagen']) || $_FILES['imagen']['error'] !== UPLOAD_ERR_OK)) {
             $errorMsg = 'La imagen es obligatoria para productos nuevos';
             if (isset($_FILES['imagen']['error'])) {
                 $errores = [
@@ -134,7 +100,7 @@ try {
 
         // Procesar imagen si existe
         $imagenPath = null;
-        if (isset($_FILES['imagen']) && in_array($_FILES['imagen']['error'], $erroresAceptables)) {
+        if (isset($_FILES['imagen']) && $_FILES['imagen']['error'] === UPLOAD_ERR_OK) {
             $allowed = ['jpg', 'jpeg', 'png', 'webp'];
             $filename = $_FILES['imagen']['name'];
             $ext = strtolower(pathinfo($filename, PATHINFO_EXTENSION));
@@ -160,51 +126,8 @@ try {
             $newFilename = 'producto_' . time() . '_' . uniqid() . '.' . $ext;
             $uploadPath = $uploadDir . $newFilename;
 
-            // SOLUCIÓN: Si hay error NO_TMP_DIR, leer datos directamente del input
-            $guardado = false;
-            if ($_FILES['imagen']['error'] === UPLOAD_ERR_NO_TMP_DIR) {
-                // Leer datos binarios directamente desde php://input
-                // Nota: Esto funciona porque el navegador envió los datos en el request
-                error_log("productos_admin.php: Usando método alternativo sin tmp_name");
-
-                // Obtener el nombre del campo desde Content-Disposition
-                $input = file_get_contents('php://input');
-
-                // Buscar el boundary
-                $contentType = $_SERVER['CONTENT_TYPE'] ?? '';
-                preg_match('/boundary=(.*)$/', $contentType, $matches);
-                if (isset($matches[1])) {
-                    $boundary = $matches[1];
-
-                    // Dividir por boundary
-                    $parts = array_slice(explode($boundary, $input), 1);
-
-                    // Buscar la parte de la imagen
-                    foreach ($parts as $part) {
-                        if (strpos($part, 'name="imagen"') !== false) {
-                            // Encontrar donde empiezan los datos binarios (después de doble \r\n)
-                            $start = strpos($part, "\r\n\r\n");
-                            if ($start !== false) {
-                                $imageData = substr($part, $start + 4);
-                                // Quitar el último \r\n--
-                                $imageData = substr($imageData, 0, strlen($imageData) - 4);
-
-                                // Guardar
-                                if (file_put_contents($uploadPath, $imageData) !== false) {
-                                    $guardado = true;
-                                    error_log("productos_admin.php: Imagen guardada con método alternativo");
-                                }
-                                break;
-                            }
-                        }
-                    }
-                }
-            } else {
-                // Método tradicional con move_uploaded_file
-                $guardado = move_uploaded_file($_FILES['imagen']['tmp_name'], $uploadPath);
-            }
-
-            if ($guardado) {
+            // Subir imagen usando move_uploaded_file
+            if (move_uploaded_file($_FILES['imagen']['tmp_name'], $uploadPath)) {
                 $imagenPath = 'img/productos/' . $newFilename;
 
                 // Si es actualización, eliminar imagen anterior
