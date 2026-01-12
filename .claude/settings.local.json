@@ -104,7 +104,8 @@
       "Bash(chmod:*)",
       "Bash(curl -s https://terapiascomplementariaselnath.cl/setup_temp_dir.php)",
       "Bash(git checkout:*)",
-      "Bash(git commit -m \"$\\(cat <<''EOF''\nFix: Excluir .user.ini del repositorio para evitar conflictos entre entornos\n\n- Agregado .user.ini y php.ini al .gitignore\n- Creado .user.ini.example como plantilla de configuración\n- Removido .user.ini del repositorio \\(causa conflictos local/producción\\)\n\nCada entorno debe tener su propio .user.ini con rutas específicas.\n\n🤖 Generated with [Claude Code]\\(https://claude.com/claude-code\\)\n\nCo-Authored-By: Claude Sonnet 4.5 <noreply@anthropic.com>\nEOF\n\\)\")"
+      "Bash(git commit -m \"$\\(cat <<''EOF''\nFix: Excluir .user.ini del repositorio para evitar conflictos entre entornos\n\n- Agregado .user.ini y php.ini al .gitignore\n- Creado .user.ini.example como plantilla de configuración\n- Removido .user.ini del repositorio \\(causa conflictos local/producción\\)\n\nCada entorno debe tener su propio .user.ini con rutas específicas.\n\n🤖 Generated with [Claude Code]\\(https://claude.com/claude-code\\)\n\nCo-Authored-By: Claude Sonnet 4.5 <noreply@anthropic.com>\nEOF\n\\)\")",
+      "Bash(git push:*)"
     ]
   }
 }
