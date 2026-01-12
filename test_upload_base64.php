@@ -25,6 +25,25 @@ $mensaje = '';
 $error = '';
 $debug = '';
 
+// Guardar en BD si viene la ruta de imagen ya subida
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['ruta_imagen'])) {
+    try {
+        $rutaImagen = $_POST['ruta_imagen'];
+        $nombreOriginal = $_POST['nombre_original'];
+        $tamano = intval($_POST['tamano']);
+
+        $stmt = $pdo->prepare("
+            INSERT INTO test_imagenes (nombre, ruta_imagen, tamano)
+            VALUES (?, ?, ?)
+        ");
+        $stmt->execute([$nombreOriginal, $rutaImagen, $tamano]);
+
+        $mensaje = "✓ Imagen guardada correctamente en la base de datos";
+    } catch (Exception $e) {
+        $error = "Error al guardar en BD: " . $e->getMessage();
+    }
+}
+
 // Debug: Mostrar datos POST recibidos
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $debug = '<div class="alert alert-info">';
@@ -209,8 +228,8 @@ try {
             }
         });
 
-        // Submit
-        form.addEventListener('submit', function(e) {
+        // Submit - Usar fetch con JSON en lugar de form submit
+        form.addEventListener('submit', async function(e) {
             e.preventDefault();
 
             const file = imagenInput.files[0];
@@ -222,10 +241,15 @@ try {
             // Mostrar mensaje de espera
             previewContainer.innerHTML += '<p class="text-info">⏳ Convirtiendo a Base64 y enviando...</p>';
 
-            // Convertir a Base64
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const base64 = e.target.result;
+            try {
+                // Convertir a Base64
+                const base64 = await new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onload = e => resolve(e.target.result);
+                    reader.onerror = reject;
+                    reader.readAsDataURL(file);
+                });
+
                 const base64Size = base64.length;
                 const fileSizeKB = (file.size / 1024).toFixed(2);
                 const base64SizeKB = (base64Size / 1024).toFixed(2);
@@ -235,23 +259,53 @@ try {
 
                 // Verificar tamaño del POST (10MB por defecto en el servidor)
                 if (base64Size > 10 * 1024 * 1024) {
-                    alert('La imagen es muy grande incluso en Base64. Intenta con una imagen más pequeña.');
+                    alert('La imagen es muy grande incluso en Base64 (' + base64SizeKB + ' KB). Intenta con una imagen más pequeña (menos de 3MB).');
+                    previewContainer.innerHTML = previewContainer.innerHTML.replace('⏳ Convirtiendo', '❌ Imagen muy grande');
                     return;
                 }
 
-                document.getElementById('imagen_base64').value = base64;
-                document.getElementById('nombre_original').value = file.name;
-                document.getElementById('tipo_mime').value = file.type;
+                console.log('Enviando con fetch...');
+                previewContainer.innerHTML += '<p class="text-info">📤 Enviando al servidor...</p>';
 
-                console.log('Enviando formulario...');
-                // Enviar formulario
-                form.submit();
-            };
-            reader.onerror = function(error) {
-                alert('Error al leer el archivo: ' + error);
+                // Enviar con fetch (JSON)
+                const response = await fetch('api/upload_imagen_base64.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        imagen: base64,
+                        nombre: file.name,
+                        tipo: file.type
+                    })
+                });
+
+                const data = await response.json();
+                console.log('Respuesta del servidor:', data);
+
+                if (data.success) {
+                    // Guardar en base de datos usando PHP
+                    const formData = new FormData();
+                    formData.append('ruta_imagen', data.ruta);
+                    formData.append('nombre_original', file.name);
+                    formData.append('tamano', data.tamano);
+
+                    const saveResponse = await fetch('', {
+                        method: 'POST',
+                        body: formData
+                    });
+
+                    // Recargar página para ver el resultado
+                    window.location.reload();
+                } else {
+                    alert('Error: ' + data.message);
+                    previewContainer.innerHTML = previewContainer.innerHTML.replace('📤 Enviando', '❌ Error: ' + data.message);
+                }
+            } catch (error) {
                 console.error('Error:', error);
-            };
-            reader.readAsDataURL(file);
+                alert('Error al procesar la imagen: ' + error.message);
+                previewContainer.innerHTML = previewContainer.innerHTML.replace('⏳ Convirtiendo', '❌ Error');
+            }
         });
     </script>
 </body>
