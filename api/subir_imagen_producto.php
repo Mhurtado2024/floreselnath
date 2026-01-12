@@ -17,10 +17,56 @@ if (!isset($_SESSION['admin_logged_in']) || !$_SESSION['admin_logged_in']) {
 try {
     // Obtener datos JSON
     $input = file_get_contents('php://input');
+    error_log("API subir_imagen: Received input length: " . strlen($input));
+    error_log("API subir_imagen: First 200 chars: " . substr($input, 0, 200));
+    error_log("API subir_imagen: Last 200 chars: " . substr($input, -200));
+    error_log("API subir_imagen: Content-Type: " . ($_SERVER['CONTENT_TYPE'] ?? 'not set'));
+
+    // Verificar si el input está vacío
+    if (empty($input)) {
+        throw new Exception('No se recibieron datos');
+    }
+
+    // Intentar decodificar JSON
     $data = json_decode($input, true);
+    error_log("API subir_imagen: JSON decode result: " . ($data ? 'SUCCESS' : 'FAILED'));
+    error_log("API subir_imagen: JSON error: " . json_last_error_msg());
+    error_log("API subir_imagen: JSON error code: " . json_last_error());
+
+    if ($data) {
+        error_log("API subir_imagen: Has 'image' key: " . (isset($data['image']) ? 'YES' : 'NO'));
+        error_log("API subir_imagen: Has 'filename' key: " . (isset($data['filename']) ? 'YES' : 'NO'));
+        if (isset($data['image'])) {
+            error_log("API subir_imagen: Image data length: " . strlen($data['image']));
+        }
+    }
 
     if (!$data) {
-        throw new Exception('Datos inválidos');
+        // Intentar encontrar el problema específico
+        $jsonError = json_last_error();
+        $errorDetails = '';
+
+        switch ($jsonError) {
+            case JSON_ERROR_DEPTH:
+                $errorDetails = 'Profundidad máxima excedida';
+                break;
+            case JSON_ERROR_STATE_MISMATCH:
+                $errorDetails = 'JSON inválido o malformado';
+                break;
+            case JSON_ERROR_CTRL_CHAR:
+                $errorDetails = 'Error de carácter de control';
+                break;
+            case JSON_ERROR_SYNTAX:
+                $errorDetails = 'Error de sintaxis - JSON malformado';
+                break;
+            case JSON_ERROR_UTF8:
+                $errorDetails = 'Caracteres UTF-8 malformados';
+                break;
+            default:
+                $errorDetails = json_last_error_msg();
+        }
+
+        throw new Exception('Datos inválidos - ' . $errorDetails . ' (Input length: ' . strlen($input) . ')');
     }
 
     $imageData = $data['image'] ?? '';

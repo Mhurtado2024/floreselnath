@@ -51,10 +51,10 @@ Options -Indexes
 # Límite de tamaño de petición (10MB)
 LimitRequestBody 10485760
 
-# Auto-prepend file para configurar upload_tmp_dir
-<IfModule mod_php.c>
-    php_value auto_prepend_file "/home/skycloud/public_html/auto_prepend.php"
-</IfModule>
+# Auto-prepend file para configurar upload_tmp_dir (DESACTIVADO - causa error 500)
+# <IfModule mod_php.c>
+#     php_value auto_prepend_file "/home/skycloud/public_html/auto_prepend.php"
+# </IfModule>
 
 # Límites PHP para carga de archivos
 <IfModule mod_php.c>
