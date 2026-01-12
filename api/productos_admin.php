@@ -79,7 +79,10 @@ try {
         }
 
         // Validar que los productos nuevos tengan imagen
-        if (!$id && (!isset($_FILES['imagen']) || $_FILES['imagen']['error'] !== UPLOAD_ERR_OK)) {
+        // IMPORTANTE: Aceptar UPLOAD_ERR_NO_TMP_DIR porque aunque verificar_config.php
+        // dice que está configurado, este script específico todavía recibe error 6
+        $erroresAceptables = [UPLOAD_ERR_OK, UPLOAD_ERR_NO_TMP_DIR];
+        if (!$id && (!isset($_FILES['imagen']) || !in_array($_FILES['imagen']['error'], $erroresAceptables))) {
             $errorMsg = 'La imagen es obligatoria para productos nuevos';
             if (isset($_FILES['imagen']['error'])) {
                 $errores = [
@@ -87,6 +90,7 @@ try {
                     UPLOAD_ERR_FORM_SIZE => 'El archivo excede MAX_FILE_SIZE del formulario',
                     UPLOAD_ERR_PARTIAL => 'El archivo se subió parcialmente',
                     UPLOAD_ERR_NO_FILE => 'No se seleccionó ningún archivo',
+                    UPLOAD_ERR_NO_TMP_DIR => 'Falta directorio temporal (intentaremos procesarlo de todos modos)',
                     UPLOAD_ERR_CANT_WRITE => 'Error al escribir el archivo al disco',
                     UPLOAD_ERR_EXTENSION => 'Una extensión de PHP detuvo la subida'
                 ];
@@ -100,7 +104,7 @@ try {
 
         // Procesar imagen si existe
         $imagenPath = null;
-        if (isset($_FILES['imagen']) && $_FILES['imagen']['error'] === UPLOAD_ERR_OK) {
+        if (isset($_FILES['imagen']) && in_array($_FILES['imagen']['error'], $erroresAceptables)) {
             $allowed = ['jpg', 'jpeg', 'png', 'webp'];
             $filename = $_FILES['imagen']['name'];
             $ext = strtolower(pathinfo($filename, PATHINFO_EXTENSION));
@@ -126,8 +130,70 @@ try {
             $newFilename = 'producto_' . time() . '_' . uniqid() . '.' . $ext;
             $uploadPath = $uploadDir . $newFilename;
 
-            // Subir imagen usando move_uploaded_file
-            if (move_uploaded_file($_FILES['imagen']['tmp_name'], $uploadPath)) {
+            $guardado = false;
+
+            // Si no hay error o es error NO_TMP_DIR, intentar guardar
+            if ($_FILES['imagen']['error'] === UPLOAD_ERR_OK && !empty($_FILES['imagen']['tmp_name'])) {
+                // Método estándar: move_uploaded_file
+                $guardado = move_uploaded_file($_FILES['imagen']['tmp_name'], $uploadPath);
+                if ($guardado) {
+                    error_log("productos_admin.php: Imagen guardada con move_uploaded_file");
+                }
+            } elseif ($_FILES['imagen']['error'] === UPLOAD_ERR_NO_TMP_DIR) {
+                // Método alternativo cuando hay error NO_TMP_DIR
+                // Intentar leer desde tmp_name si existe
+                if (!empty($_FILES['imagen']['tmp_name']) && file_exists($_FILES['imagen']['tmp_name'])) {
+                    $imageData = file_get_contents($_FILES['imagen']['tmp_name']);
+                    if ($imageData !== false) {
+                        $guardado = file_put_contents($uploadPath, $imageData) !== false;
+                        if ($guardado) {
+                            error_log("productos_admin.php: Imagen guardada leyendo tmp_name existente");
+                        }
+                    }
+                }
+
+                // Si no funcionó, intentar leer de php://input (último recurso)
+                if (!$guardado && $_FILES['imagen']['size'] > 0) {
+                    error_log("productos_admin.php: Intentando leer imagen desde memoria del navegador");
+
+                    // El navegador envió los datos, intentar extraerlos del request
+                    $contentType = $_SERVER['CONTENT_TYPE'] ?? '';
+                    if (strpos($contentType, 'multipart/form-data') !== false) {
+                        // Parsear multipart/form-data manualmente
+                        preg_match('/boundary=(.*)$/', $contentType, $matches);
+                        if (isset($matches[1])) {
+                            $boundary = '--' . $matches[1];
+                            $input = file_get_contents('php://input');
+
+                            if (!empty($input)) {
+                                $parts = explode($boundary, $input);
+
+                                foreach ($parts as $part) {
+                                    if (strpos($part, 'name="imagen"') !== false) {
+                                        // Encontrar inicio de datos binarios
+                                        $headerEnd = strpos($part, "\r\n\r\n");
+                                        if ($headerEnd !== false) {
+                                            $imageData = substr($part, $headerEnd + 4);
+                                            // Quitar el \r\n-- final
+                                            $imageData = substr($imageData, 0, -2);
+
+                                            if (!empty($imageData)) {
+                                                $guardado = file_put_contents($uploadPath, $imageData) !== false;
+                                                if ($guardado) {
+                                                    error_log("productos_admin.php: Imagen guardada desde php://input");
+                                                }
+                                            }
+                                            break;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            if ($guardado) {
                 $imagenPath = 'img/productos/' . $newFilename;
 
                 // Si es actualización, eliminar imagen anterior
