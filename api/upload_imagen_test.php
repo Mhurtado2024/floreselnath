@@ -9,10 +9,22 @@ header('Content-Type: application/json');
 try {
     // Leer JSON del body
     $input = file_get_contents('php://input');
+    $inputLength = strlen($input);
+
+    error_log("upload_imagen_test.php: Input length: $inputLength bytes");
+
     $data = json_decode($input, true);
 
     if (!$data) {
-        echo json_encode(['success' => false, 'message' => 'Datos JSON inválidos']);
+        $jsonError = json_last_error_msg();
+        error_log("upload_imagen_test.php: JSON decode failed: $jsonError");
+        echo json_encode([
+            'success' => false,
+            'message' => 'Datos JSON inválidos: ' . $jsonError,
+            'input_length' => $inputLength,
+            'post_max_size' => ini_get('post_max_size'),
+            'memory_limit' => ini_get('memory_limit')
+        ]);
         exit;
     }
 
