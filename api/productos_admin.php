@@ -3,15 +3,38 @@ require_once '../config/session.php';
 require_once '../config/database.php';
 
 // SOLUCIÓN: Configurar directorio temporal antes de cualquier upload
-$tmpDir = dirname(__DIR__) . '/tmp';
-if (!file_exists($tmpDir)) {
-    mkdir($tmpDir, 0755, true);
+// Intentar múltiples opciones para el directorio temporal
+$tmpDirs = [
+    dirname(__DIR__) . '/tmp',              // tmp del proyecto
+    sys_get_temp_dir(),                      // tmp del sistema (/tmp)
+    '/tmp',                                  // tmp estándar de Linux
+    ini_get('upload_tmp_dir'),              // configuración de PHP
+];
+
+$tmpDir = null;
+foreach ($tmpDirs as $dir) {
+    if (!empty($dir) && is_dir($dir) && is_writable($dir)) {
+        $tmpDir = $dir;
+        break;
+    }
 }
-// Intentar configurar el directorio temporal para esta petición
-if (function_exists('putenv')) {
-    putenv('TMPDIR=' . $tmpDir);
-    putenv('TEMP=' . $tmpDir);
-    putenv('TMP=' . $tmpDir);
+
+// Si encontramos un directorio temporal válido, intentar configurarlo
+if ($tmpDir) {
+    @ini_set('upload_tmp_dir', $tmpDir);
+    @ini_set('sys_temp_dir', $tmpDir);
+    if (function_exists('putenv')) {
+        putenv('TMPDIR=' . $tmpDir);
+        putenv('TEMP=' . $tmpDir);
+        putenv('TMP=' . $tmpDir);
+    }
+    error_log("productos_admin.php: Configurado tmp_dir a: $tmpDir");
+}
+
+// Crear directorio tmp del proyecto si no existe (para futuros intentos)
+$projectTmpDir = dirname(__DIR__) . '/tmp';
+if (!file_exists($projectTmpDir)) {
+    @mkdir($projectTmpDir, 0755, true);
 }
 
 // Verificar autenticación para operaciones de modificación
