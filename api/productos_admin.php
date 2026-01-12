@@ -214,7 +214,18 @@ try {
                     }
                 }
             } else {
-                echo json_encode(['success' => false, 'message' => 'Error al guardar la imagen en el servidor']);
+                // Debug: información detallada del error
+                $errorInfo = [
+                    'upload_error' => $_FILES['imagen']['error'] ?? 'N/A',
+                    'tmp_name' => $_FILES['imagen']['tmp_name'] ?? 'N/A',
+                    'tmp_exists' => !empty($_FILES['imagen']['tmp_name']) && file_exists($_FILES['imagen']['tmp_name']) ? 'YES' : 'NO',
+                    'upload_dir_exists' => file_exists($uploadDir) ? 'YES' : 'NO',
+                    'upload_dir_writable' => is_writable($uploadDir) ? 'YES' : 'NO',
+                    'upload_path' => $uploadPath,
+                    'size' => $_FILES['imagen']['size'] ?? 0
+                ];
+                error_log("productos_admin.php: Error al guardar imagen - " . json_encode($errorInfo));
+                echo json_encode(['success' => false, 'message' => 'Error al guardar la imagen en el servidor', 'debug' => $errorInfo]);
                 exit;
             }
         }
