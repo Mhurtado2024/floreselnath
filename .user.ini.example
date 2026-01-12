@@ -1,0 +1,23 @@
+; Configuración PHP para carga de archivos
+; IMPORTANTE: Este es un archivo de EJEMPLO
+; Copia este archivo como .user.ini y ajusta las rutas según tu entorno
+
+upload_max_filesize = 8M
+post_max_size = 10M
+max_execution_time = 300
+max_input_time = 300
+memory_limit = 128M
+file_uploads = On
+
+; IMPORTANTE: Ajusta estas rutas según tu entorno:
+;
+; Para DESARROLLO LOCAL (Windows/XAMPP):
+; upload_tmp_dir = "C:/xampp/htdocs/FloresElnath/tmp"
+; sys_temp_dir = "C:/xampp/htdocs/FloresElnath/tmp"
+;
+; Para PRODUCCIÓN (Linux/cPanel):
+; upload_tmp_dir = "/home/skycloud/terapiascomplementariaselnath.cl/tmp"
+; sys_temp_dir = "/home/skycloud/terapiascomplementariaselnath.cl/tmp"
+
+upload_tmp_dir = "CAMBIAR_ESTA_RUTA"
+sys_temp_dir = "CAMBIAR_ESTA_RUTA"

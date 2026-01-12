@@ -39,6 +39,8 @@ node_modules/
 # Archivos de configuración local
 config/database.local.php
 .htaccess.local
+.user.ini
+php.ini
 
 # Archivos de testing
 test_*.php

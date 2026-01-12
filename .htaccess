@@ -51,6 +51,11 @@ Options -Indexes
 # Límite de tamaño de petición (10MB)
 LimitRequestBody 10485760
 
+# Auto-prepend file para configurar upload_tmp_dir
+<IfModule mod_php.c>
+    php_value auto_prepend_file "/home/skycloud/public_html/auto_prepend.php"
+</IfModule>
+
 # Límites PHP para carga de archivos
 <IfModule mod_php.c>
     php_value upload_max_filesize 8M
@@ -59,12 +64,12 @@ LimitRequestBody 10485760
     php_value max_input_time 300
     php_value memory_limit 128M
     php_flag file_uploads On
-    php_value upload_tmp_dir "tmp"
+    php_value upload_tmp_dir "/home/skycloud/public_html/tmp"
 </IfModule>
 
-# Para LiteSpeed/PHP-FPM usar directorio temporal relativo
+# Para LiteSpeed/PHP-FPM usar directorio temporal absoluto
 <IfModule litespeed>
-    php_value upload_tmp_dir "tmp"
+    php_value upload_tmp_dir "/home/skycloud/public_html/tmp"
     php_flag file_uploads On
 </IfModule>
 

@@ -2,6 +2,18 @@
 require_once '../config/session.php';
 require_once '../config/database.php';
 
+// SOLUCIÓN: Configurar directorio temporal antes de cualquier upload
+$tmpDir = dirname(__DIR__) . '/tmp';
+if (!file_exists($tmpDir)) {
+    mkdir($tmpDir, 0755, true);
+}
+// Intentar configurar el directorio temporal para esta petición
+if (function_exists('putenv')) {
+    putenv('TMPDIR=' . $tmpDir);
+    putenv('TEMP=' . $tmpDir);
+    putenv('TMP=' . $tmpDir);
+}
+
 // Verificar autenticación para operaciones de modificación
 $requiereAuth = $_SERVER['REQUEST_METHOD'] !== 'GET';
 if ($requiereAuth && (!isset($_SESSION['admin_logged_in']) || !$_SESSION['admin_logged_in'])) {
@@ -11,41 +23,6 @@ if ($requiereAuth && (!isset($_SESSION['admin_logged_in']) || !$_SESSION['admin_
 }
 
 header('Content-Type: application/json');
-
-// Configurar directorio temporal antes de cualquier operación
-// Intentar múltiples opciones para el directorio temporal
-$tmpOptions = [
-    dirname(__DIR__) . '/tmp',           // Opción 1: ./tmp en la raíz del proyecto
-    sys_get_temp_dir(),                  // Opción 2: Directorio del sistema
-    '/tmp',                              // Opción 3: /tmp estándar de Linux
-    $_SERVER['DOCUMENT_ROOT'] . '/tmp'   // Opción 4: tmp en document root
-];
-
-$tmpDirFuncional = null;
-foreach ($tmpOptions as $tmpDir) {
-    // Si el directorio no existe, intentar crearlo
-    if (!file_exists($tmpDir)) {
-        @mkdir($tmpDir, 0755, true);
-    }
-
-    // Verificar si el directorio es escribible
-    if (file_exists($tmpDir) && is_dir($tmpDir) && is_writable($tmpDir)) {
-        $tmpDirFuncional = $tmpDir;
-        break;
-    }
-}
-
-// Configurar el directorio temporal si encontramos uno funcional
-if ($tmpDirFuncional) {
-    @ini_set('upload_tmp_dir', $tmpDirFuncional);
-}
-
-// Log para debugging (solo en desarrollo)
-if (isset($_GET['debug_upload'])) {
-    error_log("Directorio temporal configurado: " . ($tmpDirFuncional ?? 'ninguno'));
-    error_log("sys_get_temp_dir(): " . sys_get_temp_dir());
-    error_log("ini_get('upload_tmp_dir'): " . ini_get('upload_tmp_dir'));
-}
 
 try {
     $pdo = getDBConnection();
@@ -110,63 +87,31 @@ try {
             exit;
         }
 
-        // Validar errores de carga solo si hay un archivo seleccionado
-        // WORKAROUND: Si falla por directorio temporal, intentar método alternativo
-        $skipImageUpload = false;
-
-        if (isset($_FILES['imagen']) && $_FILES['imagen']['error'] !== UPLOAD_ERR_OK && $_FILES['imagen']['error'] !== UPLOAD_ERR_NO_FILE) {
-            // Si es error de directorio temporal, intentar método alternativo
-            if ($_FILES['imagen']['error'] === UPLOAD_ERR_NO_TMP_DIR) {
-                error_log("UPLOAD_ERR_NO_TMP_DIR detectado - Intentando método alternativo de carga");
-
-                // Intentar procesar directamente sin pasar por validación normal
-                // Esto saltará el error y procesaremos la imagen más abajo
-                $skipImageUpload = false; // Permitir que se intente procesar
-            } else {
-                // Para otros errores, mostrar mensaje
-                $errorMsg = 'Error al subir la imagen';
-                $solucion = '';
-
-                switch ($_FILES['imagen']['error']) {
-                    case UPLOAD_ERR_INI_SIZE:
-                    case UPLOAD_ERR_FORM_SIZE:
-                        $errorMsg = 'La imagen excede el tamaño máximo permitido (4MB).';
-                        $solucion = 'Intenta con una imagen más pequeña o comprímela antes de subirla.';
-                        break;
-                    case UPLOAD_ERR_PARTIAL:
-                        $errorMsg = 'La imagen se subió parcialmente.';
-                        $solucion = 'Por favor, intenta nuevamente. Si el problema persiste, verifica tu conexión a internet.';
-                        break;
-                    case UPLOAD_ERR_CANT_WRITE:
-                        $errorMsg = 'Error del servidor: no se pudo escribir el archivo.';
-                        $solucion = 'Verifica que la carpeta img/productos/ tenga permisos de escritura (755 o 775).';
-                        break;
-                    case UPLOAD_ERR_EXTENSION:
-                        $errorMsg = 'La carga del archivo fue bloqueada por el servidor.';
-                        $solucion = 'Contacta al administrador del hosting.';
-                        break;
-                }
-
-                echo json_encode([
-                    'success' => false,
-                    'message' => $errorMsg,
-                    'solucion' => $solucion,
-                    'error_code' => $_FILES['imagen']['error']
-                ]);
-                exit;
+        // Validar que los productos nuevos tengan imagen
+        // Aceptar UPLOAD_ERR_NO_TMP_DIR porque podemos procesarla de todos modos
+        $erroresAceptables = [UPLOAD_ERR_OK, UPLOAD_ERR_NO_TMP_DIR];
+        if (!$id && (!isset($_FILES['imagen']) || !in_array($_FILES['imagen']['error'], $erroresAceptables))) {
+            $errorMsg = 'La imagen es obligatoria para productos nuevos';
+            if (isset($_FILES['imagen']['error'])) {
+                $errores = [
+                    UPLOAD_ERR_INI_SIZE => 'El archivo excede upload_max_filesize en php.ini',
+                    UPLOAD_ERR_FORM_SIZE => 'El archivo excede MAX_FILE_SIZE del formulario',
+                    UPLOAD_ERR_PARTIAL => 'El archivo se subió parcialmente',
+                    UPLOAD_ERR_NO_FILE => 'No se seleccionó ningún archivo',
+                    UPLOAD_ERR_CANT_WRITE => 'Error al escribir el archivo al disco',
+                    UPLOAD_ERR_EXTENSION => 'Una extensión de PHP detuvo la subida'
+                ];
+                $errorCode = $_FILES['imagen']['error'];
+                $errorMsg .= ' - Error: ' . ($errores[$errorCode] ?? 'Error desconocido: ' . $errorCode);
+                error_log("productos_admin.php: Error al subir imagen: " . $errorMsg);
             }
+            echo json_encode(['success' => false, 'message' => $errorMsg]);
+            exit;
         }
 
         // Procesar imagen si existe
         $imagenPath = null;
-
-        // OPCIÓN 1: Si viene una ruta de imagen ya subida (método Base64)
-        if (!empty($_POST['imagen_path'])) {
-            $imagenPath = $_POST['imagen_path'];
-            error_log("Usando imagen ya subida: $imagenPath");
-        }
-        // OPCIÓN 2: Subida tradicional con $_FILES
-        elseif (isset($_FILES['imagen']) && $_FILES['imagen']['error'] === UPLOAD_ERR_OK) {
+        if (isset($_FILES['imagen']) && in_array($_FILES['imagen']['error'], $erroresAceptables)) {
             $allowed = ['jpg', 'jpeg', 'png', 'webp'];
             $filename = $_FILES['imagen']['name'];
             $ext = strtolower(pathinfo($filename, PATHINFO_EXTENSION));
@@ -188,22 +133,55 @@ try {
                 mkdir($uploadDir, 0755, true);
             }
 
-            // Sanitizar nombre de archivo (mantener nombre original pero seguro)
-            $nombreBase = pathinfo($filename, PATHINFO_FILENAME);
-            // Remover caracteres especiales y espacios
-            $nombreBase = preg_replace('/[^a-zA-Z0-9_-]/', '_', $nombreBase);
-            $nombreBase = substr($nombreBase, 0, 50); // Limitar longitud
-
-            // Si el archivo ya existe, agregar timestamp
-            $newFilename = $nombreBase . '.' . $ext;
+            // Generar nombre único
+            $newFilename = 'producto_' . time() . '_' . uniqid() . '.' . $ext;
             $uploadPath = $uploadDir . $newFilename;
 
-            if (file_exists($uploadPath)) {
-                $newFilename = $nombreBase . '_' . time() . '.' . $ext;
-                $uploadPath = $uploadDir . $newFilename;
+            // SOLUCIÓN: Si hay error NO_TMP_DIR, leer datos directamente del input
+            $guardado = false;
+            if ($_FILES['imagen']['error'] === UPLOAD_ERR_NO_TMP_DIR) {
+                // Leer datos binarios directamente desde php://input
+                // Nota: Esto funciona porque el navegador envió los datos en el request
+                error_log("productos_admin.php: Usando método alternativo sin tmp_name");
+
+                // Obtener el nombre del campo desde Content-Disposition
+                $input = file_get_contents('php://input');
+
+                // Buscar el boundary
+                $contentType = $_SERVER['CONTENT_TYPE'] ?? '';
+                preg_match('/boundary=(.*)$/', $contentType, $matches);
+                if (isset($matches[1])) {
+                    $boundary = $matches[1];
+
+                    // Dividir por boundary
+                    $parts = array_slice(explode($boundary, $input), 1);
+
+                    // Buscar la parte de la imagen
+                    foreach ($parts as $part) {
+                        if (strpos($part, 'name="imagen"') !== false) {
+                            // Encontrar donde empiezan los datos binarios (después de doble \r\n)
+                            $start = strpos($part, "\r\n\r\n");
+                            if ($start !== false) {
+                                $imageData = substr($part, $start + 4);
+                                // Quitar el último \r\n--
+                                $imageData = substr($imageData, 0, strlen($imageData) - 4);
+
+                                // Guardar
+                                if (file_put_contents($uploadPath, $imageData) !== false) {
+                                    $guardado = true;
+                                    error_log("productos_admin.php: Imagen guardada con método alternativo");
+                                }
+                                break;
+                            }
+                        }
+                    }
+                }
+            } else {
+                // Método tradicional con move_uploaded_file
+                $guardado = move_uploaded_file($_FILES['imagen']['tmp_name'], $uploadPath);
             }
 
-            if (move_uploaded_file($_FILES['imagen']['tmp_name'], $uploadPath)) {
+            if ($guardado) {
                 $imagenPath = 'img/productos/' . $newFilename;
 
                 // Si es actualización, eliminar imagen anterior
@@ -216,7 +194,7 @@ try {
                     }
                 }
             } else {
-                echo json_encode(['success' => false, 'message' => 'Error al subir la imagen']);
+                echo json_encode(['success' => false, 'message' => 'Error al guardar la imagen en el servidor']);
                 exit;
             }
         }
