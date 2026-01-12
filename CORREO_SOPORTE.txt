@@ -1,0 +1,132 @@
+Asunto: Solicitud Urgente - Configurar upload_tmp_dir para subida de archivos en PHP
+
+---
+
+Estimado equipo de Soporte de SkyCloud,
+
+Mi nombre es Marco Hurtado y tengo mi sitio web alojado en su servidor bajo la cuenta "skycloud".
+
+Les escribo porque tengo un problema crítico con la subida de archivos en mi aplicación web que NO puedo solucionar desde mi lado, ya que requiere configuración a nivel de servidor.
+
+═══════════════════════════════════════════════════════════
+INFORMACIÓN DEL PROBLEMA
+═══════════════════════════════════════════════════════════
+
+• Dominio afectado: terapiascomplementariaselnath.cl
+• Versión de PHP: 8.3 (ea-php83)
+• Servidor: LiteSpeed con PHP-FPM
+• Error: UPLOAD_ERR_NO_TMP_DIR (código de error 6)
+
+DESCRIPCIÓN DEL PROBLEMA:
+
+Mi aplicación web (una tienda online) no puede subir archivos porque la directiva de PHP "upload_tmp_dir" NO está configurada en el servidor. Todos los intentos de subir imágenes de productos fallan con el error "UPLOAD_ERR_NO_TMP_DIR".
+
+Cuando intento subir un archivo, PHP muestra:
+- upload_tmp_dir: (no configurado)
+- Error: 6 (UPLOAD_ERR_NO_TMP_DIR)
+- tmp_name: (vacío)
+
+═══════════════════════════════════════════════════════════
+LO QUE YA INTENTÉ (SIN ÉXITO)
+═══════════════════════════════════════════════════════════
+
+He intentado solucionar este problema por mi cuenta durante varios días usando todos los métodos estándar, pero NINGUNO funciona en su servidor:
+
+1. ✗ MultiPHP INI Editor en cPanel
+   → Configuré "upload_tmp_dir = /tmp" pero los cambios NO se aplican
+   → PHP sigue mostrando "(no configurado)"
+
+2. ✗ Archivo .user.ini
+   → Creé el archivo con la configuración correcta
+   → El servidor NO lo lee o NO lo aplica
+
+3. ✗ Archivo .htaccess
+   → Las directivas php_value NO funcionan con PHP-FPM/LiteSpeed
+   → Solo funcionan con mod_php tradicional
+
+4. ✗ Función ini_set() en PHP
+   → Esta directiva NO puede cambiarse en tiempo de ejecución
+   → Debe estar configurada ANTES de que PHP procese el request
+
+═══════════════════════════════════════════════════════════
+LO QUE NECESITO QUE CONFIGUREN
+═══════════════════════════════════════════════════════════
+
+Necesito que configuren la directiva "upload_tmp_dir" en PHP para mi dominio/cuenta a nivel de servidor.
+
+OPCIÓN 1 (RECOMENDADA): Usar el directorio /tmp del sistema
+────────────────────────────────────────────────────────────
+Configurar en el php.ini del servidor:
+
+    upload_tmp_dir = "/tmp"
+
+Esta es la opción más simple porque /tmp siempre existe en Linux y tiene los permisos correctos.
+
+
+OPCIÓN 2 (ALTERNATIVA): Crear directorio personalizado
+────────────────────────────────────────────────────────────
+Si prefieren un directorio personalizado:
+
+1. Crear el directorio:
+   mkdir -p /home/skycloud/tmp
+   chmod 1777 /home/skycloud/tmp
+
+2. Configurar en el php.ini del servidor:
+   upload_tmp_dir = "/home/skycloud/tmp"
+
+═══════════════════════════════════════════════════════════
+CÓMO VERIFICAR LA SOLUCIÓN
+═══════════════════════════════════════════════════════════
+
+Una vez que realicen la configuración, yo puedo verificar que funciona accediendo a:
+
+https://terapiascomplementariaselnath.cl/verificar_config.php
+
+Esta página debería mostrar:
+✓ upload_tmp_dir: /tmp (o la ruta que configuren)
+✓ file_uploads: 1
+
+Después probaré la subida de archivos en:
+https://terapiascomplementariaselnath.cl/admin/tienda.php
+
+═══════════════════════════════════════════════════════════
+IMPACTO EN MI APLICACIÓN
+═══════════════════════════════════════════════════════════
+
+Este problema es CRÍTICO porque:
+
+• Mi tienda online no puede agregar productos sin imágenes
+• El panel de administración está completamente bloqueado
+• No puedo actualizar el catálogo de productos
+• Afecta directamente a mi negocio
+
+URGENCIA: ALTA
+
+═══════════════════════════════════════════════════════════
+INFORMACIÓN ADICIONAL TÉCNICA
+═══════════════════════════════════════════════════════════
+
+Para su referencia técnica:
+
+• PHP no puede procesar uploads sin un upload_tmp_dir válido
+• Es un requisito fundamental del sistema de uploads de PHP
+• No hay workaround a nivel de código de aplicación
+• Requiere configuración a nivel de servidor (php.ini)
+• La directiva debe aplicarse ANTES de que PHP procese requests
+
+Documentación oficial de PHP:
+https://www.php.net/manual/es/ini.core.php#ini.upload-tmp-dir
+
+═══════════════════════════════════════════════════════════
+
+Por favor, ¿podrían ayudarme a configurar esto lo antes posible?
+
+Quedo atento a su respuesta y agradezco de antemano su ayuda.
+
+Saludos cordiales,
+
+Marco Hurtado
+Cuenta: skycloud
+Dominio: terapiascomplementariaselnath.cl
+Correo: [TU_CORREO_AQUÍ]
+Fecha: 12 de enero de 2026
