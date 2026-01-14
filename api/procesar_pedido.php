@@ -48,10 +48,16 @@ try {
     // Generar número de pedido único
     $numeroPedido = 'ORD-' . date('Ymd') . '-' . strtoupper(substr(uniqid(), -6));
 
-    // Calcular totales
+    // Calcular totales (soporta productos y talleres)
     $subtotal = 0;
     foreach ($_SESSION['carrito'] as $item) {
-        $subtotal += $item['precio_unitario'] * $item['cantidad_items'];
+        if (isset($item['tipo']) && $item['tipo'] === 'taller') {
+            // Talleres: precio * cantidad
+            $subtotal += $item['precio'] * $item['cantidad'];
+        } else {
+            // Productos: precio_unitario * cantidad_items
+            $subtotal += $item['precio_unitario'] * $item['cantidad_items'];
+        }
     }
 
     // Procesar cupón de descuento si existe
@@ -94,17 +100,33 @@ try {
         'metodo_pago' => $metodoPago
     ]);
 
-    // Agregar items del pedido usando procedimiento almacenado
+    // Agregar items del pedido usando procedimiento almacenado (soporta productos y talleres)
     foreach ($_SESSION['carrito'] as $item) {
-        $subtotalItem = $item['precio_unitario'] * $item['cantidad_items'];
+        if (isset($item['tipo']) && $item['tipo'] === 'taller') {
+            // Item es un taller
+            $subtotalItem = $item['precio'] * $item['cantidad'];
 
-        $sp->agregarItemPedido($pedidoId, [
-            'producto_id' => $item['producto_id'],
-            'nombre_producto' => $item['nombre'] . ' (' . $item['cantidad_unidades'] . ' unidades)',
-            'cantidad' => $item['cantidad_items'],
-            'precio_unitario' => $item['precio_unitario'],
-            'subtotal' => $subtotalItem
-        ]);
+            $sp->agregarItemPedido($pedidoId, [
+                'producto_id' => null, // Talleres no tienen producto_id
+                'taller_id' => $item['taller_id'],
+                'nombre_producto' => $item['nombre'] . ' - ' . ucfirst($item['modalidad']),
+                'cantidad' => $item['cantidad'],
+                'precio_unitario' => $item['precio'],
+                'subtotal' => $subtotalItem
+            ]);
+        } else {
+            // Item es un producto
+            $subtotalItem = $item['precio_unitario'] * $item['cantidad_items'];
+
+            $sp->agregarItemPedido($pedidoId, [
+                'producto_id' => $item['producto_id'],
+                'taller_id' => null,
+                'nombre_producto' => $item['nombre'] . ' (' . $item['cantidad_unidades'] . ' unidades)',
+                'cantidad' => $item['cantidad_items'],
+                'precio_unitario' => $item['precio_unitario'],
+                'subtotal' => $subtotalItem
+            ]);
+        }
     }
 
     // Marcar cupón como usado si se aplicó uno
@@ -160,14 +182,24 @@ try {
             $mp = getMercadoPago();
 
             if ($mp->isActive()) {
-                // Preparar datos del pedido para Mercado Pago
+                // Preparar datos del pedido para Mercado Pago (soporta productos y talleres)
                 $items = [];
                 foreach ($_SESSION['carrito'] as $item) {
-                    $items[] = [
-                        'nombre' => $item['nombre'],
-                        'cantidad' => $item['cantidad_items'],
-                        'precio_unitario' => $item['precio_unitario']
-                    ];
+                    if (isset($item['tipo']) && $item['tipo'] === 'taller') {
+                        // Item es un taller
+                        $items[] = [
+                            'nombre' => $item['nombre'] . ' - ' . ucfirst($item['modalidad']),
+                            'cantidad' => $item['cantidad'],
+                            'precio_unitario' => $item['precio']
+                        ];
+                    } else {
+                        // Item es un producto
+                        $items[] = [
+                            'nombre' => $item['nombre'],
+                            'cantidad' => $item['cantidad_items'],
+                            'precio_unitario' => $item['precio_unitario']
+                        ];
+                    }
                 }
 
                 $datosPedido = [

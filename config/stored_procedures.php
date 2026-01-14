@@ -102,34 +102,38 @@ class StoredProcedures {
 
     public function agregarItemPedido($pedidoId, $item) {
         // Usar INSERT directo para evitar problemas de collation
+        // Soporta tanto productos como talleres
         $stmt = $this->pdo->prepare("
             INSERT INTO detalle_pedidos (
-                pedido_id, producto_id, nombre_producto, cantidad, precio_unitario, subtotal
+                pedido_id, producto_id, taller_id, nombre_producto, cantidad, precio_unitario, subtotal
             ) VALUES (
-                ?, ?, ?, ?, ?, ?
+                ?, ?, ?, ?, ?, ?, ?
             )
         ");
 
         $stmt->execute([
             $pedidoId,
-            $item['producto_id'],
+            $item['producto_id'] ?? null,
+            $item['taller_id'] ?? null,
             $item['nombre_producto'],
             $item['cantidad'],
             $item['precio_unitario'],
             $item['subtotal']
         ]);
 
-        // Actualizar stock del producto (replicar lógica del trigger)
-        $stmtStock = $this->pdo->prepare("
-            UPDATE productos
-            SET stock = stock - ?
-            WHERE id = ?
-        ");
+        // Actualizar stock del producto SOLO si es un producto (no un taller)
+        if (isset($item['producto_id']) && $item['producto_id'] !== null) {
+            $stmtStock = $this->pdo->prepare("
+                UPDATE productos
+                SET stock = stock - ?
+                WHERE id = ?
+            ");
 
-        $stmtStock->execute([
-            $item['cantidad'],
-            $item['producto_id']
-        ]);
+            $stmtStock->execute([
+                $item['cantidad'],
+                $item['producto_id']
+            ]);
+        }
     }
 
     public function obtenerPedidoPorNumero($numeroPedido) {
